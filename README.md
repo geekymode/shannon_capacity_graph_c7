@@ -1,32 +1,93 @@
-# Lower bounds for the Shannon capacity of the seven-cycle
+# The Shannon capacity of the seven-cycle
 
-Working repository for computer-assisted lower bounds on Θ(C₇), the Shannon capacity of the 7-cycle
-(constant 9a in the [optimization constants tracker](https://teorth.github.io/optimizationproblems/constants/9a.html)).
-The exact value is open. The best upper bound is the Lovász bound 7cos(π/7)/(1+cos(π/7)) ≈ 3.3177.
+How many messages can you send through a noisy channel if **even one possible decoding error is unacceptable**? With seven symbols arranged in a circle, suppose the receiver sees either the symbol you sent or its clockwise neighbor. One use can carry three perfectly distinguishable messages. Two uses can carry **ten**, beating the nine you get by repeating the best one-use strategy. How much better can longer blocks do?
 
-**Author:** Rethna Pulikkoonattu, with substantial assistance from AI systems
-(Anthropic Claude and OpenAI Codex); see [AI assistance](#ai-assistance).
+That question leads to the Shannon capacity of the seven-cycle, $C_7$. Its exact value remains open. This repository presents a computer-assisted lower bound and the code to check it.
 
-## Best result in this repository
+$$
+\boxed{3.2588521256608499 < \Theta(C_7) \leq \frac{7\cos(\pi/7)}{1+\cos(\pi/7)} \approx 3.317667207394096}
+$$
 
-$$\boxed{\Theta(C_7) > 3.2588521246296449}$$
+[Our result](#the-result-in-this-repository) · [Run the verification](#reproduce-the-matching-refinement) · [Certificate and method](matching-9a/) · [Tracker submission](https://github.com/teorth/optimizationproblems/pull/1319)
 
-This is a numerical refinement of Nazeeh Abdul-Hadi’s
-[matching construction](https://github.com/nazeeh111/open-mathematics/tree/0a939e165ae0679b2c36bb6efc2550636bdbe60f/problems/40-shannon-capacity-c7/matching).
-We retuned the two parameter vectors `x` and `u` at a higher trial rate and recomputed the exact balancing multipliers.
-The construction, policies and verification programs are unchanged.
+## From a channel to a graph
 
-| Source | Strict lower bound | Gain of our matching result over this row |
+Label the inputs $0,1,\ldots,6$ and do arithmetic modulo seven. Sending 0 can produce 0 or 1. Sending 1 can produce 1 or 2. If the receiver sees 1, either input could have been sent. In contrast, sending 2 produces 2 or 3, so the receiver can always distinguish 0 from 2.
+
+Draw a vertex for each input. Join **distinct** inputs by an edge whenever they share a possible output. This is the **confusability graph**. In this example the edges connect consecutive numbers, including 6 and 0, so the graph is a seven-cycle.
+
+![Left, the seven-cycle with 0, 2 and 4 selected. Right, a seven-by-seven grid of two-symbol words with ten selected and the eight confusable neighbors of 00 shaded orange.](docs/seven-cycle.svg)
+
+A collection of vertices with no edges between them is an **independent set**. Its largest possible size is the **independence number** $\alpha(G)$. On the left, the selected vertices $\{0,2,4\}$ work. Four would require at least four unselected vertices to separate them around the circle. Hence $\alpha(C_7)=3$.
+
+## Ordinary channel capacity and zero-error capacity
+
+Both quantities measure reliable communication. The difference is which errors the decoder may tolerate. For a discrete memoryless channel $W$ used without feedback, the two questions are as follows.
+
+| | Ordinary Shannon capacity | Zero-error capacity |
+|---|---|---|
+| Reliability requirement | The probability of decoding error tends to zero as block length grows. | Every output that can occur must decode correctly for every codeword. |
+| What matters | All transition probabilities $W(y\mid x)$ | Which inputs can produce a common output |
+| Rate in bits per use | $C(W)=\max_{P_X} I(X;Y)$ | $C_0(W)=\log_2\Theta(G_W)$ |
+
+Here $I(X;Y)$ is mutual information and $G_W$ is the confusability graph. Graph capacity $\Theta$ is a **growth factor**. Taking its base-two logarithm converts it to bits per channel use.
+
+**Keep the graph fixed and change the noise.** In our example, let the clockwise shift have probability $p$ and the correct output probability $1-p$. For every $0<p<1$ the graph is still $C_7$. Ordinary capacity is $\log_2 7-h_2(p)$, where $h_2(p)=-p\log_2 p-(1-p)\log_2(1-p)$. The output entropy is at most $\log_2 7$ and uniform inputs attain it. The remaining uncertainty given the input is exactly $h_2(p)$.
+
+| Shift probability | Ordinary capacity in bits per use | Zero-error capacity in bits per use |
 |---|---:|---:|
-| [Tracker 9a](https://teorth.github.io/optimizationproblems/constants/9a.html), Tir2026-9a-v2 | 3.2588494081150236 | 0.0000027165146213 |
-| [Earlier retuning](retune-9a/) in this repository | 3.2588494081150236867 | 0.0000027165146212133 |
-| Abdul-Hadi, archived offers plan | 3.258852124626 | 0.0000000000036449 |
-| [Previous matching result](https://github.com/geekymode/shannon_capacity_graph_c7/tree/d35a524ebdc8f162dc8c14f48345c1e227a1e26d/matching-9a) | 3.2588521246294757 | 0.0000000000001692 |
-| **[Matching refinement](matching-9a/)** | **3.2588521246296449** | — |
+| 50% | 1.8074 | $\log_2\Theta(C_7)$ |
+| 1% | 2.7266 | $\log_2\Theta(C_7)$ |
+| 0% | 2.8074 | $\log_2 7$ |
 
-The tracker comparison uses the entry visible on 19 December 2026. Almost all of the gain
-over that entry comes from Abdul-Hadi’s work. The new threshold passed three local
-computations and awaits independent review. We make no claim of global priority. The tracker submission is [PR #1319](https://github.com/teorth/optimizationproblems/pull/1319).
+A rare shift is still possible. Only when its probability reaches zero do the confusability edges disappear. For background, see [Shannon’s zero-error paper](https://doi.org/10.1109/TIT.1956.1056798) and [MIT’s notes on noisy channel coding](https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec20.pdf).
+
+## Why two uses beat repetition
+
+For independent uses of a memoryless channel, two distinct words are confusable exactly when their symbols are **equal or adjacent in every coordinate**. The graph on length-$n$ words with this adjacency rule is the **strong power** $G^{\boxtimes n}$. A single coordinate with distinct, nonadjacent symbols suffices to tell two words apart.
+
+In the grid above, the row is the first symbol and the column is the second. A king can move one square in any direction, including diagonally, and both axes wrap around. The eight squares reachable from 00 in one move include 66. The ten selected squares form this code.
+
+~~~text
+00  02  14  20  22  34  41  46  53  65
+~~~
+
+For example, 02 and 14 have adjacent first symbols, but the second symbols 2 and 4 separate them. To see why ten is optimal, take any two consecutive rows. Their selected columns must all be distinct and pairwise nonadjacent, so together the rows contain at most three selections. Summing over seven consecutive row pairs counts every word twice. Thus $2M\le21$, giving $M\le10$.
+
+## From finite codes to capacity
+
+Write $M_n=\alpha(G^{\boxtimes n})$. Concatenating an $m$-use code and an $n$-use code gives $M_{m+n}\ge M_mM_n$. Applying Fekete’s lemma to $\log M_n$ yields
+
+$$
+\Theta(G)=\lim_{n\to\infty} M_n^{1/n}=\sup_{n\ge1} M_n^{1/n}.
+$$
+
+Every code with $M$ messages in $n$ uses proves $\Theta(G)\ge M^{1/n}$. For the grid, that gives $\sqrt{10}\approx3.1623$. A better construction at one length can improve the lower bound. An upper bound must control **every** length.
+
+## Why seven is difficult
+
+- **Finite search grows quickly.** The graph has $7^n$ vertices. At length five there are 16,807 words. At length ten there are 282,475,249. This makes even representing all pairs expensive.
+- **The complexity claim needs care.** For arbitrary input graphs, deciding whether an independent set of size at least $k$ exists is NP-complete, and finding a maximum independent set is NP-hard. One way to see the connection is that cliques become independent sets in the complement graph. This general result alone proves no such hardness for the special family of powers of a fixed seven-cycle. It also gives no stopping rule for the supremum. See [complexity lecture notes](https://www.cs.uic.edu/~block/courses/cs505-spring2025/lecture-05.html).
+- **The strongest classical upper bound still leaves a gap.** The Lovász theta number is a semidefinite programming bound. It satisfies $\alpha(G)\le\vartheta(G)$ and multiplies under strong products, so $\Theta(G)\le\vartheta(G)$. For the pentagon, the five words $(i,2i\bmod 5)$ for $i=0,1,2,3,4$ attain the upper bound $\sqrt5$ after taking the square root. For $C_7$, the same upper-bound method gives about 3.317667, beyond the constructions below. See [Lovász’s 1979 paper](https://people.orie.cornell.edu/miketodd/cornellonly/or637/lovshannon.pdf).
+
+### Selected milestones
+
+| Construction | Consequence for $\Theta(C_7)$ |
+|---|---:|
+| Three single symbols | $\ge 3$ |
+| Ten two-symbol words | $\ge \sqrt{10}\approx 3.162278$ |
+| [Polak and Schrijver](https://arxiv.org/abs/1808.07438), 367 words of length five | $\ge 367^{1/5}\approx 3.257866$ |
+| [Itty and collaborators](https://github.com/nathanielitty/lower-bounds-for-shannon-capacity), 134,753 words of length ten | $\ge 134753^{1/10}\approx 3.258021$ |
+| [Tiruviluamala’s second certificate](https://github.com/theslyprofessor/opt-certs-2026-12/tree/059163751e408b5b9ebebb0ce750ddda023480d0/C_9a_v2) | $>3.2588494081150236$ |
+| [Abdul-Hadi’s matching construction](https://github.com/nazeeh111/open-mathematics/tree/0a939e165ae0679b2c36bb6efc2550636bdbe60f/problems/40-shannon-capacity-c7/matching) | $>3.258852124626$ |
+
+The [constant 9a tracker](https://teorth.github.io/optimizationproblems/constants/9a.html) maintains a longer history and marks provisional results. The later constructions describe very large codes through rules for combining smaller ones. The checkers verify that the pieces remain distinguishable and that the counts balance, without listing every final word.
+
+## The result in this repository
+
+**Rethna Pulikkoonattu**, with [AI assistance](#ai-assistance). The new lower bound is **3.2588521256608499**, a gain of **0.0000000010312050** over our [previous certificate](https://github.com/geekymode/shannon_capacity_graph_c7/tree/957e6e78e8119ac7009feae91809dad9ec818117/matching-9a).
+
+We changed the way smaller codes are combined at 18 positions in Abdul-Hadi’s construction, introduced a new 19-word component, and retuned the numerical parameters. The matching theorem and verification programs are unchanged. All three local checks passed. The result awaits independent review, and we make no claim of global priority.
 
 ### Reproduce the matching refinement
 
@@ -89,11 +150,11 @@ pinned public sources by `fetch_upstream.sh` and are not redistributed here.
 The findings in this repository were obtained with substantial help from AI systems, and this is part of the
 record of every result reported here:
 
-- **OpenAI Codex** selected and tested the higher matching threshold, ran the upstream checks, and prepared the replay script and documentation.
+- **OpenAI Codex** searched for the modified component codes, retuned and tested the matching threshold, illustrated the introduction, ran the upstream checks, and prepared the replay script and documentation.
 - For the earlier result, **OpenAI Codex** carried out the mathematical exploration, numerical tuning and programming that produced the
   retuned parameter file, and drafted the original notes.
 - **Anthropic Claude** (Claude Code) independently replayed the earlier retuning certificate, compared the checker with the
   hypotheses of Mira's proposition, tested the sharpness of the bound, prepared the original repository, and investigated structural changes.
 
-Rethna Pulikkoonattu directed the work and is responsible for the claims. All results are computational and
+Rethna Pulikkoonattu directed the work. The new computational results
 await independent review. Any later result added here will state which AI systems contributed to it.

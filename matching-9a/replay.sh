@@ -25,8 +25,15 @@ import json
 p = json.loads(Path('matching/offers-plan.json').read_bytes())
 assert p['numerator'] == 3258852124626000000000000000000
 delta = json.loads(Path(sys.argv[1]).read_bytes())
-assert set(delta)=={'numerator','x','u'}
-assert delta['numerator']==3258852124629644900000000000000
+assert set(delta) == {'numerator','x','u','leaf','append','roots'}
+assert delta['numerator'] == 3258852125660849900000000000000
+r = p['refinement']
+assert len(r['nodes']) == 162 and 'local167' not in r['additional']
+r['additional']['local167'] = delta.pop('leaf')
+r['nodes'].extend(delta.pop('append'))
+for width, label, node in delta.pop('roots'):
+    assert 3 <= width <= 9 and label in r['roots'][width-1]
+    r['roots'][width-1][label] = node
 p.update(delta)
 Path('plan.json').write_text(json.dumps(p))
 PY
