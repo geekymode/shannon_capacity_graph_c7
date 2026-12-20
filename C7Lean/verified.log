@@ -1,0 +1,113 @@
+⚠ [4640/4672] Built Seven.Types (4.8s)
+warning: Seven/Types.lean: imports `Mathlib.Data.Nat.Choose.Multinomial` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Seven/Types.lean: imports `Mathlib.Data.Fintype.BigOperators` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Seven/Types.lean: imports `Mathlib.Data.Fintype.Pi` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: Seven/Types.lean:76:0: 'MatchingCount.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [4641/4672] Ran Seven.Types:irArts
+warning: Seven/Types.lean: imports `Mathlib.Data.Nat.Choose.Multinomial` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Seven/Types.lean: imports `Mathlib.Data.Fintype.BigOperators` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Seven/Types.lean: imports `Mathlib.Data.Fintype.Pi` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [4642/4672] Built Seven.Entropy (5.2s)
+warning: Seven/Entropy.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Seven/Entropy.lean: imports `Mathlib.Data.Fintype.BigOperators` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Seven/Entropy.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Seven/Entropy.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [4643/4672] Ran Seven.Entropy:irArts
+warning: Seven/Entropy.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Seven/Entropy.lean: imports `Mathlib.Data.Fintype.BigOperators` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Seven/Entropy.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Seven/Entropy.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [4644/4672] Built Seven.Capacity (5.2s)
+warning: Seven/Capacity.lean: imports `Mathlib.Combinatorics.SimpleGraph.CycleGraph` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Seven/Capacity.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Seven/Capacity.lean: imports `Mathlib.Data.Fintype.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Seven/Capacity.lean: imports `Mathlib.Data.Fintype.BigOperators` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Seven/Capacity.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Seven/Capacity.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Seven/Capacity.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [4645/4672] Ran Seven.Capacity:irArts
+warning: Seven/Capacity.lean: imports `Mathlib.Combinatorics.SimpleGraph.CycleGraph` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Seven/Capacity.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Seven/Capacity.lean: imports `Mathlib.Data.Fintype.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Seven/Capacity.lean: imports `Mathlib.Data.Fintype.BigOperators` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Seven/Capacity.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Seven/Capacity.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Seven/Capacity.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [4646/4672] Built Seven.Loss (6.2s)
+warning: Seven/Loss.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Seven/Loss.lean: imports `Mathlib.Analysis.Complex.ExponentialBounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Seven/Loss.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Seven/Loss.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Seven/Loss.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [4647/4672] Ran Seven.Loss:irArts
+warning: Seven/Loss.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Seven/Loss.lean: imports `Mathlib.Analysis.Complex.ExponentialBounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Seven/Loss.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Seven/Loss.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Seven/Loss.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [4648/4672] Built Seven.Collapse (3.0s)
+info: Seven/Collapse.lean:36:0: 'MatchingCount.collapse_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4650/4672] Built Seven.Conversion (3.8s)
+info: Seven/Conversion.lean:76:0: 'Shannon.Partial.capacity_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [4652/4672] Built Seven.Alignment (3.0s)
+warning: Seven/Alignment.lean: imports `Mathlib.Combinatorics.SimpleGraph.CycleGraph` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [4653/4672] Ran Seven.Alignment:irArts
+warning: Seven/Alignment.lean: imports `Mathlib.Combinatorics.SimpleGraph.CycleGraph` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [4654/4672] Built Seven.Margin (3.6s)
+ℹ [4656/4672] Built Seven.Schedule (2.8s)
+info: Seven/Schedule.lean:30:0: 'Shannon.by_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4658/4672] Built Seven.Five (7.7s)
+info: Seven/Five.lean:84:0: 'Seven.Five.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Seven/Five.lean:85:0: 'Seven.Five.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Seven/Five.lean:86:0: 'Seven.Five.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [4660/4672] Built Seven.Independent (3.0s)
+warning: Seven/Independent.lean: imports `Mathlib.Algebra.BigOperators.Ring.Finset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [4661/4672] Ran Seven.Independent:irArts
+warning: Seven/Independent.lean: imports `Mathlib.Algebra.BigOperators.Ring.Finset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [4662/4672] Built Seven.Result (3.3s)
+info: Seven/Result.lean:28:0: 'Seven.of_matching_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4664/4672] Built Seven.Tables (21s)
+info: Seven/Tables.lean:397:0: 'Shannon.Balance.certificate' depends on axioms: [propext,
+ Quot.sound,
+ dimensions._native.native_decide.ax_1_1,
+ mass_checked._native.native_decide.ax_1_1,
+ minimum_attained._native.native_decide.ax_1_1,
+ signatures_distinct._native.native_decide.ax_1_1,
+ balance_tested._native.native_decide.ax_1_1,
+ gains_tested._native.native_decide.ax_1_1]
+⚠ [4666/4672] Built Seven.Dag (20s)
+warning: Seven/Dag.lean: imports `Mathlib.Combinatorics.SimpleGraph.CycleGraph` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Seven/Dag.lean: imports `Mathlib.Data.Fin.Tuple.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: Seven/Dag.lean:2154:0: 'Seven.Dag.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [4667/4672] Ran Seven.Dag:irArts
+warning: Seven/Dag.lean: imports `Mathlib.Combinatorics.SimpleGraph.CycleGraph` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Seven/Dag.lean: imports `Mathlib.Data.Fin.Tuple.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [4668/4672] Built Seven.Checked (2.5s)
+info: Seven/Checked.lean:14:0: 'Shannon.Balance.weighted_margin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Shannon.Balance.mass_checked._native.native_decide.ax_1_1,
+ Shannon.Balance.gains_tested._native.native_decide.ax_1_1✝]
+ℹ [4670/4672] Built Seven (2.5s)
+info: Seven.lean:11:0: 'Seven.Five.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Seven.lean:12:0: 'Seven.Dag.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Seven.lean:13:0: 'Seven.Alignment.c7Partial' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Seven.lean:14:0: 'MatchingEntropy.log_gain_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Seven.lean:15:0: 'MatchingCount.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Seven.lean:16:0: 'MatchingCount.collapse_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Seven.lean:17:0: 'Seven.of_matching_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Seven.lean:19:0: 'Shannon.cylinders' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Seven.lean:20:0: 'Shannon.Balance.certificate' depends on axioms: [propext,
+ Quot.sound,
+ Shannon.Balance.dimensions._native.native_decide.ax_1_1,
+ Shannon.Balance.mass_checked._native.native_decide.ax_1_1,
+ Shannon.Balance.minimum_attained._native.native_decide.ax_1_1,
+ Shannon.Balance.signatures_distinct._native.native_decide.ax_1_1,
+ Shannon.Balance.balance_tested._native.native_decide.ax_1_1✝,
+ Shannon.Balance.gains_tested._native.native_decide.ax_1_1✝]
+info: Seven.lean:21:0: 'Shannon.Balance.weighted_margin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Shannon.Balance.mass_checked._native.native_decide.ax_1_1,
+ Shannon.Balance.gains_tested._native.native_decide.ax_1_1✝]
+Build completed successfully (4672 jobs).

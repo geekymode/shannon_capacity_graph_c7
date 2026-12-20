@@ -8,7 +8,7 @@ $$
 \boxed{3.25885212577686563 < \Theta(C_7) \leq \frac{7\cos(\pi/7)}{1+\cos(\pi/7)} \approx 3.317667207394096}
 $$
 
-[Our result](#the-result-in-this-repository) · [Run the verification](#reproduce-the-matching-refinement) · [Certificate and method](matching-coupled-9a/) · [Public tracker](https://teorth.github.io/optimizationproblems/constants/9a.html)
+[Our result](#the-result-in-this-repository) · [Run the verification](#reproduce-the-matching-refinement) · [Certificate and method](matching-coupled-9a/) · [Lean proof guide](C7Lean/) · [Research documents](docs/2026-12-20/) · [Public tracker](https://teorth.github.io/optimizationproblems/constants/9a.html)
 
 ## From a channel to a graph
 
@@ -101,6 +101,32 @@ Run the following from the repository root with Python 3.11+, a C11 compiler, cu
 
 The script checks the pinned source archive’s SHA-256 digest, runs the original verifier on the [new plan](matching-coupled-9a/plan.json), compares the regenerated [certificate](matching-coupled-9a/proof.json) byte for byte and runs two more audits. See the [verification log](matching-coupled-9a/replay.log).
 
+## What Lean proves
+
+The [Lean 4 supplement](C7Lean/) proves the five-use benchmark and checks parts of the stronger construction. **The decimal bound above remains a computer-assisted result.**
+
+| Scope | What was checked |
+|---|---|
+| Unconditional theorem | [Seven.Five.rate](C7Lean/Seven/Five.lean) proves $367^{1/5} \leq \Theta(C_7)$ by showing that each pair of the 367 words can be distinguished in at least one of five coordinates. |
+| Components of the coupled plan | [Dag](C7Lean/Seven/Dag.lean) certifies 202 exported nodes and 207 specified root separations. [Tables](C7Lean/Seven/Tables.lean) checks 295 signatures, 36 balance equations and the gain floors using `native_decide`, which trusts Lean’s native compiler. |
+| Conditional theorem | [Seven.of_matching_count](C7Lean/Seven/Result.lean) derives the stronger bound assuming an expected-weight estimate for a family of separated partial codes. |
+
+The open step in the formalization is to build those codes from the actual scheduling policies and prove that their multiplicities give the required estimate. The [proof guide](C7Lean/README.md) explains the calculation and the boundary between the Python extraction and Lean verification.
+
+To reproduce the [Lean build and axiom report](C7Lean/verified.log), install [elan](https://github.com/leanprover/elan) and run the following from the repository root.
+
+```sh
+cd C7Lean
+lake exe cache get
+lake build
+```
+
+The build uses the checked-in Lean sources. To regenerate and compare the exported data separately, run `./C7Lean/check_exports.sh` from the repository root.
+
+### Research documents
+
+Read the [15-page survey](docs/2026-12-20/C7-survey.pdf) for an overview, the [technical paper](docs/2026-12-20/C7-paper.pdf) for the construction details, or the [slides](docs/2026-12-20/C7-talk.pdf) for a visual presentation. The [reading guide](docs/2026-12-20/) includes the LaTeX excerpts supplied with these drafts.
+
 ## Earlier result · matching-9a
 
 The [previous certificate](matching-9a/) gives **3.2588521256608499**. It introduced a 19-word component, redirected 18 roots and retuned the numerical parameters. Run `./matching-9a/replay.sh` to reproduce that result separately.
@@ -154,6 +180,7 @@ pinned public sources by `fetch_upstream.sh` and are not redistributed here.
 The findings in this repository were obtained with substantial help from AI systems, and this is part of the
 record of every result reported here:
 
+- **OpenAI Codex** integrated the Lean supplement, checked the build and regenerated exports, and prepared the proof and document guides.
 - **OpenAI Codex** assisted with the coupled-query search, policy optimization, replay and documentation of the latest result.
 - For the previous matching certificate, **OpenAI Codex** searched for the modified component codes, retuned and tested the matching threshold, illustrated the introduction, ran the upstream checks, and prepared the replay script and documentation.
 - For the earlier result, **OpenAI Codex** carried out the mathematical exploration, numerical tuning and programming that produced the

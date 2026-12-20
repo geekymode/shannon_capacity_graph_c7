@@ -1,0 +1,16 @@
+\begin{frame}{Two changes to the matching plan}
+\side{\key{$\Theta(C_7)>\coupledrate$}
+\par\bigskip Keep the same 202 component nodes. Change how two groups of four rows are filled together.
+\par\medskip\begin{tabular}{@{}lll@{}}
+Group & Old list & New list\\\midrule
+35 & 6,8,13,40 & 6,8,2,39\\
+43 & 49,7,9 & 7,9,1,39
+\end{tabular}
+\par\bigskip Reoptimizing the remaining policies gives an increase of $1.1601573\times10^{-10}$.}{The substitutions alone reduced the trial rate. The revised allocation passes both additional audits. Independent review is pending.}
+\end{frame}
+
+\begin{frame}{What Lean verifies}
+\side{\key{$367^{1/5}\leq\Theta(C_7)$}
+\par\medskip Lean checks the five coordinates of every codeword and proves separation for all distinct messages.
+\par\bigskip For the matching construction, Lean checks 202 component nodes and 207 separation tests. It also proves that positive log expected weight implies a strict capacity bound.}{The stronger decimal bound still needs a formal derivation of the expected weight from the matching policies.}
+\end{frame}

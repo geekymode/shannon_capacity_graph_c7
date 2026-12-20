@@ -1,0 +1,23 @@
+\newpage\runhead{A REFINEMENT OF THE MATCHING PLAN}
+\section*{Two changes to joint requests}
+\textbf{Proposition (computer-assisted, pending independent review).} The revised matching plan gives
+\[
+ \Theta(C_7)>\coupledrate .
+\]
+This increases the preceding GitHub endpoint by $11601573/10^{17}$ and Abdul-Hadi's matching endpoint by $115086563/10^{17}$.
+
+\textbf{Construction.} Keep the 202 nodes, the private component library and the partition into 46 groups. The two distinguished positions in a query are indexed from zero. If their roles are $a,b\in\{0,1\}$ the outcome is 0 for $a=0$ and $1+b$ for $a=1$. Thus one request controls three conditional outcomes. The remaining entries provide partners for the joint code.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.78cm,>=stealth]
+\foreach \y/\group/\old/\new in {1/35/{6,8,13,40}/{6,8,2,39},0/43/{49,7,9}/{7,9,1,39}}{
+\node[left] at (0,\y){\small Group \group};
+\foreach \a [count=\i] in \old {\node[fill=fog,minimum width=8mm] at (\i,\y){\a};}
+\draw[->] (4.6,\y)--(5.4,\y);
+\foreach \a [count=\i] in \new {\node[fill=sea,text=white,minimum width=8mm] at (5+\i,\y){\a};}}
+\end{tikzpicture}
+\end{center}
+The distinguished positions stay $(1,0)$ in group 35 and change from $(2,1)$ to $(1,0)$ in group 43. The diagram shows partner identifiers, including private codes. Each group covers four physical rows.
+
+\textbf{Why reoptimize?} We ranked alternatives by the marginal contribution of each outcome. With the other policies fixed, solving the balance equations after both substitutions produced a lower trial rate near $3.258851316$. Reoptimizing the ordinary policies by linear programming and then solving for both 36-entry vectors recovered the loss and yielded a strict gain. This comparison explains why testing a substitution in isolation can miss useful combinations.
+
+\textbf{Proof by certificate.} Use the matching theorem cited above. The unchanged upstream checker verifies the 77 policies, the separation conditions and all 295 signatures. The pairwise and block-expansion audits agree on the weighted total. The latter verifies 36 exact balance equalities and 21 direct inequalities. The minimum relative gain, rounded down at scale $10^{35}$, is $104119154380185826751050/10^{35}>10^{-12}$. These checks supply the finite hypotheses of the theorem. The file \texttt{matching-coupled-9a/replay.sh} reproduces the certificate. The Lean supplement proves the unconditional benchmark $367^{1/5}\leq\Theta(C_7)$ and checks separation for the 202 exported nodes and 207 specified pairs. Its theorem \texttt{Seven.of\_matching\_count} reduces the stronger bound to a finite expected-weight estimate for a family of separated partial codes. Constructing that family from the policies and deriving the estimate remain outside the formal proof. \hfill$\square$

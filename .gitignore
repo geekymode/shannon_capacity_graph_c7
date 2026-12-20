@@ -7,3 +7,6 @@ retune-9a/layout_v2.json
 retune-9a/side_patch.json
 retune-9a/mira_sides.json
 retune-9a/data/
+
+# Local Lean builds and fetched dependencies
+C7Lean/.lake/

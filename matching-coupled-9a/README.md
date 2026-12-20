@@ -15,6 +15,10 @@ The 202-node graph, the private components, and the 46 coupling groups are uncha
 
 We ranked possible partners using the marginal values of three conditional outcomes at the original solution. Switching the two requests alone reduced the rate after rebalancing. We then reoptimized the ordinary policies by linear programming and solved the 72 nonlinear price and multiplier equations. The resulting plan has 77 policies. Search scores are heuristic. The submitted witness uses integer arithmetic.
 
+## Relation to the Lean supplement
+
+The [Lean project](../C7Lean/) checks separation for the exported components and arithmetic for this plan. The [weighted margin theorem](../C7Lean/Seven/Checked.lean) turns the row inequalities into a logarithmic estimate. Applying it to the actual schedules still requires a formal counting argument. See the [conditional theorem](../C7Lean/Seven/Result.lean) for its exact hypotheses.
+
 ## Replay on macOS or Linux
 
 Use Python 3.11+, a C11 compiler named cc, tar, cmp, and curl. From this directory run
