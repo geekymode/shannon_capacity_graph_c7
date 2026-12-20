@@ -11,14 +11,14 @@ The exact value is open. The best upper bound is the Lovász bound 7cos(π/7)/(1
 
 | Bound | Source | Status |
 |---|---|---|
-| Θ(C₇) > 3.2588494081150236 | Tiruviluamala, Tir2026-9a-v2 (public record) | listed on the tracker, pending independent replay |
-| Θ(C₇) > 3.2588494081150236867 | this repository, `TirV2-retune/` | replayed locally; not yet submitted; conditional on the row above |
+| Θ(C₇) > 3.2588494081150236 | current record on the [tracker page for constant 9a](https://teorth.github.io/optimizationproblems/constants/9a.html) | listed there, pending independent replay |
+| Θ(C₇) > 3.2588494081150236867 | this repository, `retune-9a/` | replayed locally; not yet submitted; conditional on the row above |
 
 The second row is a small numerical refinement of the first: a gain of 867/10^19 = 8.67 × 10⁻¹⁷.
-It changes only nine anchor prices and nine left batch frequencies in the Tir2026-9a-v2 parameter file.
+It changes only nine anchor prices and nine left batch frequencies in the parameter file of the current tracker record.
 The templates, marks, batch lists, side codes and the checker are unchanged.
-The asymptotic construction itself is due to Mira (marked products and the anchor-allocation criterion) and was
-improved by Tiruviluamala; this refinement adds no new structure.
+The construction itself is the one documented on the [tracker page](https://teorth.github.io/optimizationproblems/constants/9a.html), which records the full history and
+sources; this refinement adds no new structure.
 
 A larger structural search for better bounds is in progress. Results will be added here once they pass exact verification.
 
@@ -26,7 +26,7 @@ A larger structural search for better bounds is in progress. Results will be add
 
 Requires Python 3.11 or later (standard library only), `curl` and `shasum`.
 
-    cd TirV2-retune
+    cd retune-9a
     ./fetch_upstream.sh
     python3 -B -W error verify_c9a_v2.py   # upstream result, 3.2588494081150236
     python3 -B -W error check_gain.py      # this refinement, 3.2588494081150236867
@@ -49,16 +49,17 @@ are rejected at the new rate.
    ([paper source](https://github.com/Mira-Cult/math/blob/85b63806bb4c38a7615f8bb7b33cc95835236d92/notes/combinatorics/shannon-capacity/paper/paper.tex)).
    The inequalities tested by the checker were compared with the hypotheses of that proposition and agree.
    The proof of the proposition itself has not been independently refereed here.
-2. The correctness of Tiruviluamala's checker
+2. The correctness of the checker published with the current tracker record
    ([pinned source](https://github.com/theslyprofessor/opt-certs-2026-12/tree/059163751e408b5b9ebebb0ce750ddda023480d0/C_9a_v2)),
-   in particular its finite separation tests. This is the same dependency as the Tir2026-9a-v2 tracker row.
+   in particular its finite separation tests. This is the same dependency as the top row of the
+   [tracker page](https://teorth.github.io/optimizationproblems/constants/9a.html).
 
 ## Attribution
 
-- Marked construction, joint filling and anchor allocation: Mira (Mira-Cult/math).
-- Checker, layout, frame codes and side-book upgrades: Nakul Tiruviluamala (Tir2026-9a, Tir2026-9a-v2).
-- Seed and side data: Polak–Schrijver, Buys–Polak–Zuiddam, Inan, LVfa, LaVerdi, Sparks, as recorded upstream.
-- Earlier history: see the tracker page.
+The baseline, its history and all prior contributions are recorded on the
+[optimization constants tracker, constant 9a](https://teorth.github.io/optimizationproblems/constants/9a.html). The marked construction and its checker, layout, frame codes,
+side books and seed data are the work of the contributors listed there; the upstream files are fetched from their
+pinned public sources by `fetch_upstream.sh` and are not redistributed here.
 
 ## AI assistance
 

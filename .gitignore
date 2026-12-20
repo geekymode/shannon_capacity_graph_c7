@@ -2,8 +2,8 @@
 __pycache__/
 *.pkl
 # fetched upstream files (see fetch_upstream.sh)
-TirV2-retune/verify_c9a_v2.py
-TirV2-retune/layout_v2.json
-TirV2-retune/side_patch.json
-TirV2-retune/mira_sides.json
-TirV2-retune/data/
+retune-9a/verify_c9a_v2.py
+retune-9a/layout_v2.json
+retune-9a/side_patch.json
+retune-9a/mira_sides.json
+retune-9a/data/
