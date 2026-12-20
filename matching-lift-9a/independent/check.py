@@ -9,9 +9,9 @@ def checked(p, digest):
     if hashlib.sha256(raw).hexdigest() != digest:
         raise ValueError(f'unexpected digest for {p}')
     return raw
-plan = json.loads(checked(root / 'plan.json', 'b18820cd947653901ea8bee0c973594d0cdd154e65032a1439421fe833884c00'))
-proof = json.loads(checked(root / 'proof.json', '1ab21d64c1abf79daa09af808bd927854119a38511255b6b3c924991df93b284'))
-data = checked(src, 'd3d95eaf717ddd189bc46f6718dfd21eb51a785778e80f8e97f9b59cd16b0154').decode()
+plan = json.loads(checked(root / 'plan.json', 'e457f2bca55fbc295bbbe266add40706f11d9e09f322ec69d1da2d119295cc48'))
+proof = json.loads(checked(root / 'proof.json', '56c66fc342b522ea307ba80b5bc69bc90993441d7d98c7f69a27c8c8905e39bf'))
+data = checked(src, '7bb011e57d3b6fb5e57d9a0fe728462ddcb1b72533d3d847d1f6c4463346dbd3').decode()
 listing = []
 for line in data.splitlines():
     if ' : Row := ⟨' in line:
@@ -22,9 +22,9 @@ for line in data.splitlines():
 print(json.dumps(verify_refinement_dag(plan),sort_keys=True))
 print(json.dumps(verify_bilateral_listing(plan,proof,listing),sort_keys=True))
 
-if plan["numerator"] != proof["threshold"] or plan["numerator"] != 3258852127135637260000000000000:
+if plan["numerator"] != proof["threshold"] or plan["numerator"] != 3258852127135638060000000000000:
     raise ValueError("unexpected threshold")
-if plan["numerator"] - 3258852126674133110000000000000 != 46150415*10**13:
+if plan["numerator"] - 3258852126674133110000000000000 != 46150495*10**13:
     raise ValueError("incorrect difference from Kamieth")
 print("PASS threshold and difference")
 
@@ -39,7 +39,7 @@ def reject(label, routine, *args):
     raise AssertionError(f"mutation accepted in {label}")
 
 bad = deepcopy(proof)
-bad["gains"][64] += 1
+bad["gains"][21] += 1
 reject("minimum gain", verify_bilateral_listing, plan, bad, listing)
 bad = deepcopy(proof)
 bad["demand"][0] = hex(int(bad["demand"][0],16)+1)

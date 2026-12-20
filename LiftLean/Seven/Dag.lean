@@ -198,7 +198,7 @@ def comparisons (v : Node) : Nat :=
   k * (k-1) / 2
 
 
--- plan SHA-256 b18820cd947653901ea8bee0c973594d0cdd154e65032a1439421fe833884c00
+-- plan SHA-256 e457f2bca55fbc295bbbe266add40706f11d9e09f322ec69d1da2d119295cc48
 -- decompressed ingredients SHA-256 bd89289cda4b9d9866723e28148ce5382e861060d90cc9a7874c650f28611485
 def g0 : Tree 1 := leaf [24, 972, 6138, 6773, 8007, 8693, 8706, 10652, 10665, 10904, 11062, 11632, 12029, 12281, 12548, 13068, 13320, 15049, 15124, 15363, 15376, 15507, 16104]
 theorem good0 : Safe g0 := leafOK _ (by decide +kernel)

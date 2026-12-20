@@ -1,0 +1,2 @@
+'Seven.Dag.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shannon.Balance.certificate' does not depend on any axioms

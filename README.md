@@ -5,7 +5,7 @@ How many messages can you send through a noisy channel if **even one possible de
 That question leads to the Shannon capacity of the seven-cycle, $C_7$. Its exact value remains open. Our computer-assisted construction gives the lower bound. **László Lovász** proved the upper bound in 1979.
 
 $$
-\boxed{3.25885212713563726 < \Theta(C_7) \leq \frac{7\cos(\pi/7)}{1+\cos(\pi/7)} \approx 3.317667207394096}
+\boxed{3.25885212713563806 < \Theta(C_7) \leq \frac{7\cos(\pi/7)}{1+\cos(\pi/7)} \approx 3.317667207394096}
 $$
 
 [Shannon and Lovász](#from-claude-shannon-to-lászló-lovász) · [Seven-cycle milestones](#seven-cycle-milestones) · [Our result](#the-result-in-this-repository) · [Run the verification](#reproduce-the-matching-refinement) · [Certificate and method](matching-lift-9a/) · [Lean proof guide](C7Lean/) · [Research documents](docs/2026-12-20/) · [Public tracker](https://teorth.github.io/optimizationproblems/constants/9a.html)
@@ -102,7 +102,7 @@ $$
 | Cycle | Achievable rate | Lovász upper bound | What follows |
 |---|---:|---:|---|
 | Pentagon $C_5$ | $\sqrt{5}$ from Shannon’s five words | $\sqrt{5}$ | Exact capacity |
-| Seven-cycle $C_7$ | $>3.25885212713563726$ from the provisional certificate | $\approx 3.317667207394096$ | The gap remains open |
+| Seven-cycle $C_7$ | $>3.25885212713563806$ from the provisional certificate | $\approx 3.317667207394096$ | The gap remains open |
 
 <details>
 <summary>Why a single geometric construction controls every block length</summary>
@@ -154,7 +154,7 @@ The numbers below compare different block lengths on the same scale. A code of s
 
 ## The result in this repository
 
-The [new certificate](matching-lift-9a/) gives the provisional bound **3.25885212713563726**, improving [Felix Kamieth’s threshold](https://github.com/brainsandmolecules/shannon-c7-9a/tree/d067644b6138c1f1d15a3d10216b6b74e6eca7af) by $4.6150415 \times 10^{-10}$. We reoptimized the policies, separated three groups and replaced pairs of words together. Reusing compatible components at widths 6 through 9 improved the result further. The plan uses 43 coupled groups and 205 component nodes. All three computational checks passed. The matching argument still requires independent review.
+The [new certificate](matching-lift-9a/) gives the provisional bound **3.25885212713563806**, improving [Felix Kamieth’s threshold](https://github.com/brainsandmolecules/shannon-c7-9a/tree/d067644b6138c1f1d15a3d10216b6b74e6eca7af) by $4.6150495 \times 10^{-10}$. We reoptimized the policies, separated three groups and replaced pairs of words together. Reusing compatible components at widths 6 through 9 improved the result further. The plan uses 43 coupled groups and 205 component nodes. All three computational checks passed. The matching argument still requires independent review.
 
 ### Earlier two-query construction
 

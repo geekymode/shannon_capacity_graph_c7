@@ -15,3 +15,5 @@ To work offline after installing the Lean dependencies, pass the absolute path t
 Dag.lean checks the exported graph, including 205 nodes, 1,292 internal tests and 207 specified root separations. Balance.lean checks the arithmetic of the 295 exported signature rows including the minimum floor and 36 role balances. Positive and negative parts of the signed corrections are represented separately. Only finite data are exported. The relationship between that data and the operational construction still relies on the upstream checker and mathematical proof.
 
 The original C7Lean project retains its own earlier threshold. Its conditional capacity theorem cannot be cited as an unconditional proof of this result.
+
+[Lean verification output](verified.log) covers both finite checks. The generated provenance comment retains the original working directory name `matching-recheck-9a`. The corresponding inputs are in [matching-lift-9a](../matching-lift-9a/) in this repository.
