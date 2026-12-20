@@ -1,4 +1,4 @@
-"""Run check_exports.sh to compare the generated declarations with Tables.lean.
+"""Run check_exports.sh to reproduce and compare the entire Balance.lean module.
 Only writes Seven/Balance.lean. The local V extraction and its relation to geometry
 are external to the Lean arithmetic theorem. No floating-point calculations.
 """
@@ -75,9 +75,13 @@ for i,(s,gain) in enumerate(zip(sorted(V),proof['gains'],strict=True)):
     parts.append(f"def r{i} : Row := ⟨{ns(sig)}, {hex(v[0])}, {ns(map(hex,v[1:]))}, {gain}⟩\n")
 parts.append('def rows : List Row := '+ns(f'r{i}' for i in range(295))+'\n')
 parts.append('''
+def entry : List Nat → Nat → Nat
+  | [], _ => 0
+  | x :: xs, n => Nat.casesOn n x (entry xs)
+
 def multiplicity (r : Row) : Nat :=
-  (basis0 - (r.sig.map fun j => offset.getD j 0).sum) *
-  den^(2-r.sig.length) * (r.sig.map fun j => u.getD j 0).prod
+  (basis0 - (r.sig.map fun j => entry offset j).sum) *
+  den^(2-r.sig.length) * (r.sig.map fun j => entry u j).prod
 
 def weight (r : Row) : Nat := multiplicity r * r.mass
 
@@ -89,16 +93,16 @@ def supply (i : Nat) : Nat :=
   sumOn (fun r => weight r * r.sig.count i) rows
 
 def demand (i : Nat) : Nat :=
-  sumOn (fun r => multiplicity r * r.requests.getD i 0) rows
+  sumOn (fun r => multiplicity r * entry r.requests i) rows
 
-def slot (i : Nat) : Nat := tickets.getD i 0
+def slot (i : Nat) : Nat := entry tickets i
 
 def top (r : Row) : Nat :=
   total * (r.sig.map fun i => slot i * den).prod
 
 def bottom (r : Row) : Nat :=
   multiplicity r * grid^6 * (r.sig.map fun i =>
-    (slot (2*(i/2)) + slot (2*(i/2)+1)) * price.getD i 0).prod
+    (slot (2*(i/2)) + slot (2*(i/2)+1)) * entry price i).prod
 
 /-- Two cross-products certify the exact claimed floor, without division. -/
 def Good (r : Row) : Prop :=
@@ -171,7 +175,7 @@ theorem balances (i : Nat) (hi : i < 36) :
 
 private theorem gains_tested : every goodTest rows = true := by decide +kernel
 theorem gains (r : Row) (hr : r ∈ rows) : Good r := by
-  exact @of_decide_eq_true (Good r) (by unfold Good; infer_instance) (each gains_tested hr)
+  exact @of_decide_eq_true (Good r) (by unfold Good; infer_instance) (each (f := goodTest) (xs := rows) (x := r) gains_tested hr)
 
 theorem minimum_attained : ∃ r ∈ rows, r.gain = minimum := by
   exact ⟨r0, List.mem_cons_self, by decide +kernel⟩

@@ -21,7 +21,7 @@ lake build
 | What is a zero-error code? | [Capacity](Seven/Capacity.lean) defines a safe code by requiring each pair of different messages to differ in at least one coordinate by two nonadjacent symbols. Capacity is the supremum of all positive-length code rates $M^{1/n}$. |
 | Can five uses carry 367 messages? | [Five](Seven/Five.lean) verifies separation of the explicit words from the upstream BPZ seed and derives the capacity bound. It makes no optimality claim. |
 | Do the exported components separate? | [Dag](Seven/Dag.lean) proves safety of 202 nodes and separation of 207 specified root pairs. It also checks the count of 987 internal comparisons. Python selects the obligations. |
-| Do the supplied counts balance? | [Tables](Seven/Tables.lean) checks 295 distinct signatures, their total mass, 36 positive supply-demand equalities, and the exact gain floors. [Margin](Seven/Margin.lean) and [Checked](Seven/Checked.lean) turn these inequalities into a weighted log-gain estimate. |
+| Do the supplied counts balance? | [Balance](Seven/Balance.lean) checks 295 distinct signatures, their total mass, 36 positive supply-demand equalities, and the exact gain floors. [Margin](Seven/Margin.lean) and [Checked](Seven/Checked.lean) turn these inequalities into a weighted log-gain estimate. |
 | How are words distinguished and counted? | [Alignment](Seven/Alignment.lean) constructs separated partial codes given pairwise replay proofs. [Independent](Seven/Independent.lean) factors probabilities for independent choices. [Types](Seven/Types.lean), [Collapse](Seven/Collapse.lean), [Entropy](Seven/Entropy.lean) and [Loss](Seven/Loss.lean) prove counting identities and bounds on finite-size losses. |
 | What would finish the proof? | [Result](Seven/Result.lean) states the remaining hypotheses explicitly in `Seven.of_matching_count`. [Schedule](Seven/Schedule.lean) and [Conversion](Seven/Conversion.lean) provide the averaging and recursive filling arguments. |
 
@@ -48,7 +48,9 @@ The final theorem assumes a finite family of separated partial codes, a probabil
 
 ## Trust and data provenance
 
-The five-coordinate theorem and the exported separation certificate use kernel-checked proofs. The arithmetic tests in `Tables.lean` use `native_decide`, so their evaluation additionally trusts Lean’s native compiler. The axiom lists identify these dependencies. An axiom listing alone does not reveal a theorem’s premises, so read the statement of [Result](Seven/Result.lean) alongside the log.
+The five-coordinate theorem and the exported separation certificate use kernel-checked proofs. Lean’s kernel also checks the integer arithmetic in `Balance.lean`. The theorem `Shannon.Balance.certificate` uses no axioms. The checks use `decide +kernel` in place of `native_decide`. Each of the 36 balance equations is checked separately, then the results are combined. [Checked.lean](Seven/Checked.lean) also proves that the recursive lookup and sum used here agree with zero-default list indexing and summing a mapped list.
+
+The axiom-free result concerns the integer certificate. The real-valued theorem `Shannon.Balance.weighted_margin` uses the standard axioms `propext`, `Classical.choice` and `Quot.sound`. A first build may take several minutes. An axiom listing alone does not reveal a theorem’s premises, so read the statement of [Result](Seven/Result.lean) alongside the log.
 
 To check data provenance, run the following separately from the repository root. Use Python 3.11+, a POSIX shell, tar, curl and cmp.
 
@@ -56,6 +58,6 @@ To check data provenance, run the following separately from the repository root.
 ./C7Lean/check_exports.sh
 ~~~
 
-The [script](check_exports.sh) checks the SHA-256 digest of [Abdul-Hadi’s pinned source archive](https://github.com/nazeeh111/open-mathematics/tree/0a939e165ae0679b2c36bb6efc2550636bdbe60f/problems/40-shannon-capacity-c7/matching), then runs the three generators in a temporary directory. Pass the archive path as its first argument for offline use. The script compares `Five.lean` and `Dag.lean` byte for byte and compares the entire data prefix of `Tables.lean`, including the parameters and all 295 rows. The experimental `Balance.lean` emitted by [generate_balance.py](generate_balance.py) has different proof code in the same namespace. It is never imported into this build.
+The [script](check_exports.sh) checks the SHA-256 digest of [Abdul-Hadi’s pinned source archive](https://github.com/nazeeh111/open-mathematics/tree/0a939e165ae0679b2c36bb6efc2550636bdbe60f/problems/40-shannon-capacity-c7/matching), then runs the three generators in a temporary directory. Pass the archive path as its first argument for offline use. The script compares all three generated modules (`Five.lean`, `Dag.lean` and `Balance.lean`) byte for byte, including the proof code.
 
 For the full computational replay, run `./matching-coupled-9a/replay.sh` separately. It requires a C11 compiler and checks the geometry and counts with the upstream programs. These reproducibility tests complement the Lean results. They do not certify that the Python translation is complete.

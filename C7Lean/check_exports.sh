@@ -26,15 +26,5 @@ cmp Seven/Five.lean "$here/Seven/Five.lean"
 python3 -IB generate_dag.py
 cmp Seven/Dag.lean "$here/Seven/Dag.lean"
 python3 -IB generate_balance.py
-python3 -IB - "$here/Seven/Tables.lean" <<'PY'
-from pathlib import Path
-import sys
-def data(path):
-    prefix, marker, _ = Path(path).read_bytes().partition(b'\ndef multiplicity (r : Row)')
-    if not marker or b'def rows : List Row' not in prefix:
-        raise SystemExit(f'Unexpected declaration layout in {path}')
-    return prefix
-if data('Seven/Balance.lean') != data(sys.argv[1]):
-    raise SystemExit('Mismatch in the exported signature data')
-print('PASS Five.lean, Dag.lean, and the complete data prefix of Tables.lean')
-PY
+cmp Seven/Balance.lean "$here/Seven/Balance.lean"
+echo 'PASS Five.lean, Dag.lean and Balance.lean match byte for byte'

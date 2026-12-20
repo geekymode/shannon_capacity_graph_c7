@@ -177,7 +177,7 @@ The [Lean 4 supplement](C7Lean/) proves the five-use benchmark and checks parts 
 | Scope | What was checked |
 |---|---|
 | Unconditional theorem | [Seven.Five.rate](C7Lean/Seven/Five.lean) proves $367^{1/5} \leq \Theta(C_7)$ by showing that each pair of the 367 words can be distinguished in at least one of five coordinates. |
-| Components of the coupled plan | [Dag](C7Lean/Seven/Dag.lean) certifies 202 exported nodes and 207 specified root separations. [Tables](C7Lean/Seven/Tables.lean) checks 295 signatures, 36 balance equations and the gain floors using `native_decide`, which trusts Lean’s native compiler. |
+| Components of the coupled plan | [Dag](C7Lean/Seven/Dag.lean) certifies 202 exported nodes and 207 specified root separations. [Balance](C7Lean/Seven/Balance.lean) checks 295 signatures, 36 balance equations and the gain floors using Lean’s kernel. |
 | Conditional theorem | [Seven.of_matching_count](C7Lean/Seven/Result.lean) derives the stronger bound assuming an expected-weight estimate for a family of separated partial codes. |
 
 The open step in the formalization is to build those codes from the actual scheduling policies and prove that their multiplicities give the required estimate. The [proof guide](C7Lean/README.md) explains the calculation and the boundary between the Python extraction and Lean verification.

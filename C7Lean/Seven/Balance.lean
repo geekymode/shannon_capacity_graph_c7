@@ -328,26 +328,34 @@ def r293 : Row := ⟨[34], 0x8fff3a941e6601e7d9bdb1c727629f13259127ea1445e16e8af
 def r294 : Row := ⟨[35], 0x95eda5911c6369d1dce58d4b574fe99096018fc2087a6fcffae7d9cd45e2337eafb834f365dc0c33f0dd2f7d43c9b60b4b32dc78875ffc9f89483266a5407f42cef4e07413f3399f7de4fe9688eb79aa080ec787fbf3d525adc755544c0090bcbc61077b4988511bcb5200000000000, [0x152e47ea6dcd07e6dcf119e9d3d146586e7709c1a6ead9c1d0e44a86e7d5f9f39132c579b45f60b033810029ecff94db497ddd7ce6eef049a0f0fcf5100fbc47cfd2136832eed34209824a6dc0b549904c6bfec4ac1e6a8f63930ddaeac594500193c9908200088be6c00000000000, 0x27c9c4706b2e2f20845f5a923cb226a3548dd17452941a4e82c73a869b03e9d4d6e4533daa006a17a8af2aed1da8ebb09de71d5802270d17b5f1263088af61a251eb3a79f917370fe61b3b513a0360d135461b6bc4113b63d752ab06000e74515463698e8d57dc0fea00000000000, 0x0, 0x0, 0x0, 0x0, 0xbfa8ea7a9b95d3d3c3c2fcecfc859a9c63d50fa74b9c7306668e0abe58eee99fc0b4a3a1c9d626fba1c3a08027bec78270c31c82856ed5ec8d999fc81a07915290a5aaab22ea62dcbcc8cc0d3f630f83f9b8c0efd4aa7c5068c1763b2e5ab5b9a377a9917970951cd3a00000000000, 0x4734eeced9db180222a215f96746465a978e6e27c513813f1a83e6361ee167952fced4eb61b29c29d2b55e24c12582d832876eb070ada69ec9f8ccaf9edc71ea60fe2dbbcd3d4624c131c84219c9b384521123d72202e9ae389fc13dd548d5cb97025bd6ad582e6240400000000000, 0x1ef6a1299973f66bbda191c13862f6234a8148e9e346ba75959407fcbf60a2a2d1a954a9ae7d57b5ca024701da6cd51511bebeb99938db819baf0fb09b7cc59f8c68c4b0ac1758c7cf98316d0ca4fac0767da55625d0f0ca0a15dc7643ff698d90822d867e1c908ef0000000000000, 0xbc6e2de8461bee4f56f3729c5228c12f16b17d4f1aa43eadd1bbe8ba662314fe3f0312b675a24ffcab87f33f2f2604240001784cec5f5759ca2961711fdb1d168393e17d335ca08b34cddf58118e5d290d375b580392d7c43ec568963e7282534d25dc598cb68f008000000000000, 0x26f5811b4ce7a0a01a683d2cd471860101723fa38a43bb740a17019a113e87da5315bee0bc97c66c15d4b71819bf9d1c4a4616a37ccad777015a00f459b0c7dd0e2897b8a906e284e961d8f90a9e3e8df62c023445e7afb17d152825a664eceacdf3c9f841668dea91000000000000, 0xff47684970915e08b3d9172054a30d9898a072270e72a2bee8afcf8fe73ad4618cf6cb66657ee7e01427ce454d2690c57504b386913549905f42afc3a0fffcb6afc3353ad0c13d5a31733569c328d1dfbe816f9c4d1a902d28ebd34988a5bd68209d3417d4a07be3e000000000000, 0x175439eb2c302b1587add883383fc84a932a6a44454b9e6f7a34fc3f137baab36559cda85e8432a637930b89b9597e81a5360624420c089c274c0947300cc596277b6cfc77fb968913202c5c3ddacde87cb61dcd3598d81bb4d2d5de4acfb73aa2465c5f08daedc16b800000000000, 0xa609084a3813617333f2d0a65e04b7be4851ca7de5d1355c059de749e17d07b5f3953f3dfe5347d0205793c8ad4ee15440587a830a049a47f644b2081ed13b4ce6920a3b8cfe6ad1b268ac665efa8e310b984cbe740905ec7b3b9106aa71f8eb2c1fe2b1a832db779800000000000, 0x2b2d51029f1c94c4c25899c905115a30035fda36d0403cfdafc262a55b22f3014823766609aa0151a1129de743adb6df83947f89e021297d1e1b26f00af10374e43740fb716e4e80a5af7452486eaaa2d6ae77efea2374796f30ecf333268722ecc4b1326858bdad6d600000000000, 0x13b90282bd65a87f4b0504a3dbcb6fe8599ac646351338e40fa1867d02ca0b9f11a7b8871e9b249fd1796cbb7b9d3be6b62e8b331e4c3202435bbc3e179091c49114ae2e73e5a5de8fe92720c0c7abcaa097cb94c2f689fd48efd20b0e33369e76473dccb462891f95000000000000, 0x3b37fa32f8e5ca826f8980f618f232df8e37ac561cfd56a16ba373011868819a8bd24540dc2daf38b0be8a5c5703615575544ff457a87abfe9b04499710f8f7cee318c1378ad7369a4bc9cf8564e6bda90d81d2d3d3ed0077fd2b7b009cffae61bdbc3e36c69e68b98800000000000, 0x1b55841dfcc8abd28e9fe5b2915a3ee9f2dd48279ecd4e1aaa2302c10c175d47fc3ffcaf28ae5d72ec6b827f4c822ec7bdcb67ca1d01fcee11103f4ccbb32e5962ab80c22f90d504b47021b0263ee8c25c958f31648a7002f2c135dc9425b4c0caefe24dd09e105252000000000000, 0x56abdeea47ab95260c1dbe4264b7c2fd6120418d5cb96d7e5e191a0cec47768e7be9cacf831127f0099cf6421484c80c5c2420bceb9c10667093292d20c3e7ab2d015dfc3942b84b565573c12f4ba836ced540373eebeeaf6578b4b93d2a3bb42853329a241db07829000000000000, 0xad736d5a1935635588f1098dc21e593f202b9b90f5a9bb9a67eb47bf424ac4137c38cefc42f368e39dca384295d22e4ad09fb1fdf2f1e433acf7315feaa073ecbe5b7afe14ddf12830d0196258060e970be9091bade6293a7da77080352802ef6febaa2846656f8fd000000000000, 0x542a8882c7bd04a454e89891341548a94d7f3524c1797fe3de9cb407245758b5270886439bd0563eac23fc4bad9f23b32b0a15a27e9ec7ceaebc0963f897cdfe712559ef316d4122be06d15bde5bf978b26c87bbe672d46706151ee620e5960770b33946e881d59916800000000000, 0x13a951b6b2b8d6b827977ccdb527442f6e5bd893cca3bb5a80a104d4e3501748da4125bac658a6da58c5269b6392df2724a2fa9c469df3d38dc8f98a058e1fea40be4a9166ac0411eba6381b333297ad195d3161fae1047cc2ef648496aa40fc527ebb0a1bb67b446a800000000000, 0x63a97d4b44346dd125316b9fa33424200ba8565f474797269f6f29dd65c5d2d2f54108e9e0868ada31fe967be720e656e9efbadb36277dcca1cf437716a0fafe45c2af24b27dcb8be8eb3130dba07ea5302dd6bcd1e5d44f74be5efc3a20ca7b5f80e07bff89c81cd6600000000000, 0x1fa4a230f72125e6621aa2114a7711fe2d9cb5705560554fe02a801dda511efc6f1ed8bce4ceaa66874add48f6ab8fac5bcefdc39699f64891ec2fc014aca2df99b0a94bc0646fcf412f54bcb3f9ff14538528d234557bc207d8ea40bf3995e59e06eae5b740bb3c1f600000000000, 0x0, 0x0, 0x70919308d79b9cc718e4222cc9a07365ee8cb8ea6109fce2c272f994c6ffb79674eecee85a4c69dfca41f0a8003d6400ad91367634c262ca20818a07ab84914b727ca5a471dd11047ad8710776196e3e52a76c49f55730c0ada90bb4d92caa6b12243f9e950ce7451c600000000000, 0x311a8b41e7e5e78b97145c8190bafbdbfe1f4f02615c25c42c8c2b27699bfb72df450d8d28b71f0bbb3cd4db5b3c812aca810ac55182ffbfe0df3af68eed56f3fc956fc9069fbb74a4fc51ee8c03b34e4d8880f9db26e6ccc97e8ec02fe9200eb9eca21dec66c05676000000000000, 0xb8dc09b5ce19d5294f922de0b89af5b75db5db460709729976a4e2bc3e18c09f6d758de0e63255bc6817a3fa267af8f65209ee9aa46573eb43e7838ce156e454bee725ea1824f4c34a14097c909f7278a9858984c8d8fd4f8d0a4486e27ccf4b56bbb5d5bb931edfcfe00000000000, 0x58eaddea0126e7a3632350241f8a9fe596e50059d58d83cca4261ea0c07724938f8427d98fc3c18395aa8a6ebb34fba184298c95beaeff20e491b7caf9afb5cf357be5bb152cc6bca933bce7ae9d066e7613aeeb3595f7822a181e3ed166260c99b6c3f575ba1788c8600000000000, 0x198c81b06849b4c55f55420ef56824d1a5f24f58409f03d01eef642b777fe7db5838833364b0e0a4919e4cb4f70417aa70534cf67977fcd527cd294d9790d2368c605b468b28f33f7c0bf0f4b104f3b43775061650a73c4adfd0a753d3cb39beeee3c8ba4134734a53c00000000000, 0xc119bedc7b3ecd5be84d3eb920d20b3a64e2cfc5d8a9e9850cbda8afc2f270a2b1df1f0dfc598862265fc6fe8ac4c1ad15176fd2571471175b6aae1b70f9c983de4e4e367a6d32c7623a1af62a43db451cd5f4f5e07a5f3a85718cde79aad336aa06adc275b5c6532c00000000000, 0x1b1caf00c70f900e53734d6c28f6654ca6792e9df84e58a5d5f84509e880e238f741b39cdd3f5520174e7ed54170488993db6622d38abe1d241b8073e93f80eee6c9e8639349c6121818db0187ebc5486ef24aa05af17c8727b4b33d646829e3de14c86660ffb3c53e000000000000, 0xd7940db779c1deeff5c45192b763831e54dbfd295d9920d7c819369b999323eb1766399ca6fc22b8c9cb0e8c0aaae7ca12d551b370913799681908db5e0c448c1cc1c1088bcf556d98aac24d642e0097d4f381769c20169bb2fe780064b989afa0ecf271d4c245b9b000000000000, 0x7efa19acec52fd5cc6e3d80ae7de5f38875ce9174b127885484d468cef4c60fd6a311cc8e6ba150423c1fad13cf48b4673b6eaab9a638f3dd17435edaddd6ee37c880a499d4f60bc545d9ad5ab9e1a7a1206f9976cec6e085d1795c4db26992379689032058290694dc00000000000, 0x4262b4e2c913e67905c3eefe83dd0b17577acc1f4007bc9b242a055f82cc4df52b25ec0666ab85f6d091bfdb1e9f60ddcccc0a2f30e44393e4f0ec0460342c483919f8c94466a2351a0969433a7f20614555233e0c9b16529f6a201d4af931e9546d7d10935a58c856400000000000], 104400433928028082062528⟩
 def rows : List Row := [r0, r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16, r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31, r32, r33, r34, r35, r36, r37, r38, r39, r40, r41, r42, r43, r44, r45, r46, r47, r48, r49, r50, r51, r52, r53, r54, r55, r56, r57, r58, r59, r60, r61, r62, r63, r64, r65, r66, r67, r68, r69, r70, r71, r72, r73, r74, r75, r76, r77, r78, r79, r80, r81, r82, r83, r84, r85, r86, r87, r88, r89, r90, r91, r92, r93, r94, r95, r96, r97, r98, r99, r100, r101, r102, r103, r104, r105, r106, r107, r108, r109, r110, r111, r112, r113, r114, r115, r116, r117, r118, r119, r120, r121, r122, r123, r124, r125, r126, r127, r128, r129, r130, r131, r132, r133, r134, r135, r136, r137, r138, r139, r140, r141, r142, r143, r144, r145, r146, r147, r148, r149, r150, r151, r152, r153, r154, r155, r156, r157, r158, r159, r160, r161, r162, r163, r164, r165, r166, r167, r168, r169, r170, r171, r172, r173, r174, r175, r176, r177, r178, r179, r180, r181, r182, r183, r184, r185, r186, r187, r188, r189, r190, r191, r192, r193, r194, r195, r196, r197, r198, r199, r200, r201, r202, r203, r204, r205, r206, r207, r208, r209, r210, r211, r212, r213, r214, r215, r216, r217, r218, r219, r220, r221, r222, r223, r224, r225, r226, r227, r228, r229, r230, r231, r232, r233, r234, r235, r236, r237, r238, r239, r240, r241, r242, r243, r244, r245, r246, r247, r248, r249, r250, r251, r252, r253, r254, r255, r256, r257, r258, r259, r260, r261, r262, r263, r264, r265, r266, r267, r268, r269, r270, r271, r272, r273, r274, r275, r276, r277, r278, r279, r280, r281, r282, r283, r284, r285, r286, r287, r288, r289, r290, r291, r292, r293, r294]
 
+def entry : List Nat → Nat → Nat
+  | [], _ => 0
+  | x :: xs, n => Nat.casesOn n x (entry xs)
+
 def multiplicity (r : Row) : Nat :=
-  (basis0 - (r.sig.map fun j => offset.getD j 0).sum) *
-  den^(2-r.sig.length) * (r.sig.map fun j => u.getD j 0).prod
+  (basis0 - (r.sig.map fun j => entry offset j).sum) *
+  den^(2-r.sig.length) * (r.sig.map fun j => entry u j).prod
 
 def weight (r : Row) : Nat := multiplicity r * r.mass
 
+def sumOn (f : Row → Nat) : List Row → Nat
+  | [] => 0
+  | r :: rs => f r + sumOn f rs
+
 def supply (i : Nat) : Nat :=
-  (rows.map fun r => weight r * r.sig.count i).sum
+  sumOn (fun r => weight r * r.sig.count i) rows
 
 def demand (i : Nat) : Nat :=
-  (rows.map fun r => multiplicity r * r.requests.getD i 0).sum
+  sumOn (fun r => multiplicity r * entry r.requests i) rows
 
-def slot (i : Nat) : Nat := tickets.getD i 0
+def slot (i : Nat) : Nat := entry tickets i
 
 def top (r : Row) : Nat :=
   total * (r.sig.map fun i => slot i * den).prod
 
 def bottom (r : Row) : Nat :=
   multiplicity r * grid^6 * (r.sig.map fun i =>
-    (slot (2*(i/2)) + slot (2*(i/2)+1)) * price.getD i 0).prod
+    (slot (2*(i/2)) + slot (2*(i/2)+1)) * entry price i).prod
 
 /-- Two cross-products certify the exact claimed floor, without division. -/
 def Good (r : Row) : Prop :=
@@ -365,27 +373,100 @@ def goodTest (r : Row) : Bool := by
 def balanceTest (i : Nat) : Bool :=
   decide (0 < slot i ∧ supply i = slot i ∧ demand i = slot i)
 
+private theorem splitBool {a b : Bool} (h : (a && b) = true) :
+    a = true ∧ b = true := by
+  cases a <;> cases b <;> first | exact ⟨rfl, rfl⟩ | contradiction
+
+private def allBelow (f : Nat → Bool) : Nat → Bool
+  | 0 => true
+  | n+1 => f n && allBelow f n
+
+private theorem below {f : Nat → Bool} {i n : Nat}
+    (h : allBelow f n = true) (hi : i < n) : f i = true := by
+  induction n with
+  | zero => exact False.elim (Nat.not_lt_zero i hi)
+  | succ n ih =>
+    have e := splitBool (a := f n) (b := allBelow f n) h
+    cases Nat.eq_or_lt_of_le (Nat.le_of_lt_succ hi) with
+    | inl eq => exact eq.symm ▸ e.1
+    | inr lt => exact ih e.2 lt
+
+private def every {α : Type} (f : α → Bool) : List α → Bool
+  | [] => true
+  | x :: xs => f x && every f xs
+
+private theorem each {α : Type} {f : α → Bool} {x : α} {xs : List α}
+    (h : every f xs = true) (hx : x ∈ xs) : f x = true := by
+  change List.Mem x xs at hx
+  induction hx with
+  | head ys => exact (splitBool (a := f x) (b := every f ys) h).1
+  | @tail y ys _ ih => exact ih (splitBool (a := f y) (b := every f ys) h).2
+
+private theorem step {f : Nat → Bool} {n : Nat}
+    (a : f n = true) (b : allBelow f n = true) :
+    allBelow f (n+1) = true := by
+  change (f n && allBelow f n) = true
+  rw [a, b]
+  <;> rfl
+
 theorem dimensions : rows.length = 295 ∧ tickets.length = 36 ∧
-    u.length = 36 ∧ price.length = 36 ∧ offset.length = 36 := by native_decide
+    u.length = 36 ∧ price.length = 36 ∧ offset.length = 36 := by decide +kernel
 
-theorem mass_checked : (rows.map weight).sum = total := by native_decide
+theorem mass_checked : (rows.map weight).sum = total := by decide +kernel
 
-private theorem balance_tested : (List.range 36).all balanceTest = true := by native_decide
+private theorem b0 : allBelow balanceTest 0 = true := rfl
+private theorem b1 : allBelow balanceTest 1 = true := step (f := balanceTest) (n := 0) (by decide +kernel) b0
+private theorem b2 : allBelow balanceTest 2 = true := step (f := balanceTest) (n := 1) (by decide +kernel) b1
+private theorem b3 : allBelow balanceTest 3 = true := step (f := balanceTest) (n := 2) (by decide +kernel) b2
+private theorem b4 : allBelow balanceTest 4 = true := step (f := balanceTest) (n := 3) (by decide +kernel) b3
+private theorem b5 : allBelow balanceTest 5 = true := step (f := balanceTest) (n := 4) (by decide +kernel) b4
+private theorem b6 : allBelow balanceTest 6 = true := step (f := balanceTest) (n := 5) (by decide +kernel) b5
+private theorem b7 : allBelow balanceTest 7 = true := step (f := balanceTest) (n := 6) (by decide +kernel) b6
+private theorem b8 : allBelow balanceTest 8 = true := step (f := balanceTest) (n := 7) (by decide +kernel) b7
+private theorem b9 : allBelow balanceTest 9 = true := step (f := balanceTest) (n := 8) (by decide +kernel) b8
+private theorem b10 : allBelow balanceTest 10 = true := step (f := balanceTest) (n := 9) (by decide +kernel) b9
+private theorem b11 : allBelow balanceTest 11 = true := step (f := balanceTest) (n := 10) (by decide +kernel) b10
+private theorem b12 : allBelow balanceTest 12 = true := step (f := balanceTest) (n := 11) (by decide +kernel) b11
+private theorem b13 : allBelow balanceTest 13 = true := step (f := balanceTest) (n := 12) (by decide +kernel) b12
+private theorem b14 : allBelow balanceTest 14 = true := step (f := balanceTest) (n := 13) (by decide +kernel) b13
+private theorem b15 : allBelow balanceTest 15 = true := step (f := balanceTest) (n := 14) (by decide +kernel) b14
+private theorem b16 : allBelow balanceTest 16 = true := step (f := balanceTest) (n := 15) (by decide +kernel) b15
+private theorem b17 : allBelow balanceTest 17 = true := step (f := balanceTest) (n := 16) (by decide +kernel) b16
+private theorem b18 : allBelow balanceTest 18 = true := step (f := balanceTest) (n := 17) (by decide +kernel) b17
+private theorem b19 : allBelow balanceTest 19 = true := step (f := balanceTest) (n := 18) (by decide +kernel) b18
+private theorem b20 : allBelow balanceTest 20 = true := step (f := balanceTest) (n := 19) (by decide +kernel) b19
+private theorem b21 : allBelow balanceTest 21 = true := step (f := balanceTest) (n := 20) (by decide +kernel) b20
+private theorem b22 : allBelow balanceTest 22 = true := step (f := balanceTest) (n := 21) (by decide +kernel) b21
+private theorem b23 : allBelow balanceTest 23 = true := step (f := balanceTest) (n := 22) (by decide +kernel) b22
+private theorem b24 : allBelow balanceTest 24 = true := step (f := balanceTest) (n := 23) (by decide +kernel) b23
+private theorem b25 : allBelow balanceTest 25 = true := step (f := balanceTest) (n := 24) (by decide +kernel) b24
+private theorem b26 : allBelow balanceTest 26 = true := step (f := balanceTest) (n := 25) (by decide +kernel) b25
+private theorem b27 : allBelow balanceTest 27 = true := step (f := balanceTest) (n := 26) (by decide +kernel) b26
+private theorem b28 : allBelow balanceTest 28 = true := step (f := balanceTest) (n := 27) (by decide +kernel) b27
+private theorem b29 : allBelow balanceTest 29 = true := step (f := balanceTest) (n := 28) (by decide +kernel) b28
+private theorem b30 : allBelow balanceTest 30 = true := step (f := balanceTest) (n := 29) (by decide +kernel) b29
+private theorem b31 : allBelow balanceTest 31 = true := step (f := balanceTest) (n := 30) (by decide +kernel) b30
+private theorem b32 : allBelow balanceTest 32 = true := step (f := balanceTest) (n := 31) (by decide +kernel) b31
+private theorem b33 : allBelow balanceTest 33 = true := step (f := balanceTest) (n := 32) (by decide +kernel) b32
+private theorem b34 : allBelow balanceTest 34 = true := step (f := balanceTest) (n := 33) (by decide +kernel) b33
+private theorem b35 : allBelow balanceTest 35 = true := step (f := balanceTest) (n := 34) (by decide +kernel) b34
+private theorem b36 : allBelow balanceTest 36 = true := step (f := balanceTest) (n := 35) (by decide +kernel) b35
+
+private theorem balance_tested : allBelow balanceTest 36 = true := b36
 theorem balances (i : Nat) (hi : i < 36) :
     0 < slot i ∧ supply i = slot i ∧ demand i = slot i := by
-  have h := List.all_eq_true.mp balance_tested i (List.mem_range.mpr hi)
+  have h := below balance_tested hi
+  unfold balanceTest at h
   exact of_decide_eq_true h
 
-private theorem gains_tested : rows.all goodTest = true := by native_decide
+private theorem gains_tested : every goodTest rows = true := by decide +kernel
 theorem gains (r : Row) (hr : r ∈ rows) : Good r := by
-  have h := List.all_eq_true.mp gains_tested r hr
-  unfold goodTest at h
-  exact @of_decide_eq_true (Good r) (by unfold Good; infer_instance) h
+  exact @of_decide_eq_true (Good r) (by unfold Good; infer_instance) (each (f := goodTest) (xs := rows) (x := r) gains_tested hr)
 
 theorem minimum_attained : ∃ r ∈ rows, r.gain = minimum := by
-  exact ⟨r0, List.mem_cons_self, by native_decide⟩
+  exact ⟨r0, List.mem_cons_self, by decide +kernel⟩
 
-theorem signatures_distinct : (rows.map Row.sig).Nodup := by native_decide
+theorem signatures_distinct : (rows.map Row.sig).Nodup := by decide +kernel
 
 theorem certificate :
     rows.length = 295 ∧ (rows.map Row.sig).Nodup ∧
