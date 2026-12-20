@@ -4,6 +4,9 @@ Working repository for computer-assisted lower bounds on Θ(C₇), the Shannon c
 (constant 9a in the [optimization constants tracker](https://teorth.github.io/optimizationproblems/constants/9a.html)).
 The exact value is open. The best upper bound is the Lovász bound 7cos(π/7)/(1+cos(π/7)) ≈ 3.3177.
 
+**Author:** Rethna Pulikkoonattu, with substantial assistance from AI systems
+(Anthropic Claude and OpenAI Codex); see [AI assistance](#ai-assistance).
+
 ## Status (20 December 2026)
 
 | Bound | Source | Status |
@@ -59,5 +62,14 @@ are rejected at the new rate.
 
 ## AI assistance
 
-AI tools (OpenAI Codex and Anthropic Claude) were used for exploration, numerical tuning, programming,
-verification and drafting. All claims here are computational and await independent review.
+The findings in this repository were obtained with substantial help from AI systems, and this is part of the
+record of every result reported here:
+
+- **OpenAI Codex** carried out the mathematical exploration, numerical tuning and programming that produced the
+  retuned parameter file, and drafted the original notes.
+- **Anthropic Claude** (Claude Code) independently replayed the certificate, compared the checker with the
+  hypotheses of Mira's proposition, tested the sharpness of the bound, prepared this repository, and is running
+  the ongoing structural search.
+
+Rethna Pulikkoonattu directed the work and is responsible for the claims. All results are computational and
+await independent review. Any later result added here will state which AI systems contributed to it.
