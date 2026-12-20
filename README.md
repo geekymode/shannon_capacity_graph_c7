@@ -5,10 +5,10 @@ How many messages can you send through a noisy channel if **even one possible de
 That question leads to the Shannon capacity of the seven-cycle, $C_7$. Its exact value remains open. This repository presents a computer-assisted lower bound and the code to check it.
 
 $$
-\boxed{3.2588521256608499 < \Theta(C_7) \leq \frac{7\cos(\pi/7)}{1+\cos(\pi/7)} \approx 3.317667207394096}
+\boxed{3.25885212577686563 < \Theta(C_7) \leq \frac{7\cos(\pi/7)}{1+\cos(\pi/7)} \approx 3.317667207394096}
 $$
 
-[Our result](#the-result-in-this-repository) · [Run the verification](#reproduce-the-matching-refinement) · [Certificate and method](matching-9a/) · [Tracker submission](https://github.com/teorth/optimizationproblems/pull/1319)
+[Our result](#the-result-in-this-repository) · [Run the verification](#reproduce-the-matching-refinement) · [Certificate and method](matching-coupled-9a/) · [Public tracker](https://teorth.github.io/optimizationproblems/constants/9a.html)
 
 ## From a channel to a graph
 
@@ -85,21 +85,25 @@ The [constant 9a tracker](https://teorth.github.io/optimizationproblems/constant
 
 ## The result in this repository
 
-**Rethna Pulikkoonattu**, with [AI assistance](#ai-assistance). The new lower bound is **3.2588521256608499**, a gain of **0.0000000010312050** over our [previous certificate](https://github.com/geekymode/shannon_capacity_graph_c7/tree/957e6e78e8119ac7009feae91809dad9ec818117/matching-9a).
+**Rethna Pulikkoonattu**, with [AI assistance](#ai-assistance). The provisional lower bound is **3.25885212577686563**. This raises the bound recorded in [merged PR #1319](https://github.com/teorth/optimizationproblems/pull/1319) by exactly **0.00000000011601573**.
 
-We changed the way smaller codes are combined at 18 positions in Abdul-Hadi’s construction, introduced a new 19-word component, and retuned the numerical parameters. The matching theorem and verification programs are unchanged. All three local checks passed. The result awaits independent review, and we make no claim of global priority.
+The new plan keeps the 202-node construction and all 46 groups of coupled requests. In groups 35 and 43 we changed which component codes are combined in a joint request. We then reoptimized the ordinary policies and both parameter vectors. The [method notes](matching-coupled-9a/README.md) list both changes and explain how to check them.
+
+All three local verification programs passed. The result depends on Abdul-Hadi’s matching theorem and awaits independent review.
 
 ### Reproduce the matching refinement
 
-Run the following from the repository root with Python 3.11+, a C11 compiler, curl and tar.
+Run the following from the repository root with Python 3.11+, a C11 compiler, curl, tar and cmp.
 
 ```sh
-./matching-9a/replay.sh
+./matching-coupled-9a/replay.sh
 ```
 
-The script downloads a pinned archive, checks its SHA-256 digest, regenerates the
-[certificate](matching-9a/proof.json) and runs two additional audits.
-See the [method and verification notes](matching-9a/README.md) and [full log](matching-9a/replay.log).
+The script checks the pinned source archive’s SHA-256 digest, runs the original verifier on the [new plan](matching-coupled-9a/plan.json), compares the regenerated [certificate](matching-coupled-9a/proof.json) byte for byte and runs two more audits. See the [verification log](matching-coupled-9a/replay.log).
+
+## Earlier result · matching-9a
+
+The [previous certificate](matching-9a/) gives **3.2588521256608499**. It introduced a 19-word component, redirected 18 roots and retuned the numerical parameters. Run `./matching-9a/replay.sh` to reproduce that result separately.
 
 ## Earlier result · retune-9a
 
@@ -150,7 +154,8 @@ pinned public sources by `fetch_upstream.sh` and are not redistributed here.
 The findings in this repository were obtained with substantial help from AI systems, and this is part of the
 record of every result reported here:
 
-- **OpenAI Codex** searched for the modified component codes, retuned and tested the matching threshold, illustrated the introduction, ran the upstream checks, and prepared the replay script and documentation.
+- **OpenAI Codex** assisted with the coupled-query search, policy optimization, replay and documentation of the latest result.
+- For the previous matching certificate, **OpenAI Codex** searched for the modified component codes, retuned and tested the matching threshold, illustrated the introduction, ran the upstream checks, and prepared the replay script and documentation.
 - For the earlier result, **OpenAI Codex** carried out the mathematical exploration, numerical tuning and programming that produced the
   retuned parameter file, and drafted the original notes.
 - **Anthropic Claude** (Claude Code) independently replayed the earlier retuning certificate, compared the checker with the
