@@ -11,9 +11,9 @@ left [307, 280, 250, 280, 226] {(0, 0): 89, (1, 0): 741, (0, 1): 315, (2, 0): 21
 right [430, 343, 267, 343, 261] {(0, 0): 89, (0, 1): 1056, (0, 2): 5184} {'required': 12875466, 'request': 11766}
 policies 78 supply 18 physical lists 92 role profiles 359
 signatures 295 smallest positive weight bits 883
-counts 295 multiplier bits 25735 total bits 26632 least relative gain 101006871461242472824749 at ()
-total SHA-256 4926c3ca7f79c193ba9de0c5b251604e01858196c1f7ed2762c6ab610545c9e3
-PASS two-sided requests 3258852124629475700000000000000
+counts 295 multiplier bits 25725 total bits 26621 least relative gain 100811628926388463935444 at ()
+total SHA-256 0971f5b1d016910f2c4db7f573e460b16439e9411a464ab1244ad78e48b79ec8
+PASS two-sided requests 3258852124629644900000000000000
 ten 137987072 134753 27512
 physical pairs 63369790
 all pairs of equal widths 1661 separated 603 nodes by width [(1, 17), (2, 20), (3, 36), (4, 23), (5, 22), (6, 12), (7, 11), (8, 11), (9, 10)]
@@ -23,10 +23,10 @@ paired rows by class {1: 46, 0: 46, 2: 92}
 pair scans [[12863700, 0, 348, 3300, 6210, 1908], [12863700, 5490, 919, 5357, 0, 0]] table sizes [[307, 280, 250, 280, 226], [430, 343, 267, 343, 261]]
 joint lists 91 91 classes 357 357
 choices 416358 expanded 5851822 balances 36
-total SHA-256 4926c3ca7f79c193ba9de0c5b251604e01858196c1f7ed2762c6ab610545c9e3
-PASS 3258852124629475700000000000000 295 gain floors 101006871461242472824749 ()
+total SHA-256 0971f5b1d016910f2c4db7f573e460b16439e9411a464ab1244ad78e48b79ec8
+PASS 3258852124629644900000000000000 295 gain floors 100811628926388463935444 ()
 independent tables [307, 280, 250, 280, 226] [430, 343, 267, 343, 261] 92 359
 positive coarse choices 416358 expanded count J 5851822 repeated in one or both blocks 495220
-Z digest 4926c3ca7f79c193ba9de0c5b251604e01858196c1f7ed2762c6ab610545c9e3 gain floor 101006871461242472824749 where [()]
+Z digest 0971f5b1d016910f2c4db7f573e460b16439e9411a464ab1244ad78e48b79ec8 gain floor 100811628926388463935444 where [()]
 P* 5852118 D(L,R) upper 4.51811067e-32 logW/S lower 99999988227.0 n/S upper 4200000000000000000000006300
 PASS expansion by block, 36 equalities, finite endpoints, 21 direct inequalities

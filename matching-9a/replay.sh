@@ -18,12 +18,16 @@ if sha256(Path(sys.argv[1]).read_bytes()).hexdigest() != '05b062d5e18e42edb935ec
 PY
 tar -xzf "$archive" -C "$tmp" anc
 cd "$tmp/anc"
-python3 -IB - <<'PY'
+python3 -IB - "$here/update.json" <<'PY'
+import sys
 from pathlib import Path
 import json
 p = json.loads(Path('matching/offers-plan.json').read_bytes())
 assert p['numerator'] == 3258852124626000000000000000000
-p['numerator'] = 3258852124629475700000000000000
+delta = json.loads(Path(sys.argv[1]).read_bytes())
+assert set(delta)=={'numerator','x','u'}
+assert delta['numerator']==3258852124629644900000000000000
+p.update(delta)
 Path('plan.json').write_text(json.dumps(p))
 PY
 python3 -IB -c 'import sys,runpy;sys.path.insert(0,"matching");runpy.run_path("matching/bilateral.py",run_name="__main__")' \

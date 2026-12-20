@@ -9,23 +9,24 @@ The exact value is open. The best upper bound is the Lovász bound 7cos(π/7)/(1
 
 ## Best result in this repository
 
-$$\boxed{\Theta(C_7) > 3.2588521246294757}$$
+$$\boxed{\Theta(C_7) > 3.2588521246296449}$$
 
 This is a numerical refinement of Nazeeh Abdul-Hadi’s
 [matching construction](https://github.com/nazeeh111/open-mathematics/tree/0a939e165ae0679b2c36bb6efc2550636bdbe60f/problems/40-shannon-capacity-c7/matching).
-We increased the trial rate in his existing plan and recomputed the exact balancing multipliers.
-The construction, policies, prices and verification programs are unchanged.
+We retuned the two parameter vectors `x` and `u` at a higher trial rate and recomputed the exact balancing multipliers.
+The construction, policies and verification programs are unchanged.
 
 | Source | Strict lower bound | Gain of our matching result over this row |
 |---|---:|---:|
-| [Tracker 9a](https://teorth.github.io/optimizationproblems/constants/9a.html), Tir2026-9a-v2 | 3.2588494081150236 | 0.0000027165144521 |
-| [Earlier retuning](retune-9a/) in this repository | 3.2588494081150236867 | 0.0000027165144520133 |
-| Abdul-Hadi, archived offers plan | 3.258852124626 | 0.0000000000034757 |
-| **[Matching refinement](matching-9a/)** | **3.2588521246294757** | — |
+| [Tracker 9a](https://teorth.github.io/optimizationproblems/constants/9a.html), Tir2026-9a-v2 | 3.2588494081150236 | 0.0000027165146213 |
+| [Earlier retuning](retune-9a/) in this repository | 3.2588494081150236867 | 0.0000027165146212133 |
+| Abdul-Hadi, archived offers plan | 3.258852124626 | 0.0000000000036449 |
+| [Previous matching result](https://github.com/geekymode/shannon_capacity_graph_c7/tree/d35a524ebdc8f162dc8c14f48345c1e227a1e26d/matching-9a) | 3.2588521246294757 | 0.0000000000001692 |
+| **[Matching refinement](matching-9a/)** | **3.2588521246296449** | — |
 
 The tracker comparison uses the entry visible on 19 December 2026. Almost all of the gain
 over that entry comes from Abdul-Hadi’s work. The new threshold passed three local
-computations and awaits independent review. We make no claim of global priority.
+computations and awaits independent review. We make no claim of global priority. The tracker submission is [PR #1319](https://github.com/teorth/optimizationproblems/pull/1319).
 
 ### Reproduce the matching refinement
 
