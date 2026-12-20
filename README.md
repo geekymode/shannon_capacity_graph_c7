@@ -50,12 +50,13 @@ Here $I(X;Y)$ is mutual information and $G_W$ is the confusability graph. Graph 
 | 1% | 2.7266 | $\log_2\Theta(C_7)$ |
 | 0% | 2.8074 | $\log_2 7$ |
 
-A rare shift is still possible. Only when its probability reaches zero do the confusability edges disappear. For background, see [Shannon’s zero-error paper](https://doi.org/10.1109/TIT.1956.1056798) and [Ankur Moitra’s MIT 18.200 lecture, *Error Correction and Shannon’s Noisy Coding Theorem*](https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec20.pdf).
+A rare shift is still possible. Only when its probability reaches zero do the confusability edges disappear.
 
-### Two perspectives from Madhu Sudan’s lectures
+### Which notes cover which question?
 
-- **Ordinary channel capacity.** In [MIT 6.895, *Essential Coding Theory*, Lecture 2](https://people.csail.mit.edu/madhu/FT04/scribe/lect02.pdf) (September 13, 2004), **Madhu Sudan** discusses Shannon’s coding theorem and its converse. The notes are by **Joungkeun Lim**.
-- **Zero-error graph capacity.** In [Harvard CS 229r, *Information Theory in Computer Science*, Lecture 14, pp. 2–3](https://people.seas.harvard.edu/~madhusudan/courses/Spring2019/scribe/lect14-1.pdf#page=2) (March 14, 2019), **Madhu Sudan** contrasts vanishing error with zero error and points to Lovász’s work on graph capacity. The notes are by **Alec Sun**.
+- **How small can the error probability become?** [Ankur Moitra’s MIT 18.200 lecture](https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec20.pdf#page=3) treats the binary symmetric channel and states the capacity formula $1-h_2(p)$. [Madhu Sudan’s MIT 6.895 *Essential Coding Theory*, Lecture 2](https://people.csail.mit.edu/madhu/FT04/scribe/lect02.pdf#page=1) (2004, notes by **Joungkeun Lim**) states the coding theorem and its converse in §2.1. Both are background for ordinary channel capacity.
+- **What changes when errors are forbidden?** [Madhu Sudan’s Harvard CS 229r, Lecture 14, §5, pp. 2–3](https://people.seas.harvard.edu/~madhusudan/courses/Spring2019/scribe/plect14-3.pdf#page=2) (2019, notes by **Ben Chen**) briefly contrasts the two error criteria and connects zero-error communication to graph capacity. [Alec Sun’s preliminary notes](https://people.seas.harvard.edu/~madhusudan/courses/Spring2019/scribe/lect14-1.pdf#page=2) cover the same discussion.
+- **Which way does the inequality go?** The Harvard §5 notes refer to lower bounds when discussing Lovász. For the direction of the theta inequality, use [László Lovász’s original paper](https://people.orie.cornell.edu/miketodd/cornellonly/or637/lovshannon.pdf). It gives the **upper bound** $\Theta(G)\leq\vartheta(G)$. Explicit zero-error codes give lower bounds. For the original formulation, see [Claude Shannon’s 1956 paper](https://doi.org/10.1109/TIT.1956.1056798).
 
 ## Why two uses beat repetition
 
@@ -92,7 +93,7 @@ $$
 \alpha(G^{\boxtimes n})\le\vartheta(G^{\boxtimes n})=\vartheta(G)^n.
 $$
 
-Taking $n$th roots gives $\Theta(G)\le\vartheta(G)$. For odd cycles, [Lovász’s 1979 paper](https://people.orie.cornell.edu/miketodd/cornellonly/or637/lovshannon.pdf) gives the exact theta value
+Taking $n$th roots gives $\Theta(G)\le\vartheta(G)$. For odd cycles, [Corollary 5 of Lovász’s 1979 paper, p. 5](https://people.orie.cornell.edu/miketodd/cornellonly/or637/lovshannon.pdf#page=5) gives the exact theta value
 
 $$
 \vartheta(C_m)=\frac{m\cos(\pi/m)}{1+\cos(\pi/m)}.
