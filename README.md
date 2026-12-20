@@ -2,13 +2,23 @@
 
 How many messages can you send through a noisy channel if **even one possible decoding error is unacceptable**? With seven symbols arranged in a circle, suppose the receiver sees either the symbol you sent or its clockwise neighbor. One use can carry three perfectly distinguishable messages. Two uses can carry **ten**, beating the nine you get by repeating the best one-use strategy. How much better can longer blocks do?
 
-That question leads to the Shannon capacity of the seven-cycle, $C_7$. Its exact value remains open. This repository presents a computer-assisted lower bound and the code to check it.
+That question leads to the Shannon capacity of the seven-cycle, $C_7$. Its exact value remains open. Our computer-assisted construction gives the lower bound. **László Lovász** proved the upper bound in 1979.
 
 $$
 \boxed{3.25885212577686563 < \Theta(C_7) \leq \frac{7\cos(\pi/7)}{1+\cos(\pi/7)} \approx 3.317667207394096}
 $$
 
-[Our result](#the-result-in-this-repository) · [Run the verification](#reproduce-the-matching-refinement) · [Certificate and method](matching-coupled-9a/) · [Lean proof guide](C7Lean/) · [Research documents](docs/2026-12-20/) · [Public tracker](https://teorth.github.io/optimizationproblems/constants/9a.html)
+[Shannon and Lovász](#from-claude-shannon-to-lászló-lovász) · [Seven-cycle milestones](#seven-cycle-milestones) · [Our result](#the-result-in-this-repository) · [Run the verification](#reproduce-the-matching-refinement) · [Certificate and method](matching-coupled-9a/) · [Lean proof guide](C7Lean/) · [Research documents](docs/2026-12-20/) · [Public tracker](https://teorth.github.io/optimizationproblems/constants/9a.html)
+
+## From Claude Shannon to László Lovász
+
+**1948 · How much information can a noisy channel carry?** In [*A Mathematical Theory of Communication*](https://web.mit.edu/6.441/spring05/reading/shannon1948.pdf), **Claude E. Shannon** showed that coding over long blocks can make the probability of error arbitrarily small at rates below channel capacity. A decoder may still be wrong on a sufficiently unlikely output.
+
+**1956 · What if every possible output must decode correctly?** In [*The Zero Error Capacity of a Noisy Channel*](https://doi.org/10.1109/TIT.1956.1056798), **Shannon** turned this question into a graph problem. His pentagon example captures the surprise. One use of $C_5$ allows two messages. Two uses allow five: 00, 12, 24, 31 and 43. If two first symbols are adjacent, their second symbols differ by two modulo five. Thus every pair can be distinguished, giving $\Theta(C_5)\ge\sqrt{5}$. Could a longer block do better?
+
+**1979 · A geometric answer.** In [*On the Shannon Capacity of a Graph*](https://people.orie.cornell.edu/miketodd/cornellonly/or637/lovshannon.pdf), **László Lovász** introduced the theta number $\vartheta(G)$. He proved that no block length can beat $\sqrt{5}$ for the pentagon. His method also gave the seven-cycle upper bound displayed above. [See how the proof works](#how-the-lovász-bound-works).
+
+**1979 · A limit of the method.** [Willem H. Haemers](https://doi.org/10.1109/TIT.1979.1056027) used matrix rank to show that some graphs have capacity strictly below their Lovász number. For $C_7$ it remains open whether the two values coincide.
 
 ## From a channel to a graph
 
@@ -40,7 +50,7 @@ Here $I(X;Y)$ is mutual information and $G_W$ is the confusability graph. Graph 
 | 1% | 2.7266 | $\log_2\Theta(C_7)$ |
 | 0% | 2.8074 | $\log_2 7$ |
 
-A rare shift is still possible. Only when its probability reaches zero do the confusability edges disappear. For background, see [Shannon’s zero-error paper](https://doi.org/10.1109/TIT.1956.1056798) and [MIT’s notes on noisy channel coding](https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec20.pdf).
+A rare shift is still possible. Only when its probability reaches zero do the confusability edges disappear. For background, see [Shannon’s zero-error paper](https://doi.org/10.1109/TIT.1956.1056798) and [Ankur Moitra’s MIT 18.200 lecture, *Error Correction and Shannon’s Noisy Coding Theorem*](https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec20.pdf).
 
 ## Why two uses beat repetition
 
@@ -67,21 +77,74 @@ Every code with $M$ messages in $n$ uses proves $\Theta(G)\ge M^{1/n}$. For the 
 ## Why seven is difficult
 
 - **Finite search grows quickly.** The graph has $7^n$ vertices. At length five there are 16,807 words. At length ten there are 282,475,249. This makes even representing all pairs expensive.
-- **The complexity claim needs care.** For arbitrary input graphs, deciding whether an independent set of size at least $k$ exists is NP-complete, and finding a maximum independent set is NP-hard. One way to see the connection is that cliques become independent sets in the complement graph. This general result alone proves no such hardness for the special family of powers of a fixed seven-cycle. It also gives no stopping rule for the supremum. See [complexity lecture notes](https://www.cs.uic.edu/~block/courses/cs505-spring2025/lecture-05.html).
-- **The strongest classical upper bound still leaves a gap.** The Lovász theta number is a semidefinite programming bound. It satisfies $\alpha(G)\le\vartheta(G)$ and multiplies under strong products, so $\Theta(G)\le\vartheta(G)$. For the pentagon, the five words $(i,2i\bmod 5)$ for $i=0,1,2,3,4$ attain the upper bound $\sqrt5$ after taking the square root. For $C_7$, the same upper-bound method gives about 3.317667, beyond the constructions below. See [Lovász’s 1979 paper](https://people.orie.cornell.edu/miketodd/cornellonly/or637/lovshannon.pdf).
+- **The complexity claim needs care.** For arbitrary input graphs, deciding whether an independent set of size at least $k$ exists is NP-complete, and finding a maximum independent set is NP-hard. One way to see the connection is that cliques become independent sets in the complement graph. This general result alone proves no such hardness for the special family of powers of a fixed seven-cycle. It also gives no stopping rule for the supremum. See [Alexander R. Block’s UIC CS 505 lecture on NP-completeness](https://www.cs.uic.edu/~block/courses/cs505-spring2025/lecture-05.html).
 
-### Selected milestones
+## How the Lovász bound works
 
-| Construction | Consequence for $\Theta(C_7)$ |
-|---|---:|
-| Three single symbols | $\ge 3$ |
-| Ten two-symbol words | $\ge \sqrt{10}\approx 3.162278$ |
-| [Polak and Schrijver](https://arxiv.org/abs/1808.07438), 367 words of length five | $\ge 367^{1/5}\approx 3.257866$ |
-| [Itty and collaborators](https://github.com/nathanielitty/lower-bounds-for-shannon-capacity), 134,753 words of length ten | $\ge 134753^{1/10}\approx 3.258021$ |
-| [Tiruviluamala’s second certificate](https://github.com/theslyprofessor/opt-certs-2026-12/tree/059163751e408b5b9ebebb0ce750ddda023480d0/C_9a_v2) | $>3.2588494081150236$ |
-| [Abdul-Hadi’s matching construction](https://github.com/nazeeh111/open-mathematics/tree/0a939e165ae0679b2c36bb6efc2550636bdbe60f/problems/40-shannon-capacity-c7/matching) | $>3.258852124626$ |
+The **Lovász theta number** (also spelled *Lovasz theta*) is the optimum of a semidefinite program. Two properties explain its value for zero-error communication. It bounds the independence number from above and is multiplicative under strong products. Consequently, for every block length $n$,
 
-The [constant 9a tracker](https://teorth.github.io/optimizationproblems/constants/9a.html) maintains a longer history and marks provisional results. The later constructions describe very large codes through rules for combining smaller ones. The checkers verify that the pieces remain distinguishable and that the counts balance, without listing every final word.
+$$
+\alpha(G^{\boxtimes n})\le\vartheta(G^{\boxtimes n})=\vartheta(G)^n.
+$$
+
+Taking $n$th roots gives $\Theta(G)\le\vartheta(G)$. For odd cycles, [Lovász’s 1979 paper](https://people.orie.cornell.edu/miketodd/cornellonly/or637/lovshannon.pdf) gives the exact theta value
+
+$$
+\vartheta(C_m)=\frac{m\cos(\pi/m)}{1+\cos(\pi/m)}.
+$$
+
+| Cycle | Achievable rate | Lovász upper bound | What follows |
+|---|---:|---:|---|
+| Pentagon $C_5$ | $\sqrt{5}$ from Shannon’s five words | $\sqrt{5}$ | Exact capacity |
+| Seven-cycle $C_7$ | $>3.25885212577686563$ from the provisional certificate | $\approx 3.317667207394096$ | The gap remains open |
+
+<details>
+<summary>Why a single geometric construction controls every block length</summary>
+
+Let $A$ be the adjacency matrix of an odd cycle on $m$ vertices and set $c=\cos(\pi/m)$. The eigenvalues of $A$ are $2\cos(2\pi j/m)$ for $j=0,\ldots,m-1$. The smallest is $-2c$, so the matrix
+
+$$
+B=I+\frac{A}{2c}
+$$
+
+is positive semidefinite. It is therefore the Gram matrix of unit vectors $v_0,\ldots,v_{m-1}$. Two distinct nonadjacent vertices have inner product zero. In communication terms, distinguishable symbols get orthogonal vectors.
+
+Let $h$ be the unit vector in the direction of $\sum_i v_i$. Every row of $B$ sums to $1+1/c$, so each squared projection is the same:
+
+$$
+\langle h,v_i\rangle^2=\frac{1+1/c}{m}.
+$$
+
+Represent a word by the tensor product of its symbol vectors. Any two codewords have a distinguishing coordinate, so their tensor products are orthogonal. For a code of size $M$, Bessel’s inequality applied to the unit vector $h^{\otimes n}$ gives
+
+$$
+M\left(\frac{1+1/c}{m}\right)^n\le 1.
+$$
+
+Taking roots yields $M^{1/n}\le mc/(1+c)$ for every $n$. This proves the upper bound directly. Proving that a code attains it is a separate question.
+
+</details>
+
+## Seven-cycle milestones
+
+The numbers below compare different block lengths on the same scale. A code of size $M$ at length $n$ contributes $M^{1/n}$. For example, 108 words in four uses beat 343 words in five uses once we account for the length.
+
+| Year | Researchers and construction | Lower bound on $\Theta(C_7)$ |
+|---|---|---:|
+| 1971 | Leonard D. Baumert, Robert J. McEliece, Eugene Rodemich, H. C. Rumsey Jr., Richard Stanley and Herbert Taylor, *A combinatorial packing problem*. Their packings include 33 words at length three and 343 at length five. | $343^{1/5}\approx3.214096$ |
+| 2002 | Aleksander Vesel and Janez Žerovnik constructed 108 words at length four. | $108^{1/4}\approx3.223710$ |
+| 2017 | K. Ashik Mathew and Patric R. J. Östergård used symmetry and stochastic search to find 350 words at length five. | $350^{1/5}\approx3.227109$ |
+| 2018 preprint, 2019 journal | [Sven Polak and Alexander Schrijver](https://arxiv.org/abs/1808.07438) used circular graphs to reach 367 words at length five. | $367^{1/5}\approx3.257866$ |
+| 2026 | [Nathaniel Itty, Christopher D. Rosin, Chase Carstensen and Daniel Reichman](https://arxiv.org/abs/2607.21517) constructed 134,753 words at length ten, beating $367^2=134{,}689$. | $134753^{1/10}\approx3.258021$ |
+| 2026 | [Yu Gao](https://arxiv.org/abs/2607.27869) developed a recursive construction. [Pjotr Buys, Sven Polak and Jeroen Zuiddam](https://arxiv.org/abs/2607.29681) refined the approach and formalized their bounds in Lean. | $3.258805369885\ldots$ for the latter construction |
+
+[Polak and Schrijver’s historical summary and bibliography](https://arxiv.org/pdf/1808.07438#page=2) document the earlier packings. The [constant 9a tracker](https://teorth.github.io/optimizationproblems/constants/9a.html) records the longer sequence of improvements and flags provisional claims.
+
+### From finite packings to matching
+
+[Mira’s marked-product construction](https://github.com/Mira-Cult/math/tree/85b63806bb4c38a7615f8bb7b33cc95835236d92/notes/combinatorics/shannon-capacity) reserves positions where one part of a code can use space in another. The challenge is to allocate that space while keeping every pair of messages distinguishable. [Nakul Tiruviluamala’s second certificate](https://github.com/theslyprofessor/opt-certs-2026-12/tree/059163751e408b5b9ebebb0ce750ddda023480d0/C_9a_v2) reached $>3.2588494081150236$.
+
+[Nazeeh Abdul-Hadi](https://github.com/nazeeh111/open-mathematics/tree/0a939e165ae0679b2c36bb6efc2550636bdbe60f/problems/40-shannon-capacity-c7/matching) developed the matching construction used here. A block can offer positions to its children while requesting positions at its parent. His archived plan reached $>3.258852124626$. Our contribution is a refinement of that plan.
 
 ## The result in this repository
 
@@ -163,7 +226,7 @@ are rejected at the new rate.
    ([paper source](https://github.com/Mira-Cult/math/blob/85b63806bb4c38a7615f8bb7b33cc95835236d92/notes/combinatorics/shannon-capacity/paper/paper.tex)).
    The inequalities tested by the checker were compared with the hypotheses of that proposition and agree.
    The proof of the proposition itself has not been independently refereed here.
-2. The correctness of the checker published with the Tir2026-9a-v2 entry
+2. The correctness of Nakul Tiruviluamala’s checker for the Tir2026-9a-v2 entry
    ([pinned source](https://github.com/theslyprofessor/opt-certs-2026-12/tree/059163751e408b5b9ebebb0ce750ddda023480d0/C_9a_v2)),
    in particular its finite separation tests. This is the same dependency as the Tir2026-9a-v2 row of the
    [tracker page](https://teorth.github.io/optimizationproblems/constants/9a.html).
