@@ -1,0 +1,10 @@
+gain 867/10000000000000000000 layout 9ea3334738d64c3e0c8a982f6a8a16156f02e256b7d8d409c451d81f15febd1a
+C_9a v2 (Shannon capacity of C_7) VERIFIED
+  Exact rational lower bound: 32588494081150236867/10000000000000000000
+  Strict decimal lower bound: > 3.2588494081150236867
+  Gain over live record 9a.md: +534619790974422613934871/62500000000000000000000000000
+  Gain over PR #1088:          +8464696867/10000000000000000000
+  Gain over PR #1101 (v1):     +8464575487/10000000000000000000
+  Unmarked surplus (10^-45):   13650433783502548392935064279
+  AST hygiene (zero-float, zero-assert): PASS
+  Negative controls:           8/8 PASS

@@ -1,0 +1,9 @@
+.DS_Store
+__pycache__/
+*.pkl
+# fetched upstream files (see fetch_upstream.sh)
+TirV2-retune/verify_c9a_v2.py
+TirV2-retune/layout_v2.json
+TirV2-retune/side_patch.json
+TirV2-retune/mira_sides.json
+TirV2-retune/data/
