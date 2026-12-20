@@ -52,6 +52,11 @@ Here $I(X;Y)$ is mutual information and $G_W$ is the confusability graph. Graph 
 
 A rare shift is still possible. Only when its probability reaches zero do the confusability edges disappear. For background, see [Shannon’s zero-error paper](https://doi.org/10.1109/TIT.1956.1056798) and [Ankur Moitra’s MIT 18.200 lecture, *Error Correction and Shannon’s Noisy Coding Theorem*](https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec20.pdf).
 
+### Two perspectives from Madhu Sudan’s lectures
+
+- **Ordinary channel capacity.** In [MIT 6.895, *Essential Coding Theory*, Lecture 2](https://people.csail.mit.edu/madhu/FT04/scribe/lect02.pdf) (September 13, 2004), **Madhu Sudan** discusses Shannon’s coding theorem and its converse. The notes are by **Joungkeun Lim**.
+- **Zero-error graph capacity.** In [Harvard CS 229r, *Information Theory in Computer Science*, Lecture 14, pp. 2–3](https://people.seas.harvard.edu/~madhusudan/courses/Spring2019/scribe/lect14-1.pdf#page=2) (March 14, 2019), **Madhu Sudan** contrasts vanishing error with zero error and points to Lovász’s work on graph capacity. The notes are by **Alec Sun**.
+
 ## Why two uses beat repetition
 
 For independent uses of a memoryless channel, two distinct words are confusable exactly when their symbols are **equal or adjacent in every coordinate**. The graph on length-$n$ words with this adjacency rule is the **strong power** $G^{\boxtimes n}$. A single coordinate with distinct, nonadjacent symbols suffices to tell two words apart.
