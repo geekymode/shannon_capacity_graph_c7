@@ -5,10 +5,10 @@ How many messages can you send through a noisy channel if **even one possible de
 That question leads to the Shannon capacity of the seven-cycle, $C_7$. Its exact value remains open. Our computer-assisted construction gives the lower bound. **László Lovász** proved the upper bound in 1979.
 
 $$
-\boxed{3.25885212577686563 < \Theta(C_7) \leq \frac{7\cos(\pi/7)}{1+\cos(\pi/7)} \approx 3.317667207394096}
+\boxed{3.25885212713563726 < \Theta(C_7) \leq \frac{7\cos(\pi/7)}{1+\cos(\pi/7)} \approx 3.317667207394096}
 $$
 
-[Shannon and Lovász](#from-claude-shannon-to-lászló-lovász) · [Seven-cycle milestones](#seven-cycle-milestones) · [Our result](#the-result-in-this-repository) · [Run the verification](#reproduce-the-matching-refinement) · [Certificate and method](matching-coupled-9a/) · [Lean proof guide](C7Lean/) · [Research documents](docs/2026-12-20/) · [Public tracker](https://teorth.github.io/optimizationproblems/constants/9a.html)
+[Shannon and Lovász](#from-claude-shannon-to-lászló-lovász) · [Seven-cycle milestones](#seven-cycle-milestones) · [Our result](#the-result-in-this-repository) · [Run the verification](#reproduce-the-matching-refinement) · [Certificate and method](matching-lift-9a/) · [Lean proof guide](C7Lean/) · [Research documents](docs/2026-12-20/) · [Public tracker](https://teorth.github.io/optimizationproblems/constants/9a.html)
 
 ## From Claude Shannon to László Lovász
 
@@ -102,7 +102,7 @@ $$
 | Cycle | Achievable rate | Lovász upper bound | What follows |
 |---|---:|---:|---|
 | Pentagon $C_5$ | $\sqrt{5}$ from Shannon’s five words | $\sqrt{5}$ | Exact capacity |
-| Seven-cycle $C_7$ | $>3.25885212577686563$ from the provisional certificate | $\approx 3.317667207394096$ | The gap remains open |
+| Seven-cycle $C_7$ | $>3.25885212713563726$ from the provisional certificate | $\approx 3.317667207394096$ | The gap remains open |
 
 <details>
 <summary>Why a single geometric construction controls every block length</summary>
@@ -154,9 +154,13 @@ The numbers below compare different block lengths on the same scale. A code of s
 
 ## The result in this repository
 
-**Rethna Pulikkoonattu**, with [AI assistance](#ai-assistance). The provisional lower bound is **3.25885212577686563**. This raises the bound recorded in [merged PR #1319](https://github.com/teorth/optimizationproblems/pull/1319) by exactly **0.00000000011601573**.
+The [new certificate](matching-lift-9a/) gives the provisional bound **3.25885212713563726**, improving [Felix Kamieth’s threshold](https://github.com/brainsandmolecules/shannon-c7-9a/tree/d067644b6138c1f1d15a3d10216b6b74e6eca7af) by $4.6150415 \times 10^{-10}$. We reoptimized the policies, separated three groups and replaced pairs of words together. Reusing compatible components at widths 6 through 9 improved the result further. The plan uses 43 coupled groups and 205 component nodes. All three computational checks passed. The matching argument still requires independent review.
 
-The new plan keeps the 202-node construction and all 46 groups of coupled requests. In groups 35 and 43 we changed which component codes are combined in a joint request. We then reoptimized the ordinary policies and both parameter vectors. The [method notes](matching-coupled-9a/README.md) list both changes and explain how to check them.
+### Earlier two-query construction
+
+**Rethna Pulikkoonattu**, with [AI assistance](#ai-assistance). The earlier two-query plan reached **3.25885212577686563**. This raises the bound recorded in [merged PR #1319](https://github.com/teorth/optimizationproblems/pull/1319) by exactly **0.00000000011601573**.
+
+The earlier plan keeps the 202-node construction and all 46 groups of coupled requests. In groups 35 and 43 we changed which component codes are combined in a joint request. We then reoptimized the ordinary policies and both parameter vectors. The [method notes](matching-lift-9a/README.md) list both changes and explain how to check them.
 
 All three local verification programs passed. The result depends on Abdul-Hadi’s matching theorem and awaits independent review.
 
@@ -165,12 +169,14 @@ All three local verification programs passed. The result depends on Abdul-Hadi�
 Run the following from the repository root with Python 3.11+, a C11 compiler, curl, tar and cmp.
 
 ```sh
-./matching-coupled-9a/replay.sh
+./matching-lift-9a/replay.sh
 ```
 
-The script checks the pinned source archive’s SHA-256 digest, runs the original verifier on the [new plan](matching-coupled-9a/plan.json), compares the regenerated [certificate](matching-coupled-9a/proof.json) byte for byte and runs two more audits. See the [verification log](matching-coupled-9a/replay.log).
+The script checks the pinned source archive’s SHA-256 digest, runs the original verifier on the [new plan](matching-lift-9a/plan.json), compares the regenerated [certificate](matching-lift-9a/proof.json) byte for byte and runs two more audits. See the [verification log](matching-lift-9a/replay.log).
 
 ## What Lean proves
+
+The [new finite checks](LiftLean/) cover the new certificate. The original C7Lean project below concerns the [earlier two-query plan](matching-coupled-9a/). Its conditional theorem uses the earlier target.
 
 The [Lean 4 supplement](C7Lean/) proves the five-use benchmark and checks parts of the stronger construction. **The decimal bound above remains a computer-assisted result.**
 
@@ -245,6 +251,8 @@ side books and seed data are the work of the contributors listed there; the upst
 pinned public sources by `fetch_upstream.sh` and are not redistributed here.
 
 ## AI assistance
+
+- OpenAI Codex assisted with policy optimization, decoupling, component refinement and replay for the paired substitution result, building on Felix Kamieth’s MIT-licensed certificate.
 
 The findings in this repository were obtained with substantial help from AI systems, and this is part of the
 record of every result reported here:

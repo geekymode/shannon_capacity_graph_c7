@@ -1,0 +1,9 @@
+{"internal_tests": 1292, "leaves": 45, "nodes": 205, "root_edges_undirected": 207}
+{"min_gain": 103365359128959338762449, "min_sig": [[4, 1], [4, 1]], "numerator": 3258852127135637260000000000000, "signatures": 295, "total_bits": 26828, "z_sha256": "4e7b343353fbef49d442203c687e11c4f83bd24612cc29dd6b1fd0837f81f1b7"}
+PASS threshold and difference
+REJECTED minimum gain VERIFICATION FAILED: gain mismatch at row 64
+REJECTED demand VERIFICATION FAILED: supply B != certified demand
+REJECTED signature mass VERIFICATION FAILED: Z total mismatch
+REJECTED duplicate signature VERIFICATION FAILED: duplicate signature ()
+REJECTED duplicate physical word VERIFICATION FAILED: duplicate point in 5D leaf
+REJECTED conflicting roots VERIFICATION FAILED: root edge (A, D) failed at width 1
