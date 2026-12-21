@@ -1,0 +1,32 @@
+input SHA-256 bd89289cda4b9d9866723e28148ce5382e861060d90cc9a7874c650f28611485
+side products 18070 pairs 63369790
+marked rows 6329 tags Counter({1: 3546, 2: 2190, 0: 593}) pairs [18296677, 1335894, 360833, 8604, 2580, 20368] edges ['01', '03', '14', '23', '24']
+plain rows 6329 tags Counter({0: 6329}) pairs [18390886, 1300806, 312756, 0, 0, 20508] edges ['01', '03', '14', '23', '24']
+grammar 1444 nodes 695 internal pairs
+two-entry requests 43 172 rows
+verified refinements 330 states 2374 internal tests 207 root edges
+quartet length 28 distinct shapes 38
+quartet length 29 distinct shapes 8
+left [307, 280, 250, 280, 226] {(0, 0): 89, (1, 0): 741, (0, 1): 315, (2, 0): 2190, (1, 1): 2994} {'required': 12875466, 'request': 3648, 'supply0': 6210, 'supply1': 1908}
+right [427, 342, 267, 342, 261] {(0, 0): 89, (0, 1): 1056, (0, 2): 5184} {'required': 12875466, 'request': 11766}
+policies 77 supply 18 physical lists 90 role profiles 355
+signatures 295 smallest positive weight bits 883
+counts 295 multiplier bits 26118 total bits 27015 least relative gain 102171081194597086197335 at ()
+total SHA-256 085df20836a6317fe73586c1fe4eca688f764ddcd6317957fa867c7ec7bfe901
+PASS two-sided requests 3258852127354876160000000000000
+ten 137987072 134753 27512
+physical pairs 63369790
+all pairs of equal widths 6973 separated 2568 nodes by width [(1, 56), (2, 36), (3, 61), (4, 44), (5, 42), (6, 39), (7, 17), (8, 18), (9, 17)]
+closed positions {1: 6055, 0: 274} start 16
+states 1444 internal tests 695
+paired rows by class {1: 43, 0: 43, 2: 86}
+pair scans [[12863700, 0, 348, 3300, 6210, 1908], [12863700, 5490, 919, 5357, 0, 0]] table sizes [[307, 280, 250, 280, 226], [427, 342, 267, 342, 261]]
+joint lists 89 89 classes 353 353
+choices 417282 expanded 5818121 balances 36
+total SHA-256 085df20836a6317fe73586c1fe4eca688f764ddcd6317957fa867c7ec7bfe901
+PASS 3258852127354876160000000000000 295 gain floors 102171081194597086197335 ()
+independent tables [307, 280, 250, 280, 226] [427, 342, 267, 342, 261] 90 355
+positive coarse choices 417282 expanded count J 5818121 repeated in one or both blocks 493890
+Z digest 085df20836a6317fe73586c1fe4eca688f764ddcd6317957fa867c7ec7bfe901 gain floor 102171081194597086197335 where [()]
+P* 5818417 D(L,R) upper 4.51811067e-32 logW/S lower 99999988227.0 n/S upper 4200000000000000000000006300
+PASS expansion by block, 36 equalities, finite endpoints, 21 direct inequalities
