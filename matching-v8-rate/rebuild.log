@@ -1,0 +1,20 @@
+input SHA-256 bd89289cda4b9d9866723e28148ce5382e861060d90cc9a7874c650f28611485
+side products 18070 pairs 63369790
+marked rows 6329 tags Counter({1: 3546, 2: 2190, 0: 593}) pairs [18296677, 1335894, 360833, 8604, 2580, 20368] edges ['01', '03', '14', '23', '24']
+plain rows 6329 tags Counter({0: 6329}) pairs [18390886, 1300806, 312756, 0, 0, 20508] edges ['01', '03', '14', '23', '24']
+grammar 1444 nodes 695 internal pairs
+components 492 594
+two-entry requests 43 172 rows
+verified refinements 340 states 2391 internal tests 207 root edges
+quartet length 28 distinct shapes 38
+quartet length 29 distinct shapes 8
+custom shapes 123
+right [427, 342, 269, 342, 261] {(0, 0): 96, (0, 1): 1054, (0, 2): 5053} {'required': 12326526, 'request': 11507}
+left [474, 432, 346, 432, 344] {(0, 0): 89, (1, 0): 741, (0, 1): 315, (2, 0): 2190, (1, 1): 2994} {'required': 12875466, 'request': 3648, 'supply0': 6210, 'supply1': 1908}
+local comparisons {'request': 3648, 'supply1': 2364, 'supply0': 6738, 'within': 24} over contacts 11766
+local comparisons {'request': 3648, 'supply1': 2364, 'supply0': 6738, 'within': 24} over contacts 11766
+signatures 664 smallest positive weight bits 872
+counts 664 multiplier bits 54609 total bits 55506 least relative gain 100118191059983749756021 at ()
+total SHA-256 d27d167fafa5550f2fc1b15d35b0f2761a17790201070a23cc280985624511a0
+finite endpoint P* bound 8117877241865825282954378 cost 225904063/2500000000000000000000000000000000000000 log weight/S exceeds 10^10
+PASS schedule 3258852163679695950000000000000 minimum 100118191059983749756021 total bits 55506

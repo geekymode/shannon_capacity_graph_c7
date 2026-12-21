@@ -1,0 +1,19 @@
+base.tar.gz: OK
+matching/search.py: OK
+ten 137987072 134753 27512
+physical pairs 63369790
+all pairs of equal widths 7578 separated 2786 nodes by width [(1, 66), (2, 36), (3, 61), (4, 44), (5, 42), (6, 39), (7, 17), (8, 18), (9, 17)]
+closed positions {1: 6055, 0: 274} start 16
+states 1444 internal tests 695
+independent C pair scan 0 [12863700, 0, 348, 3300, 6210, 1908] required 12875466 tables [474, 432, 346, 432, 344]
+independent C pair scan 1 [12315019, 5357, 919, 5231, 0, 0] required 12326526 tables [427, 342, 269, 342, 261]
+BFS class reconstruction, linked comparisons 11766 conditional views 12750 within rows 24
+joint lists 188 165 classes 1081 933
+choices 1017155 expanded 1227778549 balances 72
+total SHA-256 d27d167fafa5550f2fc1b15d35b0f2761a17790201070a23cc280985624511a0
+PASS 3258852163679695950000000000000 664 gain floors 100118191059983749756021 ()
+independent tables [651, 494, 470, 494, 406] [427, 342, 269, 342, 261] 189 1083
+positive coarse choices 1017155 expanded count J 1227778549 repeated in one or both blocks 397451726
+Z digest d27d167fafa5550f2fc1b15d35b0f2761a17790201070a23cc280985624511a0 gain floor 100118191059983749756021 where [()]
+P* 1227779214 D(L,R) upper 9.03616252e-32 logW/S lower 99999988227.0 n/S upper 4200000000000000000000006300
+PASS expansion by block, 72 equalities, finite endpoints, 21 direct inequalities

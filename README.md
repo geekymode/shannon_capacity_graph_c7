@@ -2,13 +2,13 @@
 
 How many messages can you send through a noisy channel if **even one possible decoding error is unacceptable**? With seven symbols arranged in a circle, suppose the receiver sees either the symbol you sent or its clockwise neighbor. One use can carry three perfectly distinguishable messages. Two uses can carry **ten**, beating the nine you get by repeating the best one-use strategy. How much better can longer blocks do?
 
-That question leads to the Shannon capacity of the seven-cycle, $C_7$. Its exact value remains open. Our computer-assisted construction gives the lower bound. **László Lovász** proved the upper bound in 1979.
+That question leads to the Shannon capacity of the seven-cycle, $C_7$. Its exact value remains open. The [provisional lower bound](matching-v8-rate/) uses Jason Champagne’s v8 construction with a higher trial rate. **László Lovász** proved the upper bound in 1979.
 
 $$
-\boxed{3.25885212735487616 < \Theta(C_7) \leq \frac{7\cos(\pi/7)}{1+\cos(\pi/7)} \approx 3.317667207394096}
+\boxed{3.25885216367969595 < \Theta(C_7) \leq \frac{7\cos(\pi/7)}{1+\cos(\pi/7)} \approx 3.317667207394096}
 $$
 
-[Shannon and Lovász](#from-claude-shannon-to-lászló-lovász) · [Seven-cycle milestones](#seven-cycle-milestones) · [Our result](#the-result-in-this-repository) · [Run the verification](#reproduce-the-matching-refinement) · [Certificate and method](matching-split-9a/) · [Lean proof guide](C7Lean/) · [Research documents](docs/2026-12-20/) · [Public tracker](https://teorth.github.io/optimizationproblems/constants/9a.html)
+[Shannon and Lovász](#from-claude-shannon-to-lászló-lovász) · [Seven-cycle milestones](#seven-cycle-milestones) · [Our result](#the-result-in-this-repository) · [Run the verification](matching-v8-rate/#reproduce) · [Certificate and method](matching-v8-rate/) · [Lean proof guide](C7Lean/) · [Research documents](docs/2026-12-20/) · [Public tracker](https://teorth.github.io/optimizationproblems/constants/9a.html)
 
 ## From Claude Shannon to László Lovász
 
@@ -102,7 +102,7 @@ $$
 | Cycle | Achievable rate | Lovász upper bound | What follows |
 |---|---:|---:|---|
 | Pentagon $C_5$ | $\sqrt{5}$ from Shannon’s five words | $\sqrt{5}$ | Exact capacity |
-| Seven-cycle $C_7$ | $>3.25885212735487616$ from the provisional certificate | $\approx 3.317667207394096$ | The gap remains open |
+| Seven-cycle $C_7$ | $>3.25885216367969595$ from the provisional certificate | $\approx 3.317667207394096$ | The gap remains open |
 
 <details>
 <summary>Why a single geometric construction controls every block length</summary>
@@ -154,6 +154,10 @@ The numbers below compare different block lengths on the same scale. A code of s
 
 ## The result in this repository
 
+The [new rate certificate](matching-v8-rate/) raises Jason Champagne’s v8 threshold by $1.8095 \times 10^{-13}$ with the same geometry and schedule. The verification instructions there apply to the new result. The Lean checks below cover earlier certificates.
+
+### Previous product-split construction
+
 Joint work by **Rethna Pulikkoonattu and Pavan Shivaram**. The conditional product-split certificate gives the provisional lower bound $\Theta(C_7)>3.25885212735487616$. The increase over the preceding 42-tree certificate is exactly $21923810/10^{17}$. See the [plan and verification notes](matching-split-9a/) and the [preceding certificate](matching-lift-9a/).
 
 ### Earlier two-query construction
@@ -164,7 +168,7 @@ The earlier plan keeps the 202-node construction and all 46 groups of coupled re
 
 All three local verification programs passed. The result depends on Abdul-Hadi’s matching theorem and awaits independent review.
 
-### Reproduce the matching refinement
+### Reproduce the earlier product-split certificate
 
 Run the following from the repository root with Python 3.11+, a C11 compiler, curl, tar and cmp.
 
@@ -172,19 +176,19 @@ Run the following from the repository root with Python 3.11+, a C11 compiler, cu
 ./matching-split-9a/replay.sh
 ```
 
-The script checks the pinned source archive’s SHA-256 digest, runs the original verifier on the [new plan](matching-split-9a/plan.json), compares the regenerated [certificate](matching-split-9a/proof.json) byte for byte and runs two more audits. See the [verification log](matching-split-9a/replay.log).
+The script checks the pinned source archive’s SHA-256 digest, runs the original verifier on the [product-split plan](matching-split-9a/plan.json), compares the regenerated [certificate](matching-split-9a/proof.json) byte for byte and runs two more audits. See the [verification log](matching-split-9a/replay.log).
 
 ## What Lean proves
 
-The [new finite checks](SplitLean/) cover the new certificate. The original C7Lean project below concerns the [earlier two-query plan](matching-coupled-9a/). Its conditional theorem uses the earlier target.
+The [product-split checks](SplitLean/) cover the earlier 330-node graph and its arithmetic. No Lean proof here covers the v8 schedule. The original C7Lean project below concerns the [earlier two-query plan](matching-coupled-9a/). Its conditional theorem uses the earlier target.
 
-The [Lean 4 supplement](C7Lean/) proves the five-use benchmark and checks parts of the stronger construction. **The decimal bound above remains a computer-assisted result.**
+The [Lean 4 supplement](C7Lean/) proves the five-use benchmark and checks parts of the earlier two-query construction. **The decimal bound above remains a computer-assisted result.**
 
 | Scope | What was checked |
 |---|---|
 | Unconditional theorem | [Seven.Five.rate](C7Lean/Seven/Five.lean) proves $367^{1/5} \leq \Theta(C_7)$ by showing that each pair of the 367 words can be distinguished in at least one of five coordinates. |
 | Components of the coupled plan | [Dag](C7Lean/Seven/Dag.lean) certifies 202 exported nodes and 207 specified root separations. [Balance](C7Lean/Seven/Balance.lean) checks 295 signatures, 36 balance equations and the gain floors using Lean’s kernel. |
-| Conditional theorem | [Seven.of_matching_count](C7Lean/Seven/Result.lean) derives the stronger bound assuming an expected-weight estimate for a family of separated partial codes. |
+| Conditional theorem | [Seven.of_matching_count](C7Lean/Seven/Result.lean) derives the two-query threshold assuming an expected-weight estimate for a family of separated partial codes. |
 
 The open step in the formalization is to build those codes from the actual scheduling policies and prove that their multiplicities give the required estimate. The [proof guide](C7Lean/README.md) explains the calculation and the boundary between the Python extraction and Lean verification.
 
@@ -258,7 +262,8 @@ The findings in this repository were obtained with substantial help from AI syst
 record of every result reported here:
 
 - **OpenAI Codex** integrated the Lean supplement, checked the build and regenerated exports, and prepared the proof and document guides.
-- **OpenAI Codex** assisted with the coupled-query search, policy optimization, replay and documentation of the latest result.
+- **OpenAI Codex** assisted with the coupled-query search, policy optimization, replay and documentation of the two-query result.
+- **OpenAI Codex** assisted with the v8 rate search, exact checks and documentation.
 - For the previous matching certificate, **OpenAI Codex** searched for the modified component codes, retuned and tested the matching threshold, illustrated the introduction, ran the upstream checks, and prepared the replay script and documentation.
 - For the earlier result, **OpenAI Codex** carried out the mathematical exploration, numerical tuning and programming that produced the
   retuned parameter file, and drafted the original notes.
