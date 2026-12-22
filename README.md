@@ -2,13 +2,13 @@
 
 How many messages can you send through a noisy channel if **even one possible decoding error is unacceptable**? With seven symbols arranged in a circle, suppose the receiver sees either the symbol you sent or its clockwise neighbor. One use can carry three perfectly distinguishable messages. Two uses can carry **ten**, beating the nine you get by repeating the best one-use strategy. How much better can longer blocks do?
 
-That question leads to the Shannon capacity of the seven-cycle, $C_7$. Its exact value remains open. The [provisional lower bound](matching-v8-graph/) uses Jason Champagne’s v8 construction with an improved product graph and refitted prices. **László Lovász** proved the upper bound in 1979.
+That question leads to the Shannon capacity of the seven-cycle, $C_7$. Its exact value remains open. The [provisional lower bound](matching-v14-refit/) uses a joint probability refit of Jason Champagne’s v14 trial 60. **László Lovász** proved the upper bound in 1979.
 
 $$
-\boxed{3.25885216409935619 < \Theta(C_7) \leq \frac{7\cos(\pi/7)}{1+\cos(\pi/7)} \approx 3.317667207394096}
+\boxed{3.258852540557 < \Theta(C_7) \leq \frac{7\cos(\pi/7)}{1+\cos(\pi/7)} \approx 3.317667207394096}
 $$
 
-[Shannon and Lovász](#from-claude-shannon-to-lászló-lovász) · [Seven-cycle milestones](#seven-cycle-milestones) · [Our result](#the-result-in-this-repository) · [Run the verification](matching-v8-graph/#reproduce) · [Certificate and method](matching-v8-graph/) · [Lean proof guide](C7Lean/) · [Research documents](docs/2026-12-20/) · [Public tracker](https://teorth.github.io/optimizationproblems/constants/9a.html)
+[Shannon and Lovász](#from-claude-shannon-to-lászló-lovász) · [Seven-cycle milestones](#seven-cycle-milestones) · [Our result](#the-result-in-this-repository) · [Run the verification](matching-v14-refit/#reproduce) · [Certificate and method](matching-v14-refit/) · [Lean proof guide](C7Lean/) · [Research documents](docs/2026-12-20/) · [Public tracker](https://teorth.github.io/optimizationproblems/constants/9a.html)
 
 ## From Claude Shannon to László Lovász
 
@@ -102,7 +102,7 @@ $$
 | Cycle | Achievable rate | Lovász upper bound | What follows |
 |---|---:|---:|---|
 | Pentagon $C_5$ | $\sqrt{5}$ from Shannon’s five words | $\sqrt{5}$ | Exact capacity |
-| Seven-cycle $C_7$ | $>3.25885216409935619$ from the provisional certificate | $\approx 3.317667207394096$ | The gap remains open |
+| Seven-cycle $C_7$ | $>3.258852540557$ from the provisional certificate | $\approx 3.317667207394096$ | The gap remains open |
 
 <details>
 <summary>Why a single geometric construction controls every block length</summary>
@@ -154,7 +154,15 @@ The numbers below compare different block lengths on the same scale. A code of s
 
 ## The result in this repository
 
-The [improved-graph certificate](matching-v8-graph/) raises the v8-rate threshold by $4.1966024 \times 10^{-10}$. It keeps Jason Champagne’s v8 schedule and changes the product graph and the 72 prices. The verification instructions there apply to the new result.
+The numerical refit is joint work by **Rethna Pulikkoonattu and Pavan Shivaram**.
+
+The [v14 refit](matching-v14-refit/) increases Champagne’s trial 60 threshold of 3.25885254044938 by $1.0762 \times 10^{-10}$. It keeps the same product geometry and request options. The schedule extension still needs mathematical review. The earlier Lean checks do not cover v14.
+
+### Previous v8 results
+
+The earlier graph result gave $\Theta(C_7)>3.25885216409935619$.
+
+The [improved-graph certificate](matching-v8-graph/) raises the v8-rate threshold by $4.1966024 \times 10^{-10}$. It keeps Jason Champagne’s v8 schedule and changes the product graph and the 72 prices. The linked instructions reproduce the v8 graph result.
 
 The preceding [rate certificate](matching-v8-rate/) raises Jason Champagne’s v8 threshold by $1.8095 \times 10^{-13}$ with the same geometry and schedule. The Lean checks below cover earlier certificates.
 
@@ -257,6 +265,8 @@ side books and seed data are the work of the contributors listed there; the upst
 pinned public sources by `fetch_upstream.sh` and are not redistributed here.
 
 ## AI assistance
+
+- **OpenAI Codex** assisted with the v14 numerical refit, computational checks and documentation.
 
 - OpenAI Codex assisted with policy optimization, decoupling, component refinement and replay for the paired substitution result, building on Felix Kamieth’s MIT-licensed certificate.
 
