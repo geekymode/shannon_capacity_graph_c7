@@ -38,7 +38,7 @@ for i in range(0,len(g),40):
 out.append('def gains := ['+','.join('chunk'+str(i) for i in range(0,len(g),40))+'].flatten')
 out.append(f'''
 def threshold : Nat := {tot["threshold"]}
-theorem improved : threshold > 3258852541505000000000000000000 := by decide
+theorem improved : threshold > 3258852541740000000000000000000 := by decide
 theorem complete : allValid packs = true := by native_decide
 theorem exact : ∀ p ∈ packs, (covered p).Perm (legal p) := eachCover complete
 theorem noDuplicates : ∀ p ∈ packs, (covered p).Nodup := by
