@@ -2,13 +2,13 @@
 
 How many messages can you send through a noisy channel if **even one possible decoding error is unacceptable**? With seven symbols arranged in a circle, suppose the receiver sees either the symbol you sent or its clockwise neighbor. One use can carry three perfectly distinguishable messages. Two uses can carry **ten**, beating the nine you get by repeating the best one-use strategy. How much better can longer blocks do?
 
-That question leads to the Shannon capacity of the seven-cycle, $C_7$. Its exact value remains open. The [provisional lower bound](matching-ten-placement/) uses ten-part ternary packings, revised private tree assignments and a probability refit of Jason Champagne’s v14 trial 60. **László Lovász** proved the upper bound in 1979.
+That question leads to the Shannon capacity of the seven-cycle, $C_7$. Its exact value remains open. The [provisional lower bound](matching-ten-graph/) uses ten-part ternary packings, revised private tree assignments, a 996-node refinement and a probability refit of Jason Champagne’s v14 trial 60. **László Lovász** proved the upper bound in 1979.
 
 $$
-\boxed{3.258852543814227 < \Theta(C_7) \leq \frac{7\cos(\pi/7)}{1+\cos(\pi/7)} \approx 3.317667207394096}
+\boxed{3.258852544142089 < \Theta(C_7) \leq \frac{7\cos(\pi/7)}{1+\cos(\pi/7)} \approx 3.317667207394096}
 $$
 
-[Shannon and Lovász](#from-claude-shannon-to-lászló-lovász) · [Seven-cycle milestones](#seven-cycle-milestones) · [Our result](#the-result-in-this-repository) · [Run the verification](matching-ten-placement/#reproduce) · [Certificate and method](matching-ten-placement/) · [Current Lean checks](matching-ten-placement/#reproduce) · [Research documents](docs/2026-12-20/) · [Public tracker](https://teorth.github.io/optimizationproblems/constants/9a.html)
+[Shannon and Lovász](#from-claude-shannon-to-lászló-lovász) · [Seven-cycle milestones](#seven-cycle-milestones) · [Our result](#the-result-in-this-repository) · [Run the verification](matching-ten-graph/#reproduce) · [Certificate and method](matching-ten-graph/) · [Current Lean checks](matching-ten-graph/#reproduce) · [Research documents](docs/2026-12-20/) · [Public tracker](https://teorth.github.io/optimizationproblems/constants/9a.html)
 
 ## From Claude Shannon to László Lovász
 
@@ -102,7 +102,7 @@ $$
 | Cycle | Achievable rate | Lovász upper bound | What follows |
 |---|---:|---:|---|
 | Pentagon $C_5$ | $\sqrt{5}$ from Shannon’s five words | $\sqrt{5}$ | Exact capacity |
-| Seven-cycle $C_7$ | $>3.258852543814227$ from the provisional certificate | $\approx 3.317667207394096$ | The gap remains open |
+| Seven-cycle $C_7$ | $>3.258852544142089$ from the provisional certificate | $\approx 3.317667207394096$ | The gap remains open |
 
 <details>
 <summary>Why a single geometric construction controls every block length</summary>
@@ -156,6 +156,10 @@ The numbers below compare different block lengths on the same scale. A code of s
 
 The ternary packing construction is joint work by **Rethna Pulikkoonattu and Pavan Shivaram**.
 
+The [996-node certificate](matching-ten-graph/) gives the provisional lower bound $\Theta(C_7)>3.258852544142089$. It keeps the ten-part packing and seven revised list placements. The smaller factors of widths 3 through 9 now use roots from the [v8 graph](matching-v8-graph/), while widths 1 and 2 keep the trial 60 roots. After refitting the schedule and increasing the numerator, the threshold rises by $3.27862 \times 10^{-10}$. The [replay](matching-ten-graph/replay.sh) checks the graph and exact arithmetic. The global matching argument still needs independent review.
+
+### Combining the placements with the ten-part covers
+
 The [combined certificate](matching-ten-placement/) gives the provisional lower bound $\Theta(C_7)>3.258852543814227$. It places the ten-part covers on the revised private trees and refits the schedule. Seven lists change the factors used by two ordinary policies and seven paired requests. Their 196 product words stay fixed. The resulting threshold is $3.220645 \times 10^{-10}$ above the previous ten-part trial. The [replay](matching-ten-placement/replay.sh) checks the combined construction directly. The matching and scheduling assumptions still require independent review.
 
 ### Ten-part covers with the original tree assignments
@@ -208,7 +212,7 @@ The script checks the pinned source archive’s SHA-256 digest, runs the origina
 
 [RoleMatching.lean](matching-ternary/Lean/RoleMatching.lean) proves that if every request may use any supply of its type and each type has equal demand and supply, the number of labelled bijections is the product of the factorials of the type counts. Shared instructions impose further constraints. The [20-leaf experiment](matching-ternary/Twenty/) uses separate local weights and does not contribute to the rate.
 
-The [Lean 4.36.0 checks](matching-ten-rate/Lean/) and [numerator comparison](matching-ten-placement/Improved.lean) cover the increase over the previous ten-part threshold, the admissible-cell formula, exact coverage and disjointness of all 41 exported lists, 72 balances and 1,045 gain floors. The coverage and balance checks use compiled Lean. The strict margin check uses kernel reduction. Python and C produce the geometry and signature tables. The global matching and counting implication remains conditional.
+The [Lean 4.36.0 checks](matching-ten-rate/Lean/) and [numerator comparison](matching-ten-graph/Improved.lean) cover the increase over the first 996-node threshold, the admissible-cell formula, exact coverage and disjointness of all 41 exported lists, 72 balances and 1,045 gain floors. The coverage and balance checks use compiled Lean. The strict margin check uses kernel reduction. Python and C produce the geometry and signature tables. The global matching and counting implication remains conditional.
 
 The [product-split checks](SplitLean/) cover the earlier 330-node graph and its arithmetic. No Lean proof here covers the v8 schedule. The original C7Lean project below concerns the [earlier two-query plan](matching-coupled-9a/). Its conditional theorem uses the earlier target.
 
