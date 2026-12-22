@@ -35,6 +35,7 @@ else
     python3 -Bu "$E/verify.py" --slow
 fi
 python3 -Bu "$E/audit_modes.py"
+python3 -B "$root/C7Lean/generate_coupled.py" --check "$E"
 python3 -Bu "$mt/Lean/export_tables.py" "$E"
 wait "$geom"
 geom=

@@ -12,6 +12,7 @@ import Seven.MatchingExamples
 import Seven.SharedDraw
 import Seven.FrontLayer
 import Seven.Adaptive
+import Seven.RoleTrace
 
 #print axioms Seven.Five.rate
 #print axioms Seven.Dag.certificate
@@ -40,3 +41,15 @@ import Seven.Adaptive
 #print axioms Seven.Reservations.step_count
 #print axioms Seven.Reservations.probability
 #print axioms Seven.Reservations.adaptive
+#print axioms Seven.Coupled.manifest
+#print axioms Seven.Coupled.mode_budget
+#print axioms Seven.Coupled.exact_load
+#print axioms Seven.Coupled.demand_eq
+#print axioms Seven.Coupled.reserve
+#print axioms Seven.Coupled.checkedModes
+#print axioms Seven.Coupled.marginal
+#print axioms Seven.Coupled.normalized_modes
+#print axioms Seven.Coupled.disjoint_rows
+#print axioms Seven.Coupled.histogram
+#print axioms Seven.Coupled.realizable
+#print axioms Seven.Coupled.extension_mass

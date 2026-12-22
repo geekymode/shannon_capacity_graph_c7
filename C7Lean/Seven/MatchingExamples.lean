@@ -1,5 +1,6 @@
 import Seven.MatchedSchedule
 import Seven.Reservations
+import Seven.Coupled
 
 /-! Small checks for a spare rank, a reused instruction and a released rank. -/
 namespace Seven.MatchingExamples
@@ -41,6 +42,18 @@ theorem reuse_released :
       (List.range 8) = ([0, 2, 1, 4], [3, 5, 6, 7]) := by
   decide +kernel
 
+/-- The second ordinary choice in menu 6 requests pool 110 twice. -/
+theorem repeated_pool :
+    (Seven.Front.menu6.rows[1]?).map Seven.Coupled.ordinary = some [110, 110] := by
+  decide +kernel
+
+/-- Paired query 32 removes both distinguished factors and private tree 23. -/
+theorem paired_parent :
+    (Seven.Coupled.pairs[32]?).map Seven.Coupled.paired = some [2] := by
+  decide +kernel
+
+#print axioms repeated_pool
+#print axioms paired_parent
 #print axioms reuse_released
 #print axioms two_groups
 #print axioms shared

@@ -46,7 +46,7 @@ This uses a uniform lower bound at each level. It allows the success events at d
 
 ## Remaining hypotheses
 
-For the combined trial we still need to derive masks, roles and pool sizes from coupled requests, identify each physical address, and show that the schedule implements these averages without resampling a shared address. We must also prove separation for compatible histories and the initial, growth and terminal estimates in the [conditional layer theorem](Seven/FrontLayer.lean). The new counting lemmas do not by themselves discharge those hypotheses.
+The [coupled request proof](Coupled.md) now constructs masks from selected catalog requests. We still need to derive those selections and their role labels from legal histories, prove that the physical pool sizes and role totals agree, and show that the schedule implements these averages without resampling a shared address. We must also prove separation for compatible histories and the initial, growth and terminal estimates in the [conditional layer theorem](Seven/FrontLayer.lean). The new counting lemmas do not by themselves discharge those hypotheses.
 
 ## Reproduce
 
@@ -60,6 +60,6 @@ sh check_matching.sh
 lake build
 ```
 
-The check script replays each of the 13 matching modules with `leanchecker`. The new counting theorems report only `propext`, `Classical.choice` and `Quot.sound`. The menu checks use kernel reduction. The separate finite packing and balance certificate still uses compiled decisions.
+The check script replays each of the 18 matching modules with `leanchecker`. The new counting theorems report only `propext`, `Classical.choice` and `Quot.sound`. The menu checks use kernel reduction. The separate finite packing and balance certificate still uses compiled decisions.
 
 OpenAI ChatGPT and Codex assisted with formalization, checks and documentation.

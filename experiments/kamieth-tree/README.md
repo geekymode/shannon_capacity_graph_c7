@@ -56,6 +56,10 @@ and the Lean axiom reports.
 
 The replay regenerates the [107 Lean menus](../../C7Lean/Seven/FrontData.lean)
 from the pinned schedule and compares the export byte for byte.
+After the mode audit, it also compares the [coupled data](../../C7Lean/Seven/CoupledData.lean)
+against the pinned base, schedule and regenerated row manifest.
+The [coupled request proof](../../C7Lean/Coupled.md) verifies source-pool
+marginals and compiles selected requests into reservation masks.
 The separate [menu proof](../../C7Lean/Front.md) checks normalization and
 fixed masks by kernel reduction and specializes the conditional layer
 theorem to this exact threshold. Run `sh C7Lean/check_matching.sh` to check it.

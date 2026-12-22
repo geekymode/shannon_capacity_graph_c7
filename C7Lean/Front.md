@@ -25,7 +25,7 @@ A star in a variant word omits a parent demand. [Front.masked](Seven/Front.lean)
 
 [Front.rate_eq](Seven/FrontLayer.lean) identifies the exact rate with the certificate numerator divided by $10^{30}$. [Front.capacity_of_front](Seven/FrontLayer.lean) uses the menu probabilities in [LayerBound.capacity_of_layers](Seven/LayerBound.lean). It applies to addresses assigned an exported menu, **assuming** a proposal tree, a map from histories to words, separation for compatible histories and the initial, growth and terminal weight inequalities.
 
-The [36-pool proof](Reservations.md) covers simultaneous reservations for a given trace. The construction must still derive that trace from the coupled requests and identify the physical addresses. The [global matching proof guide](GlobalMatching.md) spells out the remaining hypotheses. The theorem does not infer the capacity bound from the finite tables alone.
+The [36-pool proof](Reservations.md) covers simultaneous reservations for a given trace. The [coupled request proof](Coupled.md) compiles a trace from selected requests. We still need to derive the selections from legal histories and identify the physical addresses. The [global matching proof guide](GlobalMatching.md) spells out the remaining hypotheses. The theorem does not infer the capacity bound from the finite tables alone.
 
 ## Reproduce
 

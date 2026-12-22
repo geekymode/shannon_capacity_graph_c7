@@ -48,6 +48,7 @@ independent conditional products checked 59
 choices 1602372 expanded 94045347734 balances 72
 total SHA-256 1120d8f35429cdd5dcf4b1f14342d3ac94d2aa49063a8b3c780f07accb423f64
 PASS 3258852559250000000000000000000 1045 gain floors 156789364110433226393856615 ((15, 1), (8, 0))
+PASS CoupledData.lean matches the pinned trial export
 independent tables [573, 478, 438, 478, 390] [431, 339, 264, 339, 259] 480 3075
 independent per-word mask expansion 59
 positive coarse choices 1602372 expanded count J 94045347734 repeated in one or both blocks 19736307527
