@@ -10,6 +10,8 @@ $$
 
 It improves the [nine-part rate](../matching-ternary-rate/) by $3.420704\times10^{-10}$. The implication for Shannon capacity depends on the matching and schedule arguments in [Jason Champagne’s v14 construction](https://github.com/champagnej/c7-matching-9a/tree/4d24d54fd516d5933cc6542ef3dc0b7bf4b2451c/v14). Those arguments still await independent review.
 
+The [private tree placement result](../matching-ternary-placement/) at 3.258852543473617 changes a different part of the construction. This trial exceeds that value by $1.85455 \times 10^{-11}$ and uses the original trial 60 private assignments.
+
 ## What changed
 
 A product tree builds a large factor recursively from two smaller ones. A cut stops the recursion at $m$ subtrees, preserving their left-to-right order. For each subtree use the three classes $A,D,N$. A word encodes a Cartesian box, with $X=\\{D,N\\}$, $Y=\\{A,N\\}$ and $*$ allowing all three letters. A wildcard still occupies the full child in the graph.

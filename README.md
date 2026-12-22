@@ -2,13 +2,13 @@
 
 How many messages can you send through a noisy channel if **even one possible decoding error is unacceptable**? With seven symbols arranged in a circle, suppose the receiver sees either the symbol you sent or its clockwise neighbor. One use can carry three perfectly distinguishable messages. Two uses can carry **ten**, beating the nine you get by repeating the best one-use strategy. How much better can longer blocks do?
 
-That question leads to the Shannon capacity of the seven-cycle, $C_7$. Its exact value remains open. The [provisional lower bound](matching-ternary-placement/) uses ternary packings, revised private tree assignments and a probability refit of Jason Champagne’s v14 trial 60. **László Lovász** proved the upper bound in 1979.
+That question leads to the Shannon capacity of the seven-cycle, $C_7$. Its exact value remains open. The [provisional lower bound](matching-ten-rate/) uses ten-part ternary packings and a probability refit of Jason Champagne’s v14 trial 60. **László Lovász** proved the upper bound in 1979.
 
 $$
-\boxed{3.258852543473617 < \Theta(C_7) \leq \frac{7\cos(\pi/7)}{1+\cos(\pi/7)} \approx 3.317667207394096}
+\boxed{3.2588525434921625 < \Theta(C_7) \leq \frac{7\cos(\pi/7)}{1+\cos(\pi/7)} \approx 3.317667207394096}
 $$
 
-[Shannon and Lovász](#from-claude-shannon-to-lászló-lovász) · [Seven-cycle milestones](#seven-cycle-milestones) · [Our result](#the-result-in-this-repository) · [Run the verification](matching-ternary-placement/#reproduce) · [Certificate and method](matching-ternary-placement/) · [Current Lean checks](matching-ternary/Lean/) · [Research documents](docs/2026-12-20/) · [Public tracker](https://teorth.github.io/optimizationproblems/constants/9a.html)
+[Shannon and Lovász](#from-claude-shannon-to-lászló-lovász) · [Seven-cycle milestones](#seven-cycle-milestones) · [Our result](#the-result-in-this-repository) · [Run the verification](matching-ten-rate/#reproduce) · [Certificate and method](matching-ten-rate/) · [Current Lean checks](matching-ten-rate/Lean/) · [Research documents](docs/2026-12-20/) · [Public tracker](https://teorth.github.io/optimizationproblems/constants/9a.html)
 
 ## From Claude Shannon to László Lovász
 
@@ -102,7 +102,7 @@ $$
 | Cycle | Achievable rate | Lovász upper bound | What follows |
 |---|---:|---:|---|
 | Pentagon $C_5$ | $\sqrt{5}$ from Shannon’s five words | $\sqrt{5}$ | Exact capacity |
-| Seven-cycle $C_7$ | $>3.258852543473617$ from the provisional certificate | $\approx 3.317667207394096$ | The gap remains open |
+| Seven-cycle $C_7$ | $>3.2588525434921625$ from the provisional certificate | $\approx 3.317667207394096$ | The gap remains open |
 
 <details>
 <summary>Why a single geometric construction controls every block length</summary>
@@ -156,6 +156,10 @@ The numbers below compare different block lengths on the same scale. A code of s
 
 The ternary packing construction is joint work by **Rethna Pulikkoonattu and Pavan Shivaram**.
 
+The [ten-part certificate](matching-ten-rate/) gives the provisional lower bound $\Theta(C_7)>3.2588525434921625$. It changes eight covers on eight product trees relative to the [nine-part certificate](matching-ternary-rate/), while keeping the original private tree assignments from [Jason Champagne’s v14 trial 60](https://github.com/champagnej/c7-matching-9a/tree/4d24d54fd516d5933cc6542ef3dc0b7bf4b2451c/v14). Seven cuts now have ten parts. Across 41 lists on 22 trees, 153,556 product words cover 406,646 legal cells exactly once. Refitting the schedule gives 3.258852543492. Increasing just the trial numerator adds $1.625 \times 10^{-13}$. The matching and scheduling assumptions still require independent review.
+
+### Alternate private tree assignments
+
 The [private tree certificate](matching-ternary-placement/) raises the provisional threshold from [3.2588525431500921](matching-ternary-rate/) to **3.258852543473617**, a gain of $3.235249 \times 10^{-10}$. Nine requests now use different private trees in seven product lists. The probability refit keeps all [41 ternary packings](matching-ternary/) unchanged. These packings use 69,351 product words to cover 180,289 legal cells on 22 trees. The construction builds on [Champagne v14](https://github.com/champagnej/c7-matching-9a/tree/4d24d54fd516d5933cc6542ef3dc0b7bf4b2451c/v14). Its mathematical assumptions still require independent review.
 
 ![Before and after the private tree changes. Two ordinary policies now use tree 27 and five paired requests now use tree 23.](matching-ternary-placement/placements.svg)
@@ -200,7 +204,7 @@ The script checks the pinned source archive’s SHA-256 digest, runs the origina
 
 [RoleMatching.lean](matching-ternary/Lean/RoleMatching.lean) proves that if every request may use any supply of its type and each type has equal demand and supply, the number of labelled bijections is the product of the factorials of the type counts. Shared instructions impose further constraints. The [20-leaf experiment](matching-ternary/Twenty/) uses separate local weights and does not contribute to the rate.
 
-The [current Lean 4.36.0 checks](matching-ternary/Lean/) cover the admissible-cell formula, exact coverage and disjointness of all 41 exported lists, 72 balances and 1,045 gain floors. The coverage and balance checks use compiled Lean. The strict margin check uses kernel reduction. Python and C produce the geometry and signature tables. The global matching and counting implication remains conditional.
+The [current Lean 4.36.0 checks](matching-ten-rate/Lean/) cover the admissible-cell formula, exact coverage and disjointness of all 41 exported lists, 72 balances and 1,045 gain floors. The coverage and balance checks use compiled Lean. The strict margin check uses kernel reduction. Python and C produce the geometry and signature tables. The global matching and counting implication remains conditional.
 
 The [product-split checks](SplitLean/) cover the earlier 330-node graph and its arithmetic. No Lean proof here covers the v8 schedule. The original C7Lean project below concerns the [earlier two-query plan](matching-coupled-9a/). Its conditional theorem uses the earlier target.
 
