@@ -1,0 +1,48 @@
+PASS disjoint ternary boxes in 36 packings with 6576 rows
+PASS numerical changes only, marginals normalized, variant residuals positive
+PASS full-template ranks, 102 masked words, no omission with repeated parent pool
+PASS shared-list identity and all 107 policy probability budgets
+PASS geometry 59 variants 257 custom lists 55951 pair comparisons
+input SHA-256 bd89289cda4b9d9866723e28148ce5382e861060d90cc9a7874c650f28611485
+side products 18070 pairs 63369790
+marked rows 6329 tags Counter({1: 3546, 2: 2190, 0: 593}) pairs [18296677, 1335894, 360833, 8604, 2580, 20368] edges ['01', '03', '14', '23', '24']
+plain rows 6329 tags Counter({0: 6329}) pairs [18390886, 1300806, 312756, 0, 0, 20508] edges ['01', '03', '14', '23', '24']
+grammar 1444 nodes 695 internal pairs
+components 492 594
+two-entry requests 43 172 rows
+verified refinements 340 states 2391 internal tests 207 root edges
+verified refinements 394 states 2445 internal tests 167 root edges
+quartet length 28 distinct shapes 59
+quartet length 29 distinct shapes 45
+custom shapes 157
+right [433, 342, 269, 342, 261] {(0, 0): 97, (0, 1): 1056, (0, 2): 5036} {'required': 12258464, 'request': 11480}
+left [474, 432, 346, 432, 344] {(0, 0): 89, (1, 0): 741, (0, 1): 315, (2, 0): 2190, (1, 1): 2994} {'required': 12875466, 'request': 3648, 'supply0': 6210, 'supply1': 1908}
+right edits 612 Counter({(39, 1, 0): 315, (6, 1, 0): 229, (39, 1, 37): 34, (6, 1, 76): 17, (6, 0, 0): 12, (39, 0, 37): 2, (39, 0, 0): 2, (6, 0, 76): 1}) affected contacts Counter({'same': 582, 'other': 496, 'deleted': 72, 'even P': 34})
+local comparisons {'request': 3648, 'supply0': 6666, 'supply1': 2340, 'within': 24} over contacts 11766
+local comparisons {'request': 3648, 'supply0': 6666, 'supply1': 2340, 'within': 24} over contacts 11766
+signatures 1045 smallest positive weight bits 783
+counts 1045 multiplier bits 55229 total bits 56126 least relative gain 13626301063784529384711765 at ((15, 1), (8, 0))
+total SHA-256 6b725c3dc2745a7b3968fab2a499353766d1d50888638c06e035966858e0f83f
+finite endpoint P* bound 8117877241865825282954378 cost 225904063/2500000000000000000000000000000000000000 log weight/S exceeds 10^10
+PASS schedule 3258852541201000000000000000000 minimum 13626301063784529384711765 total bits 56126
+ten 137987072 134753 27512
+physical pairs 63369790
+all pairs of equal widths 7578 separated 2786 nodes by width [(1, 66), (2, 36), (3, 61), (4, 44), (5, 42), (6, 39), (7, 17), (8, 18), (9, 17)]
+all pairs of equal widths 10135 separated 3391 nodes by width [(1, 66), (2, 52), (3, 75), (4, 52), (5, 48), (6, 43), (7, 19), (8, 20), (9, 19)]
+closed positions {1: 6055, 0: 274} start 16
+states 1444 internal tests 695
+independent C pair scan 0 [12863700, 0, 348, 3300, 6210, 1908] required 12875466 tables [474, 432, 346, 432, 344]
+independent C pair scan 1 [12246984, 5338, 919, 5223, 0, 0] required 12258464 tables [431, 339, 264, 339, 259]
+packed right comparisons {'common': 11374, 'removed': 72, 'even': 34}
+BFS class reconstruction, linked comparisons 11766 conditional views 12654 within rows 24
+joint lists 479 344 classes 3073 2121
+independent conditional products checked 59
+choices 1593945 expanded 94027092203 balances 72
+total SHA-256 6b725c3dc2745a7b3968fab2a499353766d1d50888638c06e035966858e0f83f
+PASS 3258852541201000000000000000000 1045 gain floors 13626301063784529384711765 ((15, 1), (8, 0))
+independent tables [563, 472, 426, 472, 384] [431, 339, 264, 339, 259] 480 3075
+independent per-word mask expansion 59
+positive coarse choices 1593945 expanded count J 94027092203 repeated in one or both blocks 19733689010
+Z digest 6b725c3dc2745a7b3968fab2a499353766d1d50888638c06e035966858e0f83f gain floor 13626301063784529384711765 where [((15, 1), (8, 0))]
+P* 94027093249 D(L,R) upper 9.03616252e-32 logW/S lower 99999988227.0 n/S upper 4200000000000000000000006300
+PASS expansion by block, 72 equalities, finite endpoints, 21 direct inequalities
