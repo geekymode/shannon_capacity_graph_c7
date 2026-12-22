@@ -40,9 +40,9 @@ def emit(name, structure, rows):
 
 def export(trial):
     schedule = read(trial, "schedule.json",
-                    "bcace206c018c897e52bab317b7b3a1b8c2c716624e4eb820225f096242fcf27")
+                    "2bb9ad9cec149cc3c59494aa810f8c1b8199cbeaf23bb829948b06adeec9a149")
     base = read(trial, "base.json",
-                "f42e620b6c46676256b60b71a12f25223f4cf57c240a496de7dd6f1a57705b1a")
+                "a432621409dbe9395797bbb787154af0e59122af695c0604dcf5f9498455f1b7")
     manifest = read(trial, "schedule-rows.json",
                     "ef9f04749fcfcb18c42f6dc5e62fc07627cfae83639372436645f1a58c29aec4")
     pairs = ([x["rows"], x["slots"], *x["query"][:2], x["query"][2:]]

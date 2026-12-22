@@ -6,10 +6,10 @@ noncomputable section
 namespace Seven.Front
 open Seven.MatchedSchedule Seven.GlobalMatching Seven.Alignment Seven.LayerBound
 
-def rate : ℝ := 325885255925 / 100000000000
+def rate : ℝ := 325885255932 / 100000000000
 
 /-- The rate used in this conditional theorem is the exact schedule threshold. -/
-theorem rate_eq : rate = 3258852559250000000000000000000 / (10 : ℝ)^30 := by
+theorem rate_eq : rate = 3258852559320000000000000000000 / (10 : ℝ)^30 := by
   norm_num [rate]
 
 /-- Conditional interface for addresses sampled from the exported menus.

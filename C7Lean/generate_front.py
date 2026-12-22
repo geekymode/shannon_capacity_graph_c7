@@ -5,7 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 
-SCHEDULE_SHA256 = "bcace206c018c897e52bab317b7b3a1b8c2c716624e4eb820225f096242fcf27"
+SCHEDULE_SHA256 = "2bb9ad9cec149cc3c59494aa810f8c1b8199cbeaf23bb829948b06adeec9a149"
 OUTPUT = Path(__file__).resolve().parent / "Seven" / "FrontData.lean"
 
 HEADER = """import Seven.SharedDraw
@@ -29,7 +29,7 @@ def rows(entries):
 
 def export(raw):
     if hashlib.sha256(raw).hexdigest() != SCHEDULE_SHA256:
-        raise SystemExit("Expected the pinned combined 3.25885255925 schedule")
+        raise SystemExit("Expected the pinned combined 3.25885255932 schedule")
     schedule = json.loads(raw)
     policies = schedule["policies"]
     variants = schedule["variants"]

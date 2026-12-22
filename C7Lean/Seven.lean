@@ -12,7 +12,13 @@ import Seven.MatchingExamples
 import Seven.SharedDraw
 import Seven.FrontLayer
 import Seven.Adaptive
+import Seven.TernarySoundness
+import Seven.StirlingBridge
+import Seven.AdaptiveCapacity
+import Seven.Coupled
+import Seven.ModeLaw
 import Seven.RoleTrace
+import Seven.EndToEnd
 
 #print axioms Seven.Five.rate
 #print axioms Seven.Dag.certificate
@@ -41,6 +47,15 @@ import Seven.RoleTrace
 #print axioms Seven.Reservations.step_count
 #print axioms Seven.Reservations.probability
 #print axioms Seven.Reservations.adaptive
+#print axioms Seven.TernarySoundness.disjoint_word_boxes_sep
+#print axioms Seven.TernarySoundness.X_admissible_sep_AV
+#print axioms Seven.TernarySoundness.Y_admissible_sep_DH
+#print axioms Seven.TernarySoundness.liftLetter_zero_loss
+#print axioms Seven.StirlingBridge.log_multinomial_ge
+#print axioms Seven.StirlingBridge.log_chance_ge
+#print axioms Seven.AdaptiveCapacity.capacity_of_adaptive_tree
+#print axioms Seven.AdaptiveCapacity.capacity_of_adaptive_layers
+#print axioms Seven.AdaptiveCapacity.coupled_entropy_step
 #print axioms Seven.Coupled.manifest
 #print axioms Seven.Coupled.mode_budget
 #print axioms Seven.Coupled.exact_load
@@ -53,3 +68,6 @@ import Seven.RoleTrace
 #print axioms Seven.Coupled.histogram
 #print axioms Seven.Coupled.realizable
 #print axioms Seven.Coupled.extension_mass
+#print axioms Seven.EndToEnd.CoupledTree.to_tree
+#print axioms Seven.EndToEnd.capacity_of_coupled_layers
+#print axioms Seven.EndToEnd.partial_of_ternary_boxes

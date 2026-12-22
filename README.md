@@ -2,13 +2,13 @@
 
 How many messages can you send through a noisy channel if **even one possible decoding error is unacceptable**? With seven symbols arranged in a circle, suppose the receiver sees either the symbol you sent or its clockwise neighbor. One use can carry three perfectly distinguishable messages. Two uses can carry **ten**, beating the nine you get by repeating the best one-use strategy. How much better can longer blocks do?
 
-That question leads to the Shannon capacity of the seven-cycle, $C_7$. Its exact value remains open. The [provisional lower bound](experiments/kamieth-tree/) combines our private-tree substitutions with Felix Kamieth’s v2 refinements of Jason Champagne’s v14 trial 60. The asymptotic matching argument still needs independent review. **László Lovász** proved the upper bound in 1979.
+That question leads to the Shannon capacity of the seven-cycle, $C_7$. Its exact value remains open. The [provisional lower bound](experiments/kamieth-tree-polish/) polishes six private ternary covers, upgrades two `AX` custom lists, refines the public `Y(w=6)` DAG, and refits the joint schedule on top of our [combined private-tree + Kamieth v2 trial](experiments/kamieth-tree/). The asymptotic matching argument still needs independent review. **László Lovász** proved the upper bound in 1979.
 
 $$
-\boxed{3.25885255925 < \Theta(C_7) \leq \frac{7\cos(\pi/7)}{1+\cos(\pi/7)} \approx 3.317667207394096}
+\boxed{3.25885255932 < \Theta(C_7) \leq \frac{7\cos(\pi/7)}{1+\cos(\pi/7)} \approx 3.317667207394096}
 $$
 
-[Shannon and Lovász](#from-claude-shannon-to-lászló-lovász) · [Seven-cycle milestones](#seven-cycle-milestones) · [Our result](#the-result-in-this-repository) · [Run the verification](experiments/kamieth-tree/#replay) · [Certificate and method](experiments/kamieth-tree/) · [Current Lean checks](#what-lean-proves) · [Research documents](docs/2026-12-20/) · [Public tracker](https://teorth.github.io/optimizationproblems/constants/9a.html)
+[Shannon and Lovász](#from-claude-shannon-to-lászló-lovász) · [Seven-cycle milestones](#seven-cycle-milestones) · [Our result](#the-result-in-this-repository) · [Run the verification](experiments/kamieth-tree-polish/#verification) · [Certificate and method](experiments/kamieth-tree-polish/) · [Current Lean checks](#what-lean-proves) · [Research documents](docs/2026-12-20/) · [Public tracker](https://teorth.github.io/optimizationproblems/constants/9a.html)
 
 ## From Claude Shannon to László Lovász
 
@@ -102,7 +102,7 @@ $$
 | Cycle | Achievable rate | Lovász upper bound | What follows |
 |---|---:|---:|---|
 | Pentagon $C_5$ | $\sqrt{5}$ from Shannon’s five words | $\sqrt{5}$ | Exact capacity |
-| Seven-cycle $C_7$ | $>3.25885255925$ from the provisional certificate | $\approx 3.317667207394096$ | The gap remains open |
+| Seven-cycle $C_7$ | $>3.25885255932$ from the provisional certificate | $\approx 3.317667207394096$ | The gap remains open |
 
 <details>
 <summary>Why a single geometric construction controls every block length</summary>
@@ -155,6 +155,12 @@ The numbers below compare different block lengths on the same scale. A code of s
 ## The result in this repository
 
 The ternary packing construction is joint work by **Rethna Pulikkoonattu and Pavan Shivaram**.
+
+The [polished combined certificate](experiments/kamieth-tree-polish/) gives the provisional threshold **$3.25885255932$**, exactly $7.0 \times 10^{-11}$ above our [previous combined trial](experiments/kamieth-tree/) ($3.25885255925$) and $1.531349 \times 10^{-9}$ above [Felix Kamieth’s v2 threshold](https://github.com/teorth/optimizationproblems/pull/1403) ($3.258852557788651$). Building on the private-tree transfers and Kamieth v2 refinements, it improves six `m=10` private covers (`priv 34, 21, 23/37, 30, 26, 35`) via on-the-fly coordinate-slice LNS, upgrades `pol 48[0]` and `pol 45[0]` from tree 23 (`YD`) to tree 37 (`AX`), compresses public `Y(w=6)` into 24 additional DAG nodes (`1270 → 1294`), and refits the joint schedule weights and 72-entry balance vectors `x, u`.
+
+The [replay](experiments/kamieth-tree-polish/replay.sh) verifies all six independent zero-float paths (`scope.py`, `audit.py`, `geometry.py`, `verify.py --slow`, `audit_modes.py`, `expand_modes.py`) with matching total SHA-256 `8a7bd35ec81096b76fbb8198788aa0f93eea8053ae09080ec7a952e225f8f8a3` and least relative gain floor `131065691717344980513086350` at scale $10^{35}$. The [Lean menu proof](C7Lean/Front.md), [coupled request proof](C7Lean/Coupled.md), and [end-to-end bridge modules](C7Lean/EndToEnd.md) specialize the conditional layer theorem to $3.25885255932$, prove ternary box soundness, non-asymptotic Stirling-to-entropy bounds, and multi-layer `CoupledTree` compilation to `Shannon.capacity C_7`, and pass independent `leanchecker -v` replay across all 22 modules with standard axioms only.
+
+### Previous combined Kamieth v2 + private-tree certificate
 
 The [combined certificate](experiments/kamieth-tree/) gives the provisional threshold $3.25885255925$, exactly $1.461349 \times 10^{-9}$ above [Felix Kamieth’s v2 threshold](https://github.com/teorth/optimizationproblems/pull/1403). We retain his public refinements and apply our private-tree choices to nine product lists. We then refit the balance vectors and mixture weights on this combined construction.
 
@@ -304,7 +310,8 @@ pinned public sources by `fetch_upstream.sh` and are not redistributed here.
 
 ## AI assistance
 
-OpenAI ChatGPT and Codex assisted with combining the private-tree substitutions with Kamieth v2, numerical refitting, replay and documentation.
+- **Google DeepMind Antigravity (Gemini)** assisted with the 10-core OTF LNS private-cover optimization, `AX` list upgrades, public `Y(w=6)` DAG refinement, constrained L-BFGS-B refitting, the four new Lean bridge modules (`TernarySoundness`, `StirlingBridge`, `AdaptiveCapacity`, `EndToEnd`), verification, and documentation for the `3.25885255932` trial.
+- **OpenAI ChatGPT and Codex** assisted with combining the private-tree substitutions with Kamieth v2, numerical refitting, Lean matching/reservation/coupled-request formalization, replay and documentation.
 
 - **OpenAI Codex** assisted with ternary packing, optimization, replay, Lean formalization and documentation.
 - **OpenAI Codex** assisted with the v14 numerical refit, computational checks and documentation.
