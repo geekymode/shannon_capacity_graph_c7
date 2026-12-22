@@ -2,13 +2,13 @@
 
 How many messages can you send through a noisy channel if **even one possible decoding error is unacceptable**? With seven symbols arranged in a circle, suppose the receiver sees either the symbol you sent or its clockwise neighbor. One use can carry three perfectly distinguishable messages. Two uses can carry **ten**, beating the nine you get by repeating the best one-use strategy. How much better can longer blocks do?
 
-That question leads to the Shannon capacity of the seven-cycle, $C_7$. Its exact value remains open. The [provisional lower bound](experiments/tree-search/) uses reused ternary covers, per-list private tree choices, a 996-node refinement and refitted balance vectors on Jason Champagne’s v14 trial 60. **László Lovász** proved the upper bound in 1979.
+That question leads to the Shannon capacity of the seven-cycle, $C_7$. Its exact value remains open. The [provisional lower bound](experiments/kamieth-tree/) combines our private-tree substitutions with Felix Kamieth’s v2 refinements of Jason Champagne’s v14 trial 60. The asymptotic matching argument still needs independent review. **László Lovász** proved the upper bound in 1979.
 
 $$
-\boxed{3.25885254561465 < \Theta(C_7) \leq \frac{7\cos(\pi/7)}{1+\cos(\pi/7)} \approx 3.317667207394096}
+\boxed{3.25885255925 < \Theta(C_7) \leq \frac{7\cos(\pi/7)}{1+\cos(\pi/7)} \approx 3.317667207394096}
 $$
 
-[Shannon and Lovász](#from-claude-shannon-to-lászló-lovász) · [Seven-cycle milestones](#seven-cycle-milestones) · [Our result](#the-result-in-this-repository) · [Run the verification](experiments/tree-search/#verify-the-result) · [Certificate and method](experiments/tree-search/) · [Current Lean checks](experiments/tree-search/#verify-the-result) · [Research documents](docs/2026-12-20/) · [Public tracker](https://teorth.github.io/optimizationproblems/constants/9a.html)
+[Shannon and Lovász](#from-claude-shannon-to-lászló-lovász) · [Seven-cycle milestones](#seven-cycle-milestones) · [Our result](#the-result-in-this-repository) · [Run the verification](experiments/kamieth-tree/#replay) · [Certificate and method](experiments/kamieth-tree/) · [Current Lean checks](#what-lean-proves) · [Research documents](docs/2026-12-20/) · [Public tracker](https://teorth.github.io/optimizationproblems/constants/9a.html)
 
 ## From Claude Shannon to László Lovász
 
@@ -102,7 +102,7 @@ $$
 | Cycle | Achievable rate | Lovász upper bound | What follows |
 |---|---:|---:|---|
 | Pentagon $C_5$ | $\sqrt{5}$ from Shannon’s five words | $\sqrt{5}$ | Exact capacity |
-| Seven-cycle $C_7$ | $>3.25885254561465$ from the provisional certificate | $\approx 3.317667207394096$ | The gap remains open |
+| Seven-cycle $C_7$ | $>3.25885255925$ from the provisional certificate | $\approx 3.317667207394096$ | The gap remains open |
 
 <details>
 <summary>Why a single geometric construction controls every block length</summary>
@@ -155,6 +155,12 @@ The numbers below compare different block lengths on the same scale. A code of s
 ## The result in this repository
 
 The ternary packing construction is joint work by **Rethna Pulikkoonattu and Pavan Shivaram**.
+
+The [combined certificate](experiments/kamieth-tree/) gives the provisional threshold $3.25885255925$, exactly $1.461349 \times 10^{-9}$ above [Felix Kamieth’s v2 threshold](https://github.com/teorth/optimizationproblems/pull/1403). We retain his public refinements and apply our private-tree choices to nine product lists. We then refit the balance vectors and mixture weights on this combined construction.
+
+The [replay](experiments/kamieth-tree/replay.sh) checks 44 covers on 25 trees with 190,146 product words covering 500,141 legal cells. All 1,045 gain floors clear the required threshold. The [Lean proof guide](C7Lean/GlobalMatching.md) explains the remaining steps from the finite checks to an asymptotic code.
+
+### Previous private-tree search
 
 The [private-tree search certificate](experiments/tree-search/) gives the provisional lower bound $\Theta(C_7)>3.25885254561465$, an increase of $1.472561 \times 10^{-9}$ over the [996-node certificate](matching-ten-graph/). Reusing three additional X covers expands the audit to 44 covers on 25 trees (190,164 product words covering 500,141 legal cells). Nine list assignments change (affecting 26 ordinary choices in 23 policies and one paired request) alongside a rebuilt eight-leaf private tree 20, while keeping the 996-node graph, custom product words, mode masses, variant masses and policy probabilities fixed and refitting the trial numerator and the 72 entries of each balance vector $x,u$. The [replay](experiments/tree-search/replay.sh) checks the geometry, three arithmetic paths and finite Lean checks. The global matching argument still needs independent review.
 
@@ -220,7 +226,7 @@ The [global matching proof and remaining hypotheses](C7Lean/GlobalMatching.md) e
 
 [RoleMatching.lean](matching-ternary/Lean/RoleMatching.lean) proves that if every request may use any supply of its type and each type has equal demand and supply, the number of labelled bijections is the product of the factorials of the type counts. Shared instructions impose further constraints. The [20-leaf experiment](matching-ternary/Twenty/) uses separate local weights and does not contribute to the rate.
 
-The [Lean 4.36.0 checks](matching-ten-rate/Lean/) and [numerator comparison](experiments/tree-search/Improved.lean) cover the increase over the 996-node threshold at `a272b01`, the admissible-cell formula, exact coverage and disjointness of all 44 exported lists, 72 balances and 1,045 gain floors. The coverage and balance checks use compiled Lean. The strict margin check uses kernel reduction. Python and C produce the geometry and signature tables. The global matching and counting implication remains conditional.
+The [Lean 4.36.0 checks](matching-ten-rate/Lean/) and [numerator comparison](experiments/kamieth-tree/Improved.lean) cover the increase over Kamieth’s v2 threshold, the admissible-cell formula, exact coverage and disjointness of all 44 exported lists, 72 balances and 1,045 gain floors. The coverage and balance checks use compiled Lean. The strict margin check uses kernel reduction. Python and C produce the geometry and signature tables. The global matching and counting implication remains conditional.
 
 The [product-split checks](SplitLean/) cover the earlier 330-node graph and its arithmetic. No Lean proof here covers the v8 schedule. The original C7Lean project below concerns the [earlier two-query plan](matching-coupled-9a/). Its conditional theorem uses the earlier target.
 
@@ -297,6 +303,8 @@ side books and seed data are the work of the contributors listed there; the upst
 pinned public sources by `fetch_upstream.sh` and are not redistributed here.
 
 ## AI assistance
+
+OpenAI ChatGPT and Codex assisted with combining the private-tree substitutions with Kamieth v2, numerical refitting, replay and documentation.
 
 - **OpenAI Codex** assisted with ternary packing, optimization, replay, Lean formalization and documentation.
 - **OpenAI Codex** assisted with the v14 numerical refit, computational checks and documentation.

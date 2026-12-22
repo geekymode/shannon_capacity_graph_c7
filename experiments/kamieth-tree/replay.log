@@ -1,0 +1,65 @@
+PASS 3 transferred covers, 9 lists, 26 ordinary choices and 1 paired request
+PASS full-template ranks, 102 masked words, no omission with repeated parent pool
+PASS shared-list identity and all 107 policy probability budgets
+3f236568d80003c66c19e26e62280685858cdaf95cb5ef2f521150d83b9a02b3
+((((((ab)b)b)b)b)(ba)) X [1, 602, 1640, 2187, 1, 1]
+((((((ab)b)b)b)b)(ba)) Y [1, 602, 1640, 2187, 1, 1]
+(((((((ab)b)b)b)b)(ba))((ba)(ab))) Y [1, 673, 1640, 2187, 0, 0]
+(((((bb)b)b)(ba))((ba)(ab))) Y [1, 745, 1640, 2187, 1, 1]
+{2: [3, 13, 21, 27, 0, 0], 3: [1, 10, 20, 27, 0, 0], 4: [3, 91, 183, 243, 2, 2], 5: [1, 81, 182, 243, 1, 1], 6: [11, 2563, 6017, 8019, 7, 8], 7: [4, 2622, 6560, 8748, 3, 3], 8: [9, 17422, 44289, 59049, 8, 9], 9: [3, 15268, 44286, 59049, 3, 3], 10: [9, 152076, 398583, 531441, 9, 9]}
+[44, 190146, 500141, 666846, 33, 35]
+base.tar.gz: OK
+matching/search.py: OK
+input SHA-256 bd89289cda4b9d9866723e28148ce5382e861060d90cc9a7874c650f28611485
+side products 18070 pairs 63369790
+marked rows 6329 tags Counter({1: 3546, 2: 2190, 0: 593}) pairs [18296677, 1335894, 360833, 8604, 2580, 20368] edges ['01', '03', '14', '23', '24']
+plain rows 6329 tags Counter({0: 6329}) pairs [18390886, 1300806, 312756, 0, 0, 20508] edges ['01', '03', '14', '23', '24']
+grammar 1444 nodes 695 internal pairs
+components 492 594
+two-entry requests 43 172 rows
+verified refinements 1270 states 11090 internal tests 207 root edges
+verified refinements 1324 states 11144 internal tests 167 root edges
+quartet length 28 distinct shapes 59
+quartet length 29 distinct shapes 45
+custom shapes 157
+right [433, 342, 269, 342, 261] {(0, 0): 97, (0, 1): 1056, (0, 2): 5036} {'required': 12258464, 'request': 11480}
+left [474, 432, 346, 432, 344] {(0, 0): 89, (1, 0): 741, (0, 1): 315, (2, 0): 2190, (1, 1): 2994} {'required': 12875466, 'request': 3648, 'supply0': 6210, 'supply1': 1908}
+right edits 612 Counter({(39, 1, 0): 315, (6, 1, 0): 229, (39, 1, 37): 34, (6, 1, 76): 17, (6, 0, 0): 12, (39, 0, 37): 2, (39, 0, 0): 2, (6, 0, 76): 1}) affected contacts Counter({'same': 582, 'other': 496, 'deleted': 72, 'even P': 34})
+local comparisons {'request': 3648, 'supply0': 6666, 'supply1': 2340, 'within': 24} over contacts 11766
+local comparisons {'request': 3648, 'supply0': 6666, 'supply1': 2340, 'within': 24} over contacts 11766
+signatures 1045 smallest positive weight bits 783
+counts 1045 multiplier bits 55496 total bits 56393 least relative gain 156789364110433226393856615 at ((15, 1), (8, 0))
+total SHA-256 1120d8f35429cdd5dcf4b1f14342d3ac94d2aa49063a8b3c780f07accb423f64
+finite endpoint P* bound 8117877241865825282954378 cost 225904063/2500000000000000000000000000000000000000 log weight/S exceeds 10^10
+PASS schedule 3258852559250000000000000000000 minimum 156789364110433226393856615 total bits 56393
+ten 137987072 134753 27512
+physical pairs 63369790
+all pairs of equal widths 119124 separated 40093 nodes by width [(1, 138), (2, 141), (3, 288), (4, 204), (5, 187), (6, 190), (7, 40), (8, 40), (9, 42)]
+all pairs of equal widths 129433 separated 42285 nodes by width [(1, 138), (2, 157), (3, 302), (4, 212), (5, 193), (6, 194), (7, 42), (8, 42), (9, 44)]
+closed positions {1: 6055, 0: 274} start 16
+states 1444 internal tests 695
+independent C pair scan 0 [12863700, 0, 348, 3300, 6210, 1908] required 12875466 tables [474, 432, 346, 432, 344]
+independent C pair scan 1 [12246984, 5338, 919, 5223, 0, 0] required 12258464 tables [431, 339, 264, 339, 259]
+packed right comparisons {'common': 11374, 'removed': 72, 'even': 34}
+BFS class reconstruction, linked comparisons 11766 conditional views 12654 within rows 24
+joint lists 479 344 classes 3073 2121
+independent conditional products checked 59
+choices 1602372 expanded 94045347734 balances 72
+total SHA-256 1120d8f35429cdd5dcf4b1f14342d3ac94d2aa49063a8b3c780f07accb423f64
+PASS 3258852559250000000000000000000 1045 gain floors 156789364110433226393856615 ((15, 1), (8, 0))
+independent tables [573, 478, 438, 478, 390] [431, 339, 264, 339, 259] 480 3075
+independent per-word mask expansion 59
+positive coarse choices 1602372 expanded count J 94045347734 repeated in one or both blocks 19736307527
+Z digest 1120d8f35429cdd5dcf4b1f14342d3ac94d2aa49063a8b3c780f07accb423f64 gain floor 156789364110433226393856615 where [((15, 1), (8, 0))]
+P* 94045348780 D(L,R) upper 9.03616252e-32 logW/S lower 99999988227.0 n/S upper 4200000000000000000000006300
+PASS expansion by block, 72 equalities, finite endpoints, 21 direct inequalities
+1045 75240
+PASS geometry 59 variants 261 custom lists 56215 pair comparisons
+'Seven.Ternary.legalCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Ternary.exact' depends on axioms: [propext, Classical.choice, Quot.sound, complete._native.native_decide.ax_1_1]
+'Seven.Ternary.strictMargins' depends on axioms: [propext, Quot.sound]
+'Seven.Ternary.balanceAndRatios' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ balanceAndRatios._native.native_decide.ax_1_1]
+'Seven.Ternary.beatsKamiethV2' does not depend on any axioms
