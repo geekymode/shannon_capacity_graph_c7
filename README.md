@@ -2,13 +2,13 @@
 
 How many messages can you send through a noisy channel if **even one possible decoding error is unacceptable**? With seven symbols arranged in a circle, suppose the receiver sees either the symbol you sent or its clockwise neighbor. One use can carry three perfectly distinguishable messages. Two uses can carry **ten**, beating the nine you get by repeating the best one-use strategy. How much better can longer blocks do?
 
-That question leads to the Shannon capacity of the seven-cycle, $C_7$. Its exact value remains open. The [provisional lower bound](matching-ten-graph/) uses ten-part ternary packings, revised private tree assignments, a 996-node refinement and a probability refit of Jason Champagne’s v14 trial 60. **László Lovász** proved the upper bound in 1979.
+That question leads to the Shannon capacity of the seven-cycle, $C_7$. Its exact value remains open. The [provisional lower bound](experiments/tree-search/) uses reused ternary covers, per-list private tree choices, a 996-node refinement and refitted balance vectors on Jason Champagne’s v14 trial 60. **László Lovász** proved the upper bound in 1979.
 
 $$
-\boxed{3.258852544142089 < \Theta(C_7) \leq \frac{7\cos(\pi/7)}{1+\cos(\pi/7)} \approx 3.317667207394096}
+\boxed{3.25885254561465 < \Theta(C_7) \leq \frac{7\cos(\pi/7)}{1+\cos(\pi/7)} \approx 3.317667207394096}
 $$
 
-[Shannon and Lovász](#from-claude-shannon-to-lászló-lovász) · [Seven-cycle milestones](#seven-cycle-milestones) · [Our result](#the-result-in-this-repository) · [Run the verification](matching-ten-graph/#reproduce) · [Certificate and method](matching-ten-graph/) · [Current Lean checks](matching-ten-graph/#reproduce) · [Research documents](docs/2026-12-20/) · [Public tracker](https://teorth.github.io/optimizationproblems/constants/9a.html)
+[Shannon and Lovász](#from-claude-shannon-to-lászló-lovász) · [Seven-cycle milestones](#seven-cycle-milestones) · [Our result](#the-result-in-this-repository) · [Run the verification](experiments/tree-search/#verify-the-result) · [Certificate and method](experiments/tree-search/) · [Current Lean checks](experiments/tree-search/#verify-the-result) · [Research documents](docs/2026-12-20/) · [Public tracker](https://teorth.github.io/optimizationproblems/constants/9a.html)
 
 ## From Claude Shannon to László Lovász
 
@@ -102,7 +102,7 @@ $$
 | Cycle | Achievable rate | Lovász upper bound | What follows |
 |---|---:|---:|---|
 | Pentagon $C_5$ | $\sqrt{5}$ from Shannon’s five words | $\sqrt{5}$ | Exact capacity |
-| Seven-cycle $C_7$ | $>3.258852544142089$ from the provisional certificate | $\approx 3.317667207394096$ | The gap remains open |
+| Seven-cycle $C_7$ | $>3.25885254561465$ from the provisional certificate | $\approx 3.317667207394096$ | The gap remains open |
 
 <details>
 <summary>Why a single geometric construction controls every block length</summary>
@@ -155,6 +155,12 @@ The numbers below compare different block lengths on the same scale. A code of s
 ## The result in this repository
 
 The ternary packing construction is joint work by **Rethna Pulikkoonattu and Pavan Shivaram**.
+
+The [private-tree search certificate](experiments/tree-search/) gives the provisional lower bound $\Theta(C_7)>3.25885254561465$, an increase of $1.472561 \times 10^{-9}$ over the [996-node certificate](matching-ten-graph/). Reusing three additional X covers expands the audit to 44 covers on 25 trees (190,164 product words covering 500,141 legal cells). Nine list assignments change (affecting 26 ordinary choices in 23 policies and one paired request) alongside a rebuilt eight-leaf private tree 20, while keeping the 996-node graph, custom product words, mode masses, variant masses and policy probabilities fixed and refitting the trial numerator and the 72 entries of each balance vector $x,u$. The [replay](experiments/tree-search/replay.sh) checks the geometry, three arithmetic paths and finite Lean checks. The global matching argument still needs independent review.
+
+![Before, 21 lists used tree 23. After, one takes a new pair, four switch terminal rule, and 16 keep the original tree.](experiments/tree-search/routes.svg)
+
+### Combined 996-node refinement and placements
 
 The [996-node certificate](matching-ten-graph/) gives the provisional lower bound $\Theta(C_7)>3.258852544142089$. It keeps the ten-part packing and seven revised list placements. The smaller factors of widths 3 through 9 now use roots from the [v8 graph](matching-v8-graph/), while widths 1 and 2 keep the trial 60 roots. After refitting the schedule and increasing the numerator, the threshold rises by $3.27862 \times 10^{-10}$. The [replay](matching-ten-graph/replay.sh) checks the graph and exact arithmetic. The global matching argument still needs independent review.
 
@@ -212,7 +218,7 @@ The script checks the pinned source archive’s SHA-256 digest, runs the origina
 
 [RoleMatching.lean](matching-ternary/Lean/RoleMatching.lean) proves that if every request may use any supply of its type and each type has equal demand and supply, the number of labelled bijections is the product of the factorials of the type counts. Shared instructions impose further constraints. The [20-leaf experiment](matching-ternary/Twenty/) uses separate local weights and does not contribute to the rate.
 
-The [Lean 4.36.0 checks](matching-ten-rate/Lean/) and [numerator comparison](matching-ten-graph/Improved.lean) cover the increase over the first 996-node threshold, the admissible-cell formula, exact coverage and disjointness of all 41 exported lists, 72 balances and 1,045 gain floors. The coverage and balance checks use compiled Lean. The strict margin check uses kernel reduction. Python and C produce the geometry and signature tables. The global matching and counting implication remains conditional.
+The [Lean 4.36.0 checks](matching-ten-rate/Lean/) and [numerator comparison](experiments/tree-search/Improved.lean) cover the increase over the 996-node threshold at `a272b01`, the admissible-cell formula, exact coverage and disjointness of all 44 exported lists, 72 balances and 1,045 gain floors. The coverage and balance checks use compiled Lean. The strict margin check uses kernel reduction. Python and C produce the geometry and signature tables. The global matching and counting implication remains conditional.
 
 The [product-split checks](SplitLean/) cover the earlier 330-node graph and its arithmetic. No Lean proof here covers the v8 schedule. The original C7Lean project below concerns the [earlier two-query plan](matching-coupled-9a/). Its conditional theorem uses the earlier target.
 
