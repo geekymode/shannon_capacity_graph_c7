@@ -1,135 +1,398 @@
 # The Shannon capacity of the seven-cycle
 
-How many messages can you send through a noisy channel if **even one possible decoding error is unacceptable**? With seven symbols arranged in a circle, suppose the receiver sees either the symbol you sent or its clockwise neighbor. One use can carry three perfectly distinguishable messages. Two uses can carry **ten**, beating the nine you get by repeating the best one-use strategy. How much better can longer blocks do?
+A sender has seven symbols, numbered 0 through 6. A noisy channel delivers either the symbol sent or the next one around the circle. After 6 comes 0. The receiver must recover the message **with zero error, whatever the channel does**.
 
-That question leads to the Shannon capacity of the seven-cycle, $C_7$. Its exact value remains open. The [provisional lower bound](experiments/kamieth-tree-polish/) polishes six private ternary covers, upgrades two `AX` custom lists, refines the public `Y(w=6)` DAG, and refits the joint schedule on top of our [combined private-tree + Kamieth v2 trial](experiments/kamieth-tree/). The asymptotic matching argument still needs independent review. **László Lovász** proved the upper bound in 1979.
+One use of this channel can carry **three** messages. Choosing among those three symbols twice gives nine messages. By choosing pairs of symbols together, the sender can carry **ten messages in two uses**. How fast can the number of messages grow if the sender plans a whole block at once?
+
+The best long-run growth factor per use is the **Shannon capacity of the seven-cycle graph**, written $\Theta(C_7)$. Its exact value is open.
+
+[G. Du’s 700-use construction](https://github.com/math-optimization-problems/c9a-shannon-capacity-c7/tree/9094aa7458e4204f431032444358efefb14e436b/lower-bound-lean) and [László Lovász’s upper bound](https://people.orie.cornell.edu/miketodd/cornellonly/or637/lovshannon.pdf#page=5) give the following interval, rounded outward.
 
 $$
-\boxed{3.25885255932 < \Theta(C_7) \leq \frac{7\cos(\pi/7)}{1+\cos(\pi/7)} \approx 3.317667207394096}
+3.258840794799 < \Theta(C_7) < 3.317668.
 $$
 
-[Shannon and Lovász](#from-claude-shannon-to-lászló-lovász) · [Seven-cycle milestones](#seven-cycle-milestones) · [Our result](#the-result-in-this-repository) · [Run the verification](experiments/kamieth-tree-polish/#verification) · [Certificate and method](experiments/kamieth-tree-polish/) · [Current Lean checks](#what-lean-proves) · [Research documents](docs/2026-12-20/) · [Public tracker](https://teorth.github.io/optimizationproblems/constants/9a.html)
+> **Our provisional result.** This repository proposes $\Theta(C_7)>3.25885255932$, conditional on the [remaining steps of the matching argument](C7Lean/EndToEnd.md). The [public tracker](https://teorth.github.io/optimizationproblems/constants/9a.html) marks provisional results with an asterisk.
 
-## From Claude Shannon to László Lovász
+**Tutorial** · [One use](#from-a-channel-to-a-graph) · [Two uses](#why-two-uses-beat-repetition) · [Capacity](#from-finite-codes-to-capacity) · [Information theory](#ordinary-channel-capacity-and-zero-error-capacity) · [Geometry](#packing-cubes-on-a-torus) · [Lovász’s bound](#how-the-lovász-bound-works) · [History](#from-claude-shannon-to-lászló-lovász)
 
-**1948 · How much information can a noisy channel carry?** In [*A Mathematical Theory of Communication*](https://web.mit.edu/6.441/spring05/reading/shannon1948.pdf), **Claude E. Shannon** showed that coding over long blocks can make the probability of error arbitrarily small at rates below channel capacity. A decoder may still be wrong on a sufficiently unlikely output.
-
-**1956 · What if every possible output must decode correctly?** In [*The Zero Error Capacity of a Noisy Channel*](https://doi.org/10.1109/TIT.1956.1056798), **Shannon** turned this question into a graph problem. His pentagon example captures the surprise. One use of $C_5$ allows two messages. Two uses allow five: 00, 12, 24, 31 and 43. If two first symbols are adjacent, their second symbols differ by two modulo five. Thus every pair can be distinguished, giving $\Theta(C_5)\ge\sqrt{5}$. Could a longer block do better?
-
-**1979 · A geometric answer.** In [*On the Shannon Capacity of a Graph*](https://people.orie.cornell.edu/miketodd/cornellonly/or637/lovshannon.pdf), **László Lovász** introduced the theta number $\vartheta(G)$. He proved that no block length can beat $\sqrt{5}$ for the pentagon. His method also gave the seven-cycle upper bound displayed above. [See how the proof works](#how-the-lovász-bound-works).
-
-**1979 · A limit of the method.** [Willem H. Haemers](https://doi.org/10.1109/TIT.1979.1056027) used matrix rank to show that some graphs have capacity strictly below their Lovász number. For $C_7$ it remains open whether the two values coincide.
+**Research** · [Seven-cycle milestones](#seven-cycle-milestones) · [Our result](#the-result-in-this-repository) · [Certificate and method](experiments/kamieth-tree-polish/) · [Run the verification](experiments/kamieth-tree-polish/#verification) · [What Lean proves](#what-lean-proves) · [Research documents](docs/2026-12-20/)
 
 ## From a channel to a graph
 
-Label the inputs $0,1,\ldots,6$ and do arithmetic modulo seven. Sending 0 can produce 0 or 1. Sending 1 can produce 1 or 2. If the receiver sees 1, either input could have been sent. In contrast, sending 2 produces 2 or 3, so the receiver can always distinguish 0 from 2.
+Imagine that the receiver sees **1**. The sender might have sent 1 and the channel left it alone, or the sender might have sent 0 and the channel advanced it. If both 0 and 1 stand for messages, no decoder can always be right. The sender can prevent that ambiguity by agreeing with the receiver beforehand which symbols are allowed.
 
-Draw a vertex for each input. Join **distinct** inputs by an edge whenever they share a possible output. This is the **confusability graph**. In this example the edges connect consecutive numbers, including 6 and 0, so the graph is a seven-cycle.
+| Sent symbol | 0 | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|---|
+| Possible outputs | 0, 1 | 1, 2 | 2, 3 | 3, 4 | 4, 5 | 5, 6 | 6, 0 |
 
-![Left, the seven-cycle with 0, 2 and 4 selected. Right, a seven-by-seven grid of two-symbol words with ten selected and the eight confusable neighbors of 00 shaded orange.](docs/seven-cycle.svg)
+For example, assign messages A, B and C to inputs 0, 2 and 4. The receiver decodes 0 or 1 as A, 2 or 3 as B, and 4 or 5 as C. Output 6 cannot occur with this code. A fourth message would need two more outputs, and only one is free.
 
-A collection of vertices with no edges between them is an **independent set**. Its largest possible size is the **independence number** $\alpha(G)$. On the left, the selected vertices $\{0,2,4\}$ work. Four would require at least four unselected vertices to separate them around the circle. Hence $\alpha(C_7)=3$.
+### The confusability graph
 
-## Ordinary channel capacity and zero-error capacity
+A finite channel has an input alphabet $\mathcal X$, an output alphabet $\mathcal Y$ and transition probabilities $W(y\mid x)$. For each input $x$, its **support** is the set of outputs it can produce,
 
-Both quantities measure reliable communication. The difference is which errors the decoder may tolerate. For a discrete memoryless channel $W$ used without feedback, the two questions are as follows.
+$$
+S(x)=\{y\in\mathcal Y: W(y\mid x)>0\}.
+$$
 
-| | Ordinary Shannon capacity | Zero-error capacity |
-|---|---|---|
-| Reliability requirement | The probability of decoding error tends to zero as block length grows. | Every output that can occur must decode correctly for every codeword. |
-| What matters | All transition probabilities $W(y\mid x)$ | Which inputs can produce a common output |
-| Rate in bits per use | $C(W)=\max_{P_X} I(X;Y)$ | $C_0(W)=\log_2\Theta(G_W)$ |
+The **confusability graph** $G_W=(V,E)$ has one vertex for each input, so $V=\mathcal X$. For distinct vertices $x,x'$, the edge rule is
 
-Here $I(X;Y)$ is mutual information and $G_W$ is the confusability graph. Graph capacity $\Theta$ is a **growth factor**. Taking its base-two logarithm converts it to bits per channel use.
+$$
+\{x,x'\}\in E \quad\Longleftrightarrow\quad S(x)\cap S(x')\ne\varnothing.
+$$
 
-**Keep the graph fixed and change the noise.** In our example, let the clockwise shift have probability $p$ and the correct output probability $1-p$. For every $0<p<1$ the graph is still $C_7$. Ordinary capacity is $\log_2 7-h_2(p)$, where $h_2(p)=-p\log_2 p-(1-p)\log_2(1-p)$. The output entropy is at most $\log_2 7$ and uniform inputs attain it. The remaining uncertainty given the input is exactly $h_2(p)$.
+An edge means a possible decoding conflict. The graph is undirected even though the noise moves clockwise. Both 6 and 0 can produce 0, so the edge between them closes the cycle. In symbols,
 
-| Shift probability | Ordinary capacity in bits per use | Zero-error capacity in bits per use |
-|---|---:|---:|
-| 50% | 1.8074 | $\log_2\Theta(C_7)$ |
-| 1% | 2.7266 | $\log_2\Theta(C_7)$ |
-| 0% | 2.8074 | $\log_2 7$ |
+$$
+\begin{aligned}
+V(C_7)&=\mathbb Z/7\mathbb Z,\\
+E(C_7)&=\big\{\{i,i+1\}:i\in V(C_7)\big\}.
+\end{aligned}
+$$
 
-A rare shift is still possible. Only when its probability reaches zero do the confusability edges disappear.
+Here $\mathbb Z/7\mathbb Z$ means the seven labels with arithmetic wrapping around modulo seven. An **independent set** is a set of vertices containing no edge. The largest possible size of such a set is the **independence number** $\alpha(G)$. Our three messages give an independent set $\{0,2,4\}$. Around a cycle each selected vertex needs an unselected successor, so four selections would need at least eight vertices. Thus $\alpha(C_7)=3$.
 
-### Which notes cover which question?
-
-- **How small can the error probability become?** [Ankur Moitra’s MIT 18.200 lecture](https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec20.pdf#page=3) treats the binary symmetric channel and states the capacity formula $1-h_2(p)$. [Madhu Sudan’s MIT 6.895 *Essential Coding Theory*, Lecture 2](https://people.csail.mit.edu/madhu/FT04/scribe/lect02.pdf#page=1) (2004, notes by **Joungkeun Lim**) states the coding theorem and its converse in §2.1. Both are background for ordinary channel capacity.
-- **What changes when errors are forbidden?** [Madhu Sudan’s Harvard CS 229r, Lecture 14, §5, pp. 2–3](https://people.seas.harvard.edu/~madhusudan/courses/Spring2019/scribe/plect14-3.pdf#page=2) (2019, notes by **Ben Chen**) briefly contrasts the two error criteria and connects zero-error communication to graph capacity. [Alec Sun’s preliminary notes](https://people.seas.harvard.edu/~madhusudan/courses/Spring2019/scribe/lect14-1.pdf#page=2) cover the same discussion.
-- **Which way does the inequality go?** The Harvard §5 notes refer to lower bounds when discussing Lovász. For the direction of the theta inequality, use [László Lovász’s original paper](https://people.orie.cornell.edu/miketodd/cornellonly/or637/lovshannon.pdf). It gives the **upper bound** $\Theta(G)\leq\vartheta(G)$. Explicit zero-error codes give lower bounds. For the original formulation, see [Claude Shannon’s 1956 paper](https://doi.org/10.1109/TIT.1956.1056798).
+![The seven-cycle highlights inputs 0, 2 and 4. The grid highlights ten two-symbol inputs. Orange squares show the eight words confusable with 00, including 66 across the boundary.](docs/seven-cycle.svg)
 
 ## Why two uses beat repetition
 
-For independent uses of a memoryless channel, two distinct words are confusable exactly when their symbols are **equal or adjacent in every coordinate**. The graph on length-$n$ words with this adjacency rule is the **strong power** $G^{\boxtimes n}$. A single coordinate with distinct, nonadjacent symbols suffices to tell two words apart.
+The sender and receiver can agree on a list of allowed words, called a **codebook**. Each word represents one message. The sender chooses the entire word before transmission, with no feedback from the receiver.
 
-In the grid above, the row is the first symbol and the column is the second. A king can move one square in any direction, including diagonally, and both axes wrap around. The eight squares reachable from 00 in one move include 66. The ten selected squares form this code.
+Assume the channel is **memoryless**. Given the inputs, the noise acts independently on each use. For an input word $x=(x_1,\ldots,x_n)$, its possible output words form the Cartesian product
+
+$$
+S_n(x)=S(x_1)\times\cdots\times S(x_n).
+$$
+
+Two words are distinguishable with certainty if **at least one coordinate** has disjoint output sets. For example, the first symbols of `02` and `14` could both produce 1. Their second symbols produce either $\{2,3\}$ or $\{4,5\}$, so the receiver can always tell these words apart.
+
+### A ten-message code you can decode by hand
+
+Read the highlighted squares in the right panel as row first, column second. The following ten words form a codebook.
 
 ~~~text
 00  02  14  20  22  34  41  46  53  65
 ~~~
 
-For example, 02 and 14 have adjacent first symbols, but the second symbols 2 and 4 separate them. To see why ten is optimal, take any two consecutive rows. Their selected columns must all be distinct and pairwise nonadjacent, so together the rows contain at most three selections. Summing over seven consecutive row pairs counts every word twice. Thus $2M\le21$, giving $M\le10$.
+The figure shows **inputs**. The table below shows **outputs**. Look up the first received symbol in the left column and the second across the top. The entry tells you which word was sent. A dot marks an output that cannot occur with this codebook.
+
+| First ↓ / second → | 0 | 1 | 2 | 3 | 4 | 5 | 6 |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| **0** | 00 | 00 | 02 | 02 | · | 65 | 65 |
+| **1** | 00 | 00 | 02 | 02 | 14 | 14 | · |
+| **2** | 20 | 20 | 22 | 22 | 14 | 14 | · |
+| **3** | 20 | 20 | 22 | 22 | 34 | 34 | · |
+| **4** | 46 | 41 | 41 | · | 34 | 34 | 46 |
+| **5** | 46 | 41 | 41 | 53 | 53 | · | 46 |
+| **6** | · | · | · | 53 | 53 | 65 | 65 |
+
+**Try decoding `50`.** The first input was 4 or 5. The second was 6 or 0. Of `46`, `40`, `56` and `50`, only `46` is in the codebook. Its four possible outputs occupy rows 4 and 5 and columns 6 and 0. The little square wraps across the edge of the table.
+
+### Why an eleventh word cannot fit
+
+Return to the **input** grid. Two words conflict if a chess king can move from one to the other in one step, including diagonally. Both axes wrap around, so `66` is a neighbor of `00`.
+
+Take any two consecutive rows. All first symbols there are equal or adjacent. Every pair of chosen words in these rows must therefore be separated by its second symbol. At most three columns can be used, since $\alpha(C_7)=3$. There are seven consecutive row pairs, including rows 6 and 0. Each chosen word belongs to exactly two pairs. For $M$ chosen words,
+
+$$
+2M\leq 7\cdot3=21,\qquad M\leq 10.
+$$
+
+The codebook proves that ten is possible. The counting argument proves it is optimal. The same two tasks recur at every length. We need constructions that work and upper bounds that apply to all constructions.
 
 ## From finite codes to capacity
 
-Write $M_n=\alpha(G^{\boxtimes n})$. Concatenating an $m$-use code and an $n$-use code gives $M_{m+n}\ge M_mM_n$. Applying Fekete’s lemma to $\log M_n$ yields
+### The strong graph product
+
+For graphs $G$ and $H$, the **strong product** $G\boxtimes H$ has vertices $(u,v)\in V(G)\times V(H)$. Two distinct pairs $(u,v)$ and $(u',v')$ are adjacent exactly when
+
+- $u=u'$ or $u$ and $u'$ are adjacent in $G$, **and**
+- $v=v'$ or $v$ and $v'$ are adjacent in $H$.
+
+Repeating this construction gives the **strong power** $G^{\boxtimes n}$. Its vertices are length-$n$ words. Two distinct words are adjacent when their symbols are equal or adjacent in **every** coordinate. This follows directly from the product formula for $S_n(x)$. A common output word exists precisely when a common output can be chosen in each coordinate.
+
+For any finite graph $G$ with at least one vertex, no loops and no repeated edges, define
 
 $$
-\Theta(G)=\lim_{n\to\infty} M_n^{1/n}=\sup_{n\ge1} M_n^{1/n}.
+M_n(G)=\alpha(G^{\boxtimes n}).
 $$
 
-Every code with $M$ messages in $n$ uses proves $\Theta(G)\ge M^{1/n}$. For the grid, that gives $\sqrt{10}\approx3.1623$. A better construction at one length can improve the lower bound. An upper bound must control **every** length.
+For a channel with confusability graph $G$, this is exactly the maximum number of messages in a zero-error code of length $n$. We have just proved $M_1(C_7)=3$ and $M_2(C_7)=10$.
+
+### Why take an nth root?
+
+A block code with $M$ messages in $n$ uses has a **per-use growth factor** $M^{1/n}$. Repeat that code independently $k$ times and it carries $M^k$ messages in $nk$ uses. The root puts codes of different lengths on a common scale.
+
+| Strategy | Uses | Messages | Growth factor per use | Bits per use |
+|---|---:|---:|---:|---:|
+| Choose one of 0, 2, 4 | 1 | 3 | 3 | 1.5850 |
+| Make two independent choices | 2 | 9 | 3 | 1.5850 |
+| Choose one of the ten words | 2 | 10 | $\sqrt{10}\approx3.1623$ | 1.6610 |
+| Concatenate two ten-word blocks | 4 | 100 | $\sqrt{10}\approx3.1623$ | 1.6610 |
+
+The gain comes from designing the symbols together. Concatenation preserves the gain at longer lengths.
+
+### The Shannon capacity of a graph
+
+The **Shannon capacity** of $G$ is the best per-use growth factor over all block lengths,
+
+$$
+\boxed{\begin{aligned}
+\Theta(G)&=\sup_{n\geq 1}M_n(G)^{1/n}\\
+&=\lim_{n\to\infty}M_n(G)^{1/n}.
+\end{aligned}}
+$$
+
+The supremum is the least upper bound of all the finite-length values. It allows for the possibility that no one block length attains the answer.
+
+**Why does the limit exist?** Concatenate each word of an optimal length-$m$ code with each word of an optimal length-$n$ code. Distinct concatenations differ in at least one block, and that block already guarantees separation. Thus $M_{m+n}\geq M_mM_n$. Taking logarithms gives a superadditive sequence, so Fekete’s lemma gives the equality above.
+
+<details>
+<summary>A direct proof using only repeated blocks</summary>
+
+Fix a block length $k$ and write $n=qk+r$ with $0\leq r<k$. Use $q$ independent copies of the best $k$-block code and pad the remaining $r$ positions with a fixed symbol. Then
+
+$$
+M_n^{1/n}\geq M_k^{q/n}.
+$$
+
+As $n$ grows, $q/n$ approaches $1/k$. The limiting lower bound is therefore at least $M_k^{1/k}$ for every $k$. The supremum of those values bounds every term from above. The two bounds meet, even though successive roots need not increase at every step.
+
+</details>
+
+For $C_7$ the ten-word code already proves $\Theta(C_7)\geq\sqrt{10}$. An upper bound on $M_2$ settles only the two-use problem. An upper bound on capacity has to work for **every** block length.
+
+## Ordinary channel capacity and zero-error capacity
+
+In both settings a sender encodes one of $M$ messages into $n$ input symbols. A receiver observes the $n$ outputs and estimates the message. The rate is $R=(\log_2 M)/n$ **bits per channel use**. In both settings longer blocks let an encoder exploit structure across coordinates. For either guarantee, the capacity in bits per use is the supremum of achievable rates. The distinction lies in what counts as reliable decoding.
+
+| | Ordinary Shannon capacity | Zero-error capacity |
+|---|---|---|
+| Reliability | The decoding error probability tends to zero as block length grows. | Every possible output of each codeword must decode correctly. |
+| Channel information needed | The full transition probabilities | Which pairs of inputs share an output |
+| Capacity in bits per use | $C(W)=\max_{P_X} I(X;Y)$ | $C_0(W)=\log_2\Theta(G_W)$ |
+
+For a finite memoryless channel without feedback, $C_0(W)\leq C(W)$ because every zero-error code also satisfies the ordinary reliability criterion. The logarithm matters. A growth factor of 3 means three choices per use, or $\log_2 3\approx1.585$ bits per use.
+
+### Where mutual information enters
+
+For a random input $X$ and output $Y$, **entropy** measures uncertainty in bits. An outcome with probability $p$ carries $-\log_2 p$ bits of surprise. Entropy is the average surprise,
+
+$$
+H(Y)=-\sum_{y:\,P_Y(y)>0}P_Y(y)\log_2 P_Y(y).
+$$
+
+The conditional entropy $H(Y\mid X)$ averages the uncertainty in the output when the input is known. **Mutual information** measures how much observing one symbol tells us about the other,
+
+$$
+\begin{aligned}
+I(X;Y)&=H(Y)-H(Y\mid X)\\
+&=H(X)-H(X\mid Y).
+\end{aligned}
+$$
+
+[Claude Shannon’s coding theorem](https://web.mit.edu/6.441/spring05/reading/shannon1948.pdf) gives an operational meaning to maximizing this number over input distributions $P_X$. At any rate below the maximum there are long block codes whose error probability tends to zero. At a higher rate the error probability cannot tend to zero.
+
+### The same graph can describe different channels
+
+Let the clockwise shift occur with probability $p$ independently on each use. Thus $Y=X+Z\bmod 7$, where $Z$ is independent of $X$, takes value 1 with probability $p$ and otherwise equals 0.
+
+Given $X$, all the uncertainty in $Y$ comes from the binary choice $Z$. This contributes $h_2(p)=-p\log_2 p-(1-p)\log_2(1-p)$ bits, with $0\log_2 0=0$. The output entropy is at most $\log_2 7$. Choosing $X$ uniformly makes $Y$ uniform too, attaining that maximum. Consequently,
+
+$$
+C(W)=\log_2 7-h_2(p).
+$$
+
+| Probability of a clockwise shift | Ordinary capacity in bits per use | Zero-error capacity in bits per use |
+|---|---:|---:|
+| 50% | 1.8074 | $\log_2\Theta(C_7)$ |
+| 1% | 2.7266 | $\log_2\Theta(C_7)$ |
+| 0% | 2.8074 | $\log_2 7$ |
+
+For every $0<p<1$, even a sequence of $n$ consecutive shifts is possible. Its probability $p^n$ can be tiny, but a zero-error decoder must still handle it. The graph stays fixed throughout this range. At $p=0$ the channel copies every symbol. At $p=1$ it always advances, and the receiver can undo that shift. Both endpoints give seven distinguishable inputs.
+
+There is an even sharper example. On a binary symmetric channel with a 1% crossover probability, **every** output word can arise from **every** input word. The graph is the complete graph $K_2$. Zero-error capacity is zero bits per use, while ordinary capacity is $1-h_2(0.01)\approx0.9192$ bits per use.
+
+## Packing cubes on a torus
+
+The decoder table suggests another way to attack the problem. Each input word claims a set of output cells. Two codewords can coexist precisely when their claimed cells are disjoint.
+
+For $x\in(\mathbb Z/7\mathbb Z)^n$ the claimed set is
+
+$$
+B(x)=x+\{0,1\}^n\pmod 7.
+$$
+
+For one use this is a pair of consecutive points. For two uses it is a $2\times2$ square of cells. For three uses it is a $2\times2\times2$ cube. Wrapping around in every coordinate makes the grid a **discrete torus**. The ten codewords claim 40 of the 49 output cells in the decoder table.
+
+### A distance test for any proposed code
+
+For representatives $a,b\in\{0,\ldots,6\}$, let $\delta(a,b)=\min(\lvert a-b\rvert,7-\lvert a-b\rvert)$ be the shorter distance around the cycle. For words, take the largest coordinate distance,
+
+$$
+d_\infty(x,x')=\max_{1\leq i\leq n}\delta(x_i,x'_i).
+$$
+
+Two output boxes are disjoint exactly when $d_\infty(x,x')\geq 2$. Equivalently, the difference $x-x'$ must have some coordinate in $\{2,3,4,5\}$ modulo seven. The usual Hamming distance only counts unequal coordinates. It misses the circular spacing. Words `00` and `66` differ in both positions and can both produce `00`.
+
+<details>
+<summary>Check the ten-word construction in plain Python</summary>
+
+The first check tests all 45 pairs of inputs. The second builds the decoder by assigning each possible received word to its sender. A repeated key would exhibit an ambiguous output.
+
+~~~python
+from itertools import combinations, product
+
+words = "00 02 14 20 22 34 41 46 53 65".split()
+code = [tuple(map(int, word)) for word in words]
+
+for x, y in combinations(code, 2):
+    assert any((a - b) % 7 in {2, 3, 4, 5} for a, b in zip(x, y))
+
+decoder = {}
+for x in code:
+    for noise in product((0, 1), repeat=len(x)):
+        y = tuple((a + z) % 7 for a, z in zip(x, noise))
+        assert y not in decoder
+        decoder[y] = x
+
+assert len(decoder) == 40
+assert decoder[5, 0] == (4, 6)
+~~~
+
+</details>
+
+### What counting alone can prove
+
+Each box contains $2^n$ cells, and the torus has $7^n$ cells. Disjointness implies
+
+$$
+M_n(C_7)\,2^n\leq 7^n,\qquad \Theta(C_7)\leq 7/2.
+$$
+
+At $p=1/2$ every one of a codeword’s $2^n$ outputs is equally likely. The counting bound in bits is $\log_2(7/2)=\log_2 7-1$, exactly the ordinary channel capacity in this case. Zero-error communication also has to respect the shapes and placement of these boxes.
+
+At length two, counting cells alone permits up to 12 boxes. The row argument reduced that to ten. At every length the same issue arises. Having enough free cells does not guarantee that another box fits.
+
+For an **even** cycle $C_{2k}$, choosing every other input partitions the outputs into $k$ disjoint pairs. Taking all products of these pairs fills the output grid at every length, so $\Theta(C_{2k})=k$ for $k\geq2$. For an odd cycle, alternating inputs leaves a gap. A central question is how efficiently a joint code can use the space left over in many dimensions.
 
 ## Why seven is difficult
 
-- **Finite search grows quickly.** The graph has $7^n$ vertices. At length five there are 16,807 words. At length ten there are 282,475,249. This makes even representing all pairs expensive.
-- **The complexity claim needs care.** For arbitrary input graphs, deciding whether an independent set of size at least $k$ exists is NP-complete, and finding a maximum independent set is NP-hard. One way to see the connection is that cliques become independent sets in the complement graph. This general result alone proves no such hardness for the special family of powers of a fixed seven-cycle. It also gives no stopping rule for the supremum. See [Alexander R. Block’s UIC CS 505 lecture on NP-completeness](https://www.cs.uic.edu/~block/courses/cs505-spring2025/lecture-05.html).
+The triangle has capacity 1 because every pair of inputs conflicts. Even cycles are settled by the packing argument. The pentagon has capacity $\sqrt5$, as we will see below. This makes $C_7$ the smallest cycle whose exact Shannon capacity remains open.
+
+**The finite problem grows rapidly.** The graph $C_7^{\boxtimes n}$ has $7^n$ vertices. Every vertex has $3^n-1$ neighbors, since each coordinate of a confusable word can stay put or move one step in either direction, and we exclude the word itself. At length ten this gives 282,475,249 vertices with 59,048 neighbors each.
+
+**Checking and finding a code are different tasks.** A proposed code with $M$ words can be checked in $O(nM^2)$ time by the distance test. Searching for a largest code requires ruling out every larger one. Rotations, reflections and permutations of coordinates preserve conflicts. Search algorithms can exploit these symmetries to avoid examining equivalent choices.
+
+**Where NP-hardness enters.** Given an arbitrary graph $H$ and integer $k$, deciding whether $\alpha(H)\geq k$ is NP-complete. A proposed set is easy to check. To see the connection with the classical clique problem, form the complement graph by exchanging edges and nonedges between distinct vertices. A clique, a set in which every pair is adjacent, becomes an independent set of the same size. Finding a maximum independent set is NP-hard. See [Alexander R. Block’s lecture on NP-completeness](https://www.cs.uic.edu/~block/courses/cs505-spring2025/lecture-05.html) for the independent-set problem. This general hardness result does not settle the complexity of the special family $C_7^{\boxtimes n}$. Even exact answers for the first several powers would still leave the question of what happens at larger lengths.
 
 ## How the Lovász bound works
 
-The **Lovász theta number** (also spelled *Lovasz theta*) is the optimum of a semidefinite program. Two properties explain its value for zero-error communication. It bounds the independence number from above and is multiplicative under strong products. Consequently, for every block length $n$,
+An upper bound needs a way to control words of **every** length. László Lovász found one by assigning vectors to symbols. The geometry here plays a different role from the output boxes. Boxes describe what the channel can produce. Vectors give a mathematical test that every code must pass.
+
+### Orthogonality and a common direction
+
+Give each vertex $i$ a unit vector $v_i$. Require $v_i$ and $v_j$ to be perpendicular whenever $i$ and $j$ are distinct **nonadjacent** vertices. This is an *orthonormal representation* in Lovász’s convention. Adjacent vertices have no prescribed inner product. The physical signals need no vector structure.
+
+Now choose a unit vector $h$, called the **handle**. The squared projection $\langle h,v_i\rangle^2$ measures how much of the direction $h$ lies along $v_i$. Suppose every squared projection is at least $p>0$.
+
+- An independent set gives mutually perpendicular unit vectors. The sum of the squared projections of $h$ onto them is at most 1 by Bessel’s inequality. Thus an independent set of size $M$ satisfies $Mp\leq1$.
+- For a word $x$, use the tensor product $v_{x_1}\otimes\cdots\otimes v_{x_n}$. The key fact is that the inner product of two such vectors is the **product** of the coordinate inner products. One distinguishing coordinate makes that product zero.
+- Use $h^{\otimes n}$ as the new handle. Every squared projection is at least $p^n$, so an $n$-use code satisfies $Mp^n\leq1$. Taking roots gives $M^{1/n}\leq1/p$ for every $n$.
+
+The **Lovász theta number** (also spelled *Lovasz theta*) is the smallest such upper bound,
 
 $$
-\alpha(G^{\boxtimes n})\le\vartheta(G^{\boxtimes n})=\vartheta(G)^n.
+\vartheta(G)=\min_{\{v_i\},h}\ \max_{i\in V(G)}
+\frac{1}{\langle h,v_i\rangle^2}.
 $$
 
-Taking $n$th roots gives $\Theta(G)\le\vartheta(G)$. For odd cycles, [Corollary 5 of Lovász’s 1979 paper, p. 5](https://people.orie.cornell.edu/miketodd/cornellonly/or637/lovshannon.pdf#page=5) gives the exact theta value
+The minimum ranges over the representations and handles just described. A zero projection gives an infinite reciprocal. Theta measures how well a common direction can project onto all the vectors under the orthogonality constraints. Its value can be nonintegral. Putting the one-use, asymptotic and geometric bounds together gives
+
+$$
+\alpha(G)\leq\Theta(G)\leq\vartheta(G).
+$$
+
+### Why the pentagon is solved
+
+With five symbols and the same clockwise noise, consider the code $(i,2i\bmod5)$ for $i=0,\ldots,4$.
+
+~~~text
+00  12  24  31  43
+~~~
+
+If two first symbols are adjacent, the second symbols differ by two modulo five and separate the words. Otherwise the first symbols already do the job. This proves $\Theta(C_5)\geq\sqrt5$.
+
+[Corollary 5 of Lovász’s 1979 paper](https://people.orie.cornell.edu/miketodd/cornellonly/or637/lovshannon.pdf#page=5) gives the exact theta value for every odd cycle with $m\geq3$ vertices,
 
 $$
 \vartheta(C_m)=\frac{m\cos(\pi/m)}{1+\cos(\pi/m)}.
 $$
 
-| Cycle | Achievable rate | Lovász upper bound | What follows |
-|---|---:|---:|---|
-| Pentagon $C_5$ | $\sqrt{5}$ from Shannon’s five words | $\sqrt{5}$ | Exact capacity |
-| Seven-cycle $C_7$ | $>3.25885255932$ from the provisional certificate | $\approx 3.317667207394096$ | The gap remains open |
+For $m=5$ the expression is $\sqrt5$. The five-word code and the geometric bound meet. For $m=7$ the expression is about $3.3176672074$. The analogous seven words $(i,2i\bmod7)$ are still distinguishable, but even the nine words from two independent choices beat them. The ten-word code is optimal in two uses and still falls short of theta after taking the square root.
 
 <details>
-<summary>Why a single geometric construction controls every block length</summary>
+<summary>Derive the odd-cycle upper bound with a matrix</summary>
 
-Let $A$ be the adjacency matrix of an odd cycle on $m$ vertices and set $c=\cos(\pi/m)$. The eigenvalues of $A$ are $2\cos(2\pi j/m)$ for $j=0,\ldots,m-1$. The smallest is $-2c$, so the matrix
+Let $A$ be the adjacency matrix of $C_m$ for odd $m$ and put $c=\cos(\pi/m)$. Each vertex has two neighbors. The circular Fourier modes give eigenvalues $2\cos(2\pi j/m)$ for $j=0,\ldots,m-1$. The smallest is $-2c$, so
 
 $$
 B=I+\frac{A}{2c}
 $$
 
-is positive semidefinite. It is therefore the Gram matrix of unit vectors $v_0,\ldots,v_{m-1}$. Two distinct nonadjacent vertices have inner product zero. In communication terms, distinguishable symbols get orthogonal vectors.
+is positive semidefinite. This means $B$ is a Gram matrix, with entries $B_{ij}=\langle v_i,v_j\rangle$ for some real vectors. Its diagonal entries are 1 and its entries at distinct nonadjacent pairs are zero. These vectors meet exactly the conditions we need.
 
-Let $h$ be the unit vector in the direction of $\sum_i v_i$. Every row of $B$ sums to $1+1/c$, so each squared projection is the same:
+Write $u=\sum_i v_i$ and $h=u/\lVert u\rVert$. Every row of $B$ sums to $1+1/c$, so $\langle u,v_i\rangle=1+1/c$ and $\lVert u\rVert^2=m(1+1/c)$. Consequently
 
 $$
 \langle h,v_i\rangle^2=\frac{1+1/c}{m}.
 $$
 
-Represent a word by the tensor product of its symbol vectors. Any two codewords have a distinguishing coordinate, so their tensor products are orthogonal. For a code of size $M$, Bessel’s inequality applied to the unit vector $h^{\otimes n}$ gives
-
-$$
-M\left(\frac{1+1/c}{m}\right)^n\le 1.
-$$
-
-Taking roots yields $M^{1/n}\le mc/(1+c)$ for every $n$. This proves the upper bound directly. Proving that a code attains it is a separate question.
+The projection argument gives $\Theta(C_m)\leq mc/(1+c)$. This construction suffices for the capacity upper bound. Lovász also proved optimality among theta representations.
 
 </details>
+
+<details>
+<summary>How the semidefinite program encodes the graph</summary>
+
+Equivalently, $\vartheta(G)$ is the optimum of the following semidefinite program. We maximize the sum of the entries of a real symmetric matrix $X$ indexed by the vertices, subject to the constraints on the next two lines.
+
+$$
+\begin{aligned}
+\max_X\quad &\sum_{i,j} X_{ij}\\
+&\operatorname{tr}(X)=1,\quad X\succeq0,\\
+&X_{ij}=0\quad(\{i,j\}\in E(G)).
+\end{aligned}
+$$
+
+Here $X\succeq0$ means positive semidefinite and the trace is the sum of the diagonal entries. If $z$ is the zero-one indicator vector of an independent set of size $k>0$, then $X=zz^\mathsf{T}/k$ is feasible with objective $k$. Allowing all feasible matrices gives an upper bound on $\alpha(G)$. In this maximization the zeros are on **edges**. The handle formulation above requires orthogonality on **nonedges**.
+
+Theta is multiplicative under the strong product. This gives another way to see the all-length bound,
+
+$$
+\alpha(G^{\boxtimes n})\leq\vartheta(G^{\boxtimes n})=\vartheta(G)^n.
+$$
+
+</details>
+
+**Back to information theory.** In the equally likely stay-or-shift channel, ordinary capacity is $\log_2(7/2)\approx1.8074$ bits per use. The geometric argument gives $C_0(W)\leq\log_2\vartheta(C_7)\approx1.7302$ bits per use. We know that demanding zero error costs a positive rate here, even though we do not know its exact cost.
+
+## From Claude Shannon to László Lovász
+
+**1948 · Reliable communication.** In [*A Mathematical Theory of Communication*](https://web.mit.edu/6.441/spring05/reading/shannon1948.pdf), **Claude E. Shannon** explained how long blocks allow reliable communication over a noisy channel. The allowed error probability can be made arbitrarily small.
+
+**1956 · Zero error.** In [*The Zero Error Capacity of a Noisy Channel*](https://homepages.cwi.nl/~schaffne/courses/infcom/2014/Shannon_zeroerror.pdf) ([DOI](https://doi.org/10.1109/TIT.1956.1056798)), **Shannon** asked how much could be transmitted with perfect certainty. His pentagon code showed that optimizing one symbol at a time can miss the best rate. The five-word construction gave a lower bound that stood without a matching proof of optimality for more than two decades.
+
+**1979 · Geometry settles the pentagon.** In [*On the Shannon Capacity of a Graph*](https://people.orie.cornell.edu/miketodd/cornellonly/or637/lovshannon.pdf), **László Lovász** introduced the theta number, proved the pentagon result and established the odd-cycle formula. His vector method turns one finite geometric calculation into an upper bound valid for arbitrarily long words.
+
+**1979 · A different upper bound.** [Willem H. Haemers](https://doi.org/10.1109/TIT.1979.1056027) showed that some graphs have capacity strictly below theta. His idea uses a matrix with nonzero diagonal and zeros on distinct nonadjacent pairs. An independent set picks out a nonsingular diagonal submatrix, so its size is at most the matrix rank. Tensor powers extend that bound to all block lengths. For $C_7$ it remains open whether $\Theta(C_7)=\vartheta(C_7)$.
+
+### A reading guide to the lecture notes
+
+- **How small can the error probability become?** [Ankur Moitra’s MIT 18.200 lecture](https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec20.pdf#page=3) treats the binary symmetric channel and states the capacity formula $1-h_2(p)$. [Madhu Sudan’s MIT 6.895 *Essential Coding Theory*, Lecture 2](https://people.csail.mit.edu/madhu/FT04/scribe/lect02.pdf#page=1) (2004, notes by **Joungkeun Lim**) states the coding theorem and its converse in §2.1. Both are background for ordinary channel capacity.
+- **What changes when errors are forbidden?** [Madhu Sudan’s Harvard CS 229r, Lecture 14, §5, pp. 2–3](https://people.seas.harvard.edu/~madhusudan/courses/Spring2019/scribe/plect14-3.pdf#page=2) (2019, notes by **Ben Chen**) briefly contrasts the two error criteria and connects zero-error communication to graph capacity. [Alec Sun’s preliminary notes](https://people.seas.harvard.edu/~madhusudan/courses/Spring2019/scribe/lect14-1.pdf#page=2) cover the same discussion.
+- **Which way does the inequality go?** The Harvard §5 notes refer to lower bounds when discussing Lovász. For the direction of the theta inequality, use [László Lovász’s original paper](https://people.orie.cornell.edu/miketodd/cornellonly/or637/lovshannon.pdf). It gives the **upper bound** $\Theta(G)\leq\vartheta(G)$. Explicit zero-error codes give lower bounds. For the original formulation, see [Claude Shannon’s 1956 paper](https://doi.org/10.1109/TIT.1956.1056798).
 
 ## Seven-cycle milestones
 
@@ -138,19 +401,29 @@ The numbers below compare different block lengths on the same scale. A code of s
 | Year | Researchers and construction | Lower bound on $\Theta(C_7)$ |
 |---|---|---:|
 | 1971 | Leonard D. Baumert, Robert J. McEliece, Eugene Rodemich, H. C. Rumsey Jr., Richard Stanley and Herbert Taylor, *A combinatorial packing problem*. Their packings include 33 words at length three and 343 at length five. | $343^{1/5}\approx3.214096$ |
-| 2002 | Aleksander Vesel and Janez Žerovnik constructed 108 words at length four. | $108^{1/4}\approx3.223710$ |
-| 2017 | K. Ashik Mathew and Patric R. J. Östergård used symmetry and stochastic search to find 350 words at length five. | $350^{1/5}\approx3.227109$ |
+| 2002 | [Aleksander Vesel and Janez Žerovnik](https://doi.org/10.1016/S0020-0190(01)00229-0) constructed 108 words at length four. | $108^{1/4}\approx3.223710$ |
+| 2017 | [K. Ashik Mathew and Patric R. J. Östergård](https://arxiv.org/abs/1504.01472) used symmetry and stochastic search to find 350 words at length five. | $350^{1/5}\approx3.227109$ |
 | 2018 preprint, 2019 journal | [Sven Polak and Alexander Schrijver](https://arxiv.org/abs/1808.07438) used circular graphs to reach 367 words at length five. | $367^{1/5}\approx3.257866$ |
 | 2026 | [Nathaniel Itty, Christopher D. Rosin, Chase Carstensen and Daniel Reichman](https://arxiv.org/abs/2607.21517) constructed 134,753 words at length ten, beating $367^2=134{,}689$. | $134753^{1/10}\approx3.258021$ |
 | 2026 | [Yu Gao](https://arxiv.org/abs/2607.27869) developed a recursive construction. [Pjotr Buys, Sven Polak and Jeroen Zuiddam](https://arxiv.org/abs/2607.29681) refined the approach and formalized their bounds in Lean. | $3.258805369885\ldots$ for the latter construction |
+| 2026 | [Ravi Tandon](https://arxiv.org/abs/2608.30273) combined different shorter constructions in a 500-use code. | $3.25883262\ldots$ |
+| 2026 | [G. Du](https://github.com/math-optimization-problems/c9a-shannon-capacity-c7/tree/9094aa7458e4204f431032444358efefb14e436b/lower-bound-lean) formalized a 700-use independent set with a 360-digit cardinality. | $>3.258840794799$ |
 
-[Polak and Schrijver’s historical summary and bibliography](https://arxiv.org/pdf/1808.07438#page=2) document the earlier packings. The [constant 9a tracker](https://teorth.github.io/optimizationproblems/constants/9a.html) records the longer sequence of improvements and flags provisional claims.
+[Polak and Schrijver’s historical summary and bibliography](https://arxiv.org/pdf/1808.07438#page=2) document the earlier packings. The [constant 9a tracker maintained by Terence Tao and contributors](https://teorth.github.io/optimizationproblems/constants/9a.html) records the longer sequence of improvements and flags provisional claims.
+
+The ten-use result illustrates how slowly a lower bound can move. Repeating a 367-word code twice gives 134,689 words. The construction by Itty, Rosin, Carstensen and Reichman fits 64 more words. The growth factor rises from about 3.257866 to 3.258021. Once long blocks are available, comparing the raw sizes of the codebooks can hide the scale of an improvement.
 
 ### From finite packings to matching
+
+A code can be far too large to list and still have a short description. Think of building a long word from shorter blocks. If one block already separates two messages, the rest of the word has more freedom. If that block leaves them confusable, another block must supply the separation. Recursive constructions keep track of which pairs still need to be separated.
 
 [Mira’s marked-product construction](https://github.com/Mira-Cult/math/tree/85b63806bb4c38a7615f8bb7b33cc95835236d92/notes/combinatorics/shannon-capacity) reserves positions where one part of a code can use space in another. The challenge is to allocate that space while keeping every pair of messages distinguishable. [Nakul Tiruviluamala’s second certificate](https://github.com/theslyprofessor/opt-certs-2026-12/tree/059163751e408b5b9ebebb0ce750ddda023480d0/C_9a_v2) reached $>3.2588494081150236$.
 
 [Nazeeh Abdul-Hadi](https://github.com/nazeeh111/open-mathematics/tree/0a939e165ae0679b2c36bb6efc2550636bdbe60f/problems/40-shannon-capacity-c7/matching) developed the matching construction used here. A block can offer positions to its children while requesting positions at its parent. His archived plan reached $>3.258852124626$. Our contribution is a refinement of that plan.
+
+In the experiments below, a **pool** is a collection of positions available for a particular kind of request. A **matching** assigns requests to compatible positions without using a position twice. Totals alone can be misleading. If two requests both need the same one position, a second unused position elsewhere cannot help them. A valid construction must also show that the resulting words remain pairwise distinguishable.
+
+This is why the repository includes both [finite packing checks](experiments/kamieth-tree-polish/) and [proofs about assigning positions](C7Lean/Reservations.md). The checks address local conflicts and the arithmetic of the proposed schedule. The [remaining proof obligations](C7Lean/EndToEnd.md) concern how legal choices across the whole construction produce a zero-error code of the claimed size.
 
 ## The result in this repository
 
