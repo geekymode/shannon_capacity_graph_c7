@@ -12,7 +12,7 @@ $$
 3.258840794799 < \Theta(C_7) < 3.317668.
 $$
 
-> **Our provisional result.** This repository proposes $\Theta(C_7)>3.25885255932$, conditional on the [remaining steps of the matching argument](C7Lean/EndToEnd.md). The [public tracker](https://teorth.github.io/optimizationproblems/constants/9a.html) marks provisional results with an asterisk.
+> **Our provisional result.** This repository proposes $\Theta(C_7)\gt 3.25885255932$, conditional on the [remaining steps of the matching argument](C7Lean/EndToEnd.md). The [public tracker](https://teorth.github.io/optimizationproblems/constants/9a.html) marks provisional results with an asterisk.
 
 **Tutorial** · [One use](#from-a-channel-to-a-graph) · [Two uses](#why-two-uses-beat-repetition) · [Capacity](#from-finite-codes-to-capacity) · [Information theory](#ordinary-channel-capacity-and-zero-error-capacity) · [Geometry](#packing-cubes-on-a-torus) · [Lovász’s bound](#how-the-lovász-bound-works) · [History](#from-claude-shannon-to-lászló-lovász)
 
@@ -33,13 +33,13 @@ For example, assign messages A, B and C to inputs 0, 2 and 4. The receiver decod
 A finite channel has an input alphabet $\mathcal X$, an output alphabet $\mathcal Y$ and transition probabilities $W(y\mid x)$. For each input $x$, its **support** is the set of outputs it can produce,
 
 $$
-S(x)=\{y\in\mathcal Y: W(y\mid x)>0\}.
+S(x)=\lbrace y\in\mathcal Y: W(y\mid x)>0\rbrace.
 $$
 
 The **confusability graph** $G_W=(V,E)$ has one vertex for each input, so $V=\mathcal X$. For distinct vertices $x,x'$, the edge rule is
 
 $$
-\{x,x'\}\in E \quad\Longleftrightarrow\quad S(x)\cap S(x')\ne\varnothing.
+\lbrace x,x'\rbrace\in E \quad\Longleftrightarrow\quad S(x)\cap S(x')\ne\varnothing.
 $$
 
 An edge means a possible decoding conflict. The graph is undirected even though the noise moves clockwise. Both 6 and 0 can produce 0, so the edge between them closes the cycle. In symbols,
@@ -47,11 +47,11 @@ An edge means a possible decoding conflict. The graph is undirected even though 
 $$
 \begin{aligned}
 V(C_7)&=\mathbb Z/7\mathbb Z,\\
-E(C_7)&=\big\{\{i,i+1\}:i\in V(C_7)\big\}.
+E(C_7)&=\bigl\lbrace \lbrace i,i+1\rbrace:i\in V(C_7)\bigr\rbrace.
 \end{aligned}
 $$
 
-Here $\mathbb Z/7\mathbb Z$ means the seven labels with arithmetic wrapping around modulo seven. An **independent set** is a set of vertices containing no edge. The largest possible size of such a set is the **independence number** $\alpha(G)$. Our three messages give an independent set $\{0,2,4\}$. Around a cycle each selected vertex needs an unselected successor, so four selections would need at least eight vertices. Thus $\alpha(C_7)=3$.
+Here $\mathbb Z/7\mathbb Z$ means the seven labels with arithmetic wrapping around modulo seven. An **independent set** is a set of vertices containing no edge. The largest possible size of such a set is the **independence number** $\alpha(G)$. Our three messages give an independent set $\lbrace 0,2,4\rbrace$. Around a cycle each selected vertex needs an unselected successor, so four selections would need at least eight vertices. Thus $\alpha(C_7)=3$.
 
 ![The seven-cycle highlights inputs 0, 2 and 4. The grid highlights ten two-symbol inputs. Orange squares show the eight words confusable with 00, including 66 across the boundary.](docs/seven-cycle.svg)
 
@@ -65,7 +65,7 @@ $$
 S_n(x)=S(x_1)\times\cdots\times S(x_n).
 $$
 
-Two words are distinguishable with certainty if **at least one coordinate** has disjoint output sets. For example, the first symbols of `02` and `14` could both produce 1. Their second symbols produce either $\{2,3\}$ or $\{4,5\}$, so the receiver can always tell these words apart.
+Two words are distinguishable with certainty if **at least one coordinate** has disjoint output sets. For example, the first symbols of `02` and `14` could both produce 1. Their second symbols produce either $\lbrace 2,3\rbrace$ or $\lbrace 4,5\rbrace$, so the receiver can always tell these words apart.
 
 ### A ten-message code you can decode by hand
 
@@ -110,7 +110,7 @@ For graphs $G$ and $H$, the **strong product** $G\boxtimes H$ has vertices $(u,v
 - $u=u'$ or $u$ and $u'$ are adjacent in $G$, **and**
 - $v=v'$ or $v$ and $v'$ are adjacent in $H$.
 
-Repeating this construction gives the **strong power** $G^{\boxtimes n}$. Its vertices are length-$n$ words. Two distinct words are adjacent when their symbols are equal or adjacent in **every** coordinate. This follows directly from the product formula for $S_n(x)$. A common output word exists precisely when a common output can be chosen in each coordinate.
+Repeating this construction gives the **strong power** $G^{\boxtimes n}$. Its vertices are words of length $n$. Two distinct words are adjacent when their symbols are equal or adjacent in **every** coordinate. This follows directly from the product formula for $S_n(x)$. A common output word exists precisely when a common output can be chosen in each coordinate.
 
 For any finite graph $G$ with at least one vertex, no loops and no repeated edges, define
 
@@ -146,16 +146,12 @@ $$
 
 The supremum is the least upper bound of all the finite-length values. It allows for the possibility that no one block length attains the answer.
 
-**Why does the limit exist?** Concatenate each word of an optimal length-$m$ code with each word of an optimal length-$n$ code. Distinct concatenations differ in at least one block, and that block already guarantees separation. Thus $M_{m+n}\geq M_mM_n$. Taking logarithms gives a superadditive sequence, so Fekete’s lemma gives the equality above.
+**Why does the limit exist?** Concatenate each word of an optimal code of length $m$ with each word of an optimal code of length $n$. Distinct concatenations differ in at least one block, and that block already guarantees separation. Thus $M_{m+n}\geq M_mM_n$. Taking logarithms gives a superadditive sequence, so Fekete’s lemma gives the equality above.
 
 <details>
 <summary>A direct proof using only repeated blocks</summary>
 
-Fix a block length $k$ and write $n=qk+r$ with $0\leq r<k$. Use $q$ independent copies of the best $k$-block code and pad the remaining $r$ positions with a fixed symbol. Then
-
-$$
-M_n^{1/n}\geq M_k^{q/n}.
-$$
+Fix a block length $k$ and write $n=qk+r$ with $0\leq r\lt k$. Use $q$ independent copies of the best $k$-block code and pad the remaining $r$ positions with a fixed symbol. Then $M_n^{1/n}\geq M_k^{q/n}$.
 
 As $n$ grows, $q/n$ approaches $1/k$. The limiting lower bound is therefore at least $M_k^{1/k}$ for every $k$. The supremum of those values bounds every term from above. The two bounds meet, even though successive roots need not increase at every step.
 
@@ -180,7 +176,7 @@ For a finite memoryless channel without feedback, $C_0(W)\leq C(W)$ because ever
 For a random input $X$ and output $Y$, **entropy** measures uncertainty in bits. An outcome with probability $p$ carries $-\log_2 p$ bits of surprise. Entropy is the average surprise,
 
 $$
-H(Y)=-\sum_{y:\,P_Y(y)>0}P_Y(y)\log_2 P_Y(y).
+H(Y)=-\sum_{y: P_Y(y)>0}P_Y(y)\log_2 P_Y(y).
 $$
 
 The conditional entropy $H(Y\mid X)$ averages the uncertainty in the output when the input is known. **Mutual information** measures how much observing one symbol tells us about the other,
@@ -210,7 +206,7 @@ $$
 | 1% | 2.7266 | $\log_2\Theta(C_7)$ |
 | 0% | 2.8074 | $\log_2 7$ |
 
-For every $0<p<1$, even a sequence of $n$ consecutive shifts is possible. Its probability $p^n$ can be tiny, but a zero-error decoder must still handle it. The graph stays fixed throughout this range. At $p=0$ the channel copies every symbol. At $p=1$ it always advances, and the receiver can undo that shift. Both endpoints give seven distinguishable inputs.
+For every $0\lt p\lt 1$, even a sequence of $n$ consecutive shifts is possible. Its probability $p^n$ can be tiny, but a zero-error decoder must still handle it. The graph stays fixed throughout this range. At $p=0$ the channel copies every symbol. At $p=1$ it always advances, and the receiver can undo that shift. Both endpoints give seven distinguishable inputs.
 
 There is an even sharper example. On a binary symmetric channel with a 1% crossover probability, **every** output word can arise from **every** input word. The graph is the complete graph $K_2$. Zero-error capacity is zero bits per use, while ordinary capacity is $1-h_2(0.01)\approx0.9192$ bits per use.
 
@@ -221,20 +217,20 @@ The decoder table suggests another way to attack the problem. Each input word cl
 For $x\in(\mathbb Z/7\mathbb Z)^n$ the claimed set is
 
 $$
-B(x)=x+\{0,1\}^n\pmod 7.
+B(x)=x+\lbrace 0,1\rbrace^n\pmod 7.
 $$
 
 For one use this is a pair of consecutive points. For two uses it is a $2\times2$ square of cells. For three uses it is a $2\times2\times2$ cube. Wrapping around in every coordinate makes the grid a **discrete torus**. The ten codewords claim 40 of the 49 output cells in the decoder table.
 
 ### A distance test for any proposed code
 
-For representatives $a,b\in\{0,\ldots,6\}$, let $\delta(a,b)=\min(\lvert a-b\rvert,7-\lvert a-b\rvert)$ be the shorter distance around the cycle. For words, take the largest coordinate distance,
+For representatives $a,b\in\lbrace 0,\ldots,6\rbrace$, let $\delta(a,b)=\min(\lvert a-b\rvert,7-\lvert a-b\rvert)$ be the shorter distance around the cycle. For words, take the largest coordinate distance,
 
 $$
 d_\infty(x,x')=\max_{1\leq i\leq n}\delta(x_i,x'_i).
 $$
 
-Two output boxes are disjoint exactly when $d_\infty(x,x')\geq 2$. Equivalently, the difference $x-x'$ must have some coordinate in $\{2,3,4,5\}$ modulo seven. The usual Hamming distance only counts unequal coordinates. It misses the circular spacing. Words `00` and `66` differ in both positions and can both produce `00`.
+Two output boxes are disjoint exactly when $d_\infty(x,x')\geq 2$. Equivalently, the difference $x-x'$ must have some coordinate in $\lbrace 2,3,4,5\rbrace$ modulo seven. The usual Hamming distance only counts unequal coordinates. It misses the circular spacing. Words `00` and `66` differ in both positions and can both produce `00`.
 
 <details>
 <summary>Check the ten-word construction in plain Python</summary>
@@ -268,7 +264,7 @@ assert decoder[5, 0] == (4, 6)
 Each box contains $2^n$ cells, and the torus has $7^n$ cells. Disjointness implies
 
 $$
-M_n(C_7)\,2^n\leq 7^n,\qquad \Theta(C_7)\leq 7/2.
+M_n(C_7)\cdot 2^n\leq 7^n,\qquad \Theta(C_7)\leq 7/2.
 $$
 
 At $p=1/2$ every one of a codeword’s $2^n$ outputs is equally likely. The counting bound in bits is $\log_2(7/2)=\log_2 7-1$, exactly the ordinary channel capacity in this case. Zero-error communication also has to respect the shapes and placement of these boxes.
@@ -295,7 +291,7 @@ An upper bound needs a way to control words of **every** length. László Lovás
 
 Give each vertex $i$ a unit vector $v_i$. Require $v_i$ and $v_j$ to be perpendicular whenever $i$ and $j$ are distinct **nonadjacent** vertices. This is an *orthonormal representation* in Lovász’s convention. Adjacent vertices have no prescribed inner product. The physical signals need no vector structure.
 
-Now choose a unit vector $h$, called the **handle**. The squared projection $\langle h,v_i\rangle^2$ measures how much of the direction $h$ lies along $v_i$. Suppose every squared projection is at least $p>0$.
+Now choose a unit vector $h$, called the **handle**. The squared projection $\langle h,v_i\rangle^2$ measures how much of the direction $h$ lies along $v_i$. Suppose every squared projection is at least $p\gt 0$.
 
 - An independent set gives mutually perpendicular unit vectors. The sum of the squared projections of $h$ onto them is at most 1 by Bessel’s inequality. Thus an independent set of size $M$ satisfies $Mp\leq1$.
 - For a word $x$, use the tensor product $v_{x_1}\otimes\cdots\otimes v_{x_n}$. The key fact is that the inner product of two such vectors is the **product** of the coordinate inner products. One distinguishing coordinate makes that product zero.
@@ -304,7 +300,7 @@ Now choose a unit vector $h$, called the **handle**. The squared projection $\la
 The **Lovász theta number** (also spelled *Lovasz theta*) is the smallest such upper bound,
 
 $$
-\vartheta(G)=\min_{\{v_i\},h}\ \max_{i\in V(G)}
+\vartheta(G)=\min_{\lbrace v_i\rbrace,h}\ \max_{i\in V(G)}
 \frac{1}{\langle h,v_i\rangle^2}.
 $$
 
@@ -335,19 +331,9 @@ For $m=5$ the expression is $\sqrt5$. The five-word code and the geometric bound
 <details>
 <summary>Derive the odd-cycle upper bound with a matrix</summary>
 
-Let $A$ be the adjacency matrix of $C_m$ for odd $m$ and put $c=\cos(\pi/m)$. Each vertex has two neighbors. The circular Fourier modes give eigenvalues $2\cos(2\pi j/m)$ for $j=0,\ldots,m-1$. The smallest is $-2c$, so
+Let $A$ be the adjacency matrix of $C_m$ for odd $m$ and put $c=\cos(\pi/m)$. Each vertex has two neighbors. The circular Fourier modes give eigenvalues $2\cos(2\pi j/m)$ for $j=0,\ldots,m-1$. The smallest is $-2c$, so $B=I+A/(2c)$ is positive semidefinite. This means $B$ is a Gram matrix, with entries $B_{ij}=\langle v_i,v_j\rangle$ for some real vectors. Its diagonal entries are 1 and its entries at distinct nonadjacent pairs are zero. These vectors meet exactly the conditions we need.
 
-$$
-B=I+\frac{A}{2c}
-$$
-
-is positive semidefinite. This means $B$ is a Gram matrix, with entries $B_{ij}=\langle v_i,v_j\rangle$ for some real vectors. Its diagonal entries are 1 and its entries at distinct nonadjacent pairs are zero. These vectors meet exactly the conditions we need.
-
-Write $u=\sum_i v_i$ and $h=u/\lVert u\rVert$. Every row of $B$ sums to $1+1/c$, so $\langle u,v_i\rangle=1+1/c$ and $\lVert u\rVert^2=m(1+1/c)$. Consequently
-
-$$
-\langle h,v_i\rangle^2=\frac{1+1/c}{m}.
-$$
+Write $u=\sum_i v_i$ and $h=u/\lVert u\rVert$. Every row of $B$ sums to $1+1/c$, so $\langle u,v_i\rangle=1+1/c$ and $\lVert u\rVert^2=m(1+1/c)$. Consequently $\langle h,v_i\rangle^2=(1+1/c)/m$.
 
 The projection argument gives $\Theta(C_m)\leq mc/(1+c)$. This construction suffices for the capacity upper bound. Lovász also proved optimality among theta representations.
 
@@ -356,23 +342,15 @@ The projection argument gives $\Theta(C_m)\leq mc/(1+c)$. This construction suff
 <details>
 <summary>How the semidefinite program encodes the graph</summary>
 
-Equivalently, $\vartheta(G)$ is the optimum of the following semidefinite program. We maximize the sum of the entries of a real symmetric matrix $X$ indexed by the vertices, subject to the constraints on the next two lines.
+Equivalently, $\vartheta(G)$ is the maximum of $\sum_{i,j} X_{ij}$ over real symmetric matrices $X$ indexed by the vertices, subject to three constraints.
 
-$$
-\begin{aligned}
-\max_X\quad &\sum_{i,j} X_{ij}\\
-&\operatorname{tr}(X)=1,\quad X\succeq0,\\
-&X_{ij}=0\quad(\{i,j\}\in E(G)).
-\end{aligned}
-$$
+- $X\succeq0$ means the matrix is positive semidefinite.
+- $\operatorname{tr}(X)=1$ means its diagonal entries sum to 1.
+- $X_{ij}=0$ whenever $\lbrace i,j\rbrace\in E(G)$.
 
-Here $X\succeq0$ means positive semidefinite and the trace is the sum of the diagonal entries. If $z$ is the zero-one indicator vector of an independent set of size $k>0$, then $X=zz^\mathsf{T}/k$ is feasible with objective $k$. Allowing all feasible matrices gives an upper bound on $\alpha(G)$. In this maximization the zeros are on **edges**. The handle formulation above requires orthogonality on **nonedges**.
+If $z$ is the zero-one indicator vector of an independent set of size $k\gt 0$, then $X=zz^\mathsf{T}/k$ is feasible with objective $k$. Allowing all feasible matrices gives an upper bound on $\alpha(G)$. In this maximization the zeros are on **edges**. The handle formulation above requires orthogonality on **nonedges**.
 
-Theta is multiplicative under the strong product. This gives another way to see the all-length bound,
-
-$$
-\alpha(G^{\boxtimes n})\leq\vartheta(G^{\boxtimes n})=\vartheta(G)^n.
-$$
+Theta is multiplicative under the strong product. This gives another way to see the all-length bound since $\alpha(G^{\boxtimes n})\leq\vartheta(G^{\boxtimes n})=\vartheta(G)^n$.
 
 </details>
 
@@ -407,7 +385,7 @@ The numbers below compare different block lengths on the same scale. A code of s
 | 2026 | [Nathaniel Itty, Christopher D. Rosin, Chase Carstensen and Daniel Reichman](https://arxiv.org/abs/2607.21517) constructed 134,753 words at length ten, beating $367^2=134{,}689$. | $134753^{1/10}\approx3.258021$ |
 | 2026 | [Yu Gao](https://arxiv.org/abs/2607.27869) developed a recursive construction. [Pjotr Buys, Sven Polak and Jeroen Zuiddam](https://arxiv.org/abs/2607.29681) refined the approach and formalized their bounds in Lean. | $3.258805369885\ldots$ for the latter construction |
 | 2026 | [Ravi Tandon](https://arxiv.org/abs/2608.30273) combined different shorter constructions in a 500-use code. | $3.25883262\ldots$ |
-| 2026 | [G. Du](https://github.com/math-optimization-problems/c9a-shannon-capacity-c7/tree/9094aa7458e4204f431032444358efefb14e436b/lower-bound-lean) formalized a 700-use independent set with a 360-digit cardinality. | $>3.258840794799$ |
+| 2026 | [G. Du](https://github.com/math-optimization-problems/c9a-shannon-capacity-c7/tree/9094aa7458e4204f431032444358efefb14e436b/lower-bound-lean) formalized a 700-use independent set with a 360-digit cardinality. | $\gt 3.258840794799$ |
 
 [Polak and Schrijver’s historical summary and bibliography](https://arxiv.org/pdf/1808.07438#page=2) document the earlier packings. The [constant 9a tracker maintained by Terence Tao and contributors](https://teorth.github.io/optimizationproblems/constants/9a.html) records the longer sequence of improvements and flags provisional claims.
 
@@ -417,9 +395,9 @@ The ten-use result illustrates how slowly a lower bound can move. Repeating a 36
 
 A code can be far too large to list and still have a short description. Think of building a long word from shorter blocks. If one block already separates two messages, the rest of the word has more freedom. If that block leaves them confusable, another block must supply the separation. Recursive constructions keep track of which pairs still need to be separated.
 
-[Mira’s marked-product construction](https://github.com/Mira-Cult/math/tree/85b63806bb4c38a7615f8bb7b33cc95835236d92/notes/combinatorics/shannon-capacity) reserves positions where one part of a code can use space in another. The challenge is to allocate that space while keeping every pair of messages distinguishable. [Nakul Tiruviluamala’s second certificate](https://github.com/theslyprofessor/opt-certs-2026-12/tree/059163751e408b5b9ebebb0ce750ddda023480d0/C_9a_v2) reached $>3.2588494081150236$.
+[Mira’s marked-product construction](https://github.com/Mira-Cult/math/tree/85b63806bb4c38a7615f8bb7b33cc95835236d92/notes/combinatorics/shannon-capacity) reserves positions where one part of a code can use space in another. The challenge is to allocate that space while keeping every pair of messages distinguishable. [Nakul Tiruviluamala’s second certificate](https://github.com/theslyprofessor/opt-certs-2026-12/tree/059163751e408b5b9ebebb0ce750ddda023480d0/C_9a_v2) reached $\gt 3.2588494081150236$.
 
-[Nazeeh Abdul-Hadi](https://github.com/nazeeh111/open-mathematics/tree/0a939e165ae0679b2c36bb6efc2550636bdbe60f/problems/40-shannon-capacity-c7/matching) developed the matching construction used here. A block can offer positions to its children while requesting positions at its parent. His archived plan reached $>3.258852124626$. Our contribution is a refinement of that plan.
+[Nazeeh Abdul-Hadi](https://github.com/nazeeh111/open-mathematics/tree/0a939e165ae0679b2c36bb6efc2550636bdbe60f/problems/40-shannon-capacity-c7/matching) developed the matching construction used here. A block can offer positions to its children while requesting positions at its parent. His archived plan reached $\gt 3.258852124626$. Our contribution is a refinement of that plan.
 
 In the experiments below, a **pool** is a collection of positions available for a particular kind of request. A **matching** assigns requests to compatible positions without using a position twice. Totals alone can be misleading. If two requests both need the same one position, a second unused position elsewhere cannot help them. A valid construction must also show that the resulting words remain pairwise distinguishable.
 
