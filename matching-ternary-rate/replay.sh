@@ -12,7 +12,7 @@ E=$d/source/v14/trial60
 python3 -B "$mt/pack.py" "$E/tiles.py"
 python3 -B "$mt/refit.py" "$E/schedule.json"
 python3 -B "$mt/scope.py" "$E"
-python3 -B "$mt/geometry.py"
+python3 -B "$E/geometry.py"
 python3 - "$E/schedule.json" <<'PY'
 import json, sys
 from hashlib import sha256

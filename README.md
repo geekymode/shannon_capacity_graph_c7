@@ -2,13 +2,13 @@
 
 How many messages can you send through a noisy channel if **even one possible decoding error is unacceptable**? With seven symbols arranged in a circle, suppose the receiver sees either the symbol you sent or its clockwise neighbor. One use can carry three perfectly distinguishable messages. Two uses can carry **ten**, beating the nine you get by repeating the best one-use strategy. How much better can longer blocks do?
 
-That question leads to the Shannon capacity of the seven-cycle, $C_7$. Its exact value remains open. The [provisional lower bound](matching-ternary/) uses new product packings and a probability refit of Jason Champagne’s v14 trial 60. **László Lovász** proved the upper bound in 1979.
+That question leads to the Shannon capacity of the seven-cycle, $C_7$. Its exact value remains open. The [provisional lower bound](matching-ternary-placement/) uses ternary packings, revised private tree assignments and a probability refit of Jason Champagne’s v14 trial 60. **László Lovász** proved the upper bound in 1979.
 
 $$
-\boxed{3.25885254315 < \Theta(C_7) \leq \frac{7\cos(\pi/7)}{1+\cos(\pi/7)} \approx 3.317667207394096}
+\boxed{3.258852543473617 < \Theta(C_7) \leq \frac{7\cos(\pi/7)}{1+\cos(\pi/7)} \approx 3.317667207394096}
 $$
 
-[Shannon and Lovász](#from-claude-shannon-to-lászló-lovász) · [Seven-cycle milestones](#seven-cycle-milestones) · [Our result](#the-result-in-this-repository) · [Run the verification](matching-ternary/#reproduce) · [Certificate and method](matching-ternary/) · [Current Lean checks](matching-ternary/Lean/) · [Research documents](docs/2026-12-20/) · [Public tracker](https://teorth.github.io/optimizationproblems/constants/9a.html)
+[Shannon and Lovász](#from-claude-shannon-to-lászló-lovász) · [Seven-cycle milestones](#seven-cycle-milestones) · [Our result](#the-result-in-this-repository) · [Run the verification](matching-ternary-placement/#reproduce) · [Certificate and method](matching-ternary-placement/) · [Current Lean checks](matching-ternary/Lean/) · [Research documents](docs/2026-12-20/) · [Public tracker](https://teorth.github.io/optimizationproblems/constants/9a.html)
 
 ## From Claude Shannon to László Lovász
 
@@ -102,7 +102,7 @@ $$
 | Cycle | Achievable rate | Lovász upper bound | What follows |
 |---|---:|---:|---|
 | Pentagon $C_5$ | $\sqrt{5}$ from Shannon’s five words | $\sqrt{5}$ | Exact capacity |
-| Seven-cycle $C_7$ | $>3.25885254315$ from the provisional certificate | $\approx 3.317667207394096$ | The gap remains open |
+| Seven-cycle $C_7$ | $>3.258852543473617$ from the provisional certificate | $\approx 3.317667207394096$ | The gap remains open |
 
 <details>
 <summary>Why a single geometric construction controls every block length</summary>
@@ -156,7 +156,9 @@ The numbers below compare different block lengths on the same scale. A code of s
 
 The ternary packing construction is joint work by **Rethna Pulikkoonattu and Pavan Shivaram**.
 
-The [ternary packing certificate](matching-ternary/) gives the provisional lower bound $\Theta(C_7)>3.25885254315$. Sensitivity-guided optimization with cuts of length at most nine (ten eight-part and eight nine-part covers, eliminating the ten-part list) and a joint schedule refit produce 41 lists on 22 trees containing 69,351 product words covering 180,289 legal cells. The threshold increases by $1.41 \times 10^{-9}$ over the [previous ten-part certificate](https://github.com/geekymode/shannon_capacity_graph_c7/tree/27e64e528659833b886fddcc78f4ed2e969398ec/matching-ternary). The construction builds on [Champagne v14](https://github.com/champagnej/c7-matching-9a/tree/4d24d54fd516d5933cc6542ef3dc0b7bf4b2451c/v14). Its mathematical assumptions still require independent review.
+The [private tree certificate](matching-ternary-placement/) raises the provisional threshold from [3.2588525431500921](matching-ternary-rate/) to **3.258852543473617**, a gain of $3.235249 \times 10^{-10}$. Nine requests now use different private trees in seven product lists. The probability refit keeps all [41 ternary packings](matching-ternary/) unchanged. These packings use 69,351 product words to cover 180,289 legal cells on 22 trees. The construction builds on [Champagne v14](https://github.com/champagnej/c7-matching-9a/tree/4d24d54fd516d5933cc6542ef3dc0b7bf4b2451c/v14). Its mathematical assumptions still require independent review.
+
+![Before and after the private tree changes. Two ordinary policies now use tree 27 and five paired requests now use tree 23.](matching-ternary-placement/placements.svg)
 
 ### Previous numerical refit
 
