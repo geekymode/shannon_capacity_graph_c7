@@ -17,10 +17,10 @@ right edits 612 Counter({(39, 1, 0): 315, (6, 1, 0): 229, (39, 1, 37): 34, (6, 1
 local comparisons {'request': 3648, 'supply0': 6666, 'supply1': 2340, 'within': 24} over contacts 11766
 local comparisons {'request': 3648, 'supply0': 6666, 'supply1': 2340, 'within': 24} over contacts 11766
 signatures 1045 smallest positive weight bits 783
-counts 1045 multiplier bits 55352 total bits 56249 least relative gain 1794390470688561211437972 at ((110, 1), (110, 1))
-total SHA-256 68b6b20e4700347348a7ec7e0cfeca3a764f4482af4d1000253f6b29cc6c3cf8
+counts 1045 multiplier bits 55412 total bits 56309 least relative gain 129338636171301498426020879 at ((102, 1), (16, 0))
+total SHA-256 82a10370a9bc58feaf0019db2d79cbff373873630e96b533fabb5ec3ac4fb8a6
 finite endpoint P* bound 8117877241865825282954378 cost 225904063/2500000000000000000000000000000000000000 log weight/S exceeds 10^10
-PASS schedule 3258852541240100000000000000000 minimum 1794390470688561211437972 total bits 56249
+PASS schedule 3258852541480000000000000000000 minimum 129338636171301498426020879 total bits 56309
 ten 137987072 134753 27512
 physical pairs 63369790
 all pairs of equal widths 7578 separated 2786 nodes by width [(1, 66), (2, 36), (3, 61), (4, 44), (5, 42), (6, 39), (7, 17), (8, 18), (9, 17)]
@@ -34,11 +34,12 @@ BFS class reconstruction, linked comparisons 11766 conditional views 12654 withi
 joint lists 479 344 classes 3073 2121
 independent conditional products checked 59
 choices 1593285 expanded 94025000661 balances 72
-total SHA-256 68b6b20e4700347348a7ec7e0cfeca3a764f4482af4d1000253f6b29cc6c3cf8
-PASS 3258852541240100000000000000000 1045 gain floors 1794390470688561211437972 ((110, 1), (110, 1))
+total SHA-256 82a10370a9bc58feaf0019db2d79cbff373873630e96b533fabb5ec3ac4fb8a6
+PASS 3258852541480000000000000000000 1045 gain floors 129338636171301498426020879 ((102, 1), (16, 0))
 independent tables [565, 471, 424, 471, 383] [431, 339, 264, 339, 259] 480 3075
 independent per-word mask expansion 59
 positive coarse choices 1593285 expanded count J 94025000661 repeated in one or both blocks 19733371611
-Z digest 68b6b20e4700347348a7ec7e0cfeca3a764f4482af4d1000253f6b29cc6c3cf8 gain floor 1794390470688561211437972 where [((110, 1), (110, 1))]
+Z digest 82a10370a9bc58feaf0019db2d79cbff373873630e96b533fabb5ec3ac4fb8a6 gain floor 129338636171301498426020879 where [((102, 1), (16, 0))]
 P* 94025001707 D(L,R) upper 9.03616252e-32 logW/S lower 99999988227.0 n/S upper 4200000000000000000000006300
 PASS expansion by block, 72 equalities, finite endpoints, 21 direct inequalities
+1045 75240

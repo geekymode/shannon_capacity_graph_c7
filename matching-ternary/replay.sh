@@ -29,4 +29,6 @@ else
     python3 -Bu "$E/verify.py" --slow
 fi
 python3 -Bu "$E/audit_modes.py"
-python3 -Bu "$E/expand_modes.py"
+python3 -Bu "$here/Lean/export_tables.py" "$E"
+cp "$E/schedule-totals.json" "$E/tables.json" "$here/"
+sh "$here/Lean/replay-lean.sh"

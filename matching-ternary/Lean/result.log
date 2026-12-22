@@ -1,0 +1,7 @@
+'Seven.Ternary.legalCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Ternary.exact' depends on axioms: [propext, Classical.choice, Quot.sound, complete._native.native_decide.ax_1_1]
+'Seven.Ternary.strictMargins' depends on axioms: [propext, Quot.sound]
+'Seven.Ternary.balanceAndRatios' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ balanceAndRatios._native.native_decide.ax_1_1]
