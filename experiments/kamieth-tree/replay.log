@@ -1,4 +1,5 @@
 PASS 3 transferred covers, 9 lists, 26 ordinary choices and 1 paired request
+PASS FrontData.lean matches the pinned schedule export
 PASS full-template ranks, 102 masked words, no omission with repeated parent pool
 PASS shared-list identity and all 107 policy probability budgets
 3f236568d80003c66c19e26e62280685858cdaf95cb5ef2f521150d83b9a02b3

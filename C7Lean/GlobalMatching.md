@@ -70,6 +70,10 @@ $$
 
 For a scale $S>0$, level-zero mass must be at least $\exp(-SB)$. At each parent the total child weight must dominate its weight times $\exp(S(\log(1+10^{-12})-\epsilon))$. The leaves must be in bijection with the proposed histories, with each leaf weight bounded by the corresponding tested contribution. Lean proves the sum grows above one, including the numerical endpoint comparison. It does not assume independent success of successive layers.
 
+### Instantiation for the combined trial
+
+[Front.capacity_of_front](Seven/FrontLayer.lean) specializes the layer theorem to the exact combined target $3.25885255925$ and the exported menus. [The menu proof](Front.md) verifies normalization and proves a rank invariance result for one fixed masked template in one pool. The address assignment, physical realization and layer estimates remain hypotheses.
+
 ## 4. What remains for the tracker entries
 
 | Entry | Remaining connection to the construction |
@@ -91,6 +95,6 @@ lake exe cache get
 sh check_matching.sh
 ```
 
-The [check script](check_matching.sh) builds all three entry points and runs `leanchecker` on each of the seven modules separately. A full `lake build` also checks the earlier modules. The new theorems report only `propext`, `Classical.choice` and `Quot.sound`. The separate finite certificate uses compiled decisions for some checks. Those checks are not premises imported by the general matching proof.
+The [check script](check_matching.sh) builds all three entry points and runs `leanchecker` on each of the ten modules separately. A full `lake build` also checks the earlier modules. The new theorems report only `propext`, `Classical.choice` and `Quot.sound`. The separate finite certificate uses compiled decisions for some checks. Those checks are not premises imported by the general matching proof.
 
 OpenAI Codex assisted with formalization, testing and documentation.

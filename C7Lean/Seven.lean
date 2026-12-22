@@ -10,6 +10,7 @@ import Seven.Entropy
 import Seven.LayerBound
 import Seven.MatchingExamples
 import Seven.SharedDraw
+import Seven.FrontLayer
 
 #print axioms Seven.Five.rate
 #print axioms Seven.Dag.certificate
@@ -29,3 +30,7 @@ import Seven.SharedDraw
 #print axioms Seven.LayerBound.capacity_of_layers
 #print axioms Seven.SharedDraw.shared_mass
 #print axioms Seven.SharedDraw.physical_compatible
+#print axioms Seven.Front.normalized
+#print axioms Seven.Front.masked_draw
+#print axioms Seven.Front.rate_eq
+#print axioms Seven.Front.capacity_of_front

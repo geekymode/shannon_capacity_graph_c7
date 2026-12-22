@@ -10,6 +10,7 @@ git clone -q --no-checkout "${1:-https://github.com/brainsandmolecules/shannon-c
 git -C "$d/source" checkout -q --detach 32e990195b273c6f06d80fec1907b44c5afac74e
 E="$d/source/v2/trial60"
 python3 -B "$here/apply.py" "$E"
+python3 -B "$root/C7Lean/generate_front.py" --check "$E/schedule.json"
 python3 -B "$E/scope.py" "$E"
 python3 -B "$mt/audit.py" "$E/packings.json"
 u=0a939e165ae0679b2c36bb6efc2550636bdbe60f

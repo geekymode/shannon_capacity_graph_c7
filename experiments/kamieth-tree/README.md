@@ -54,6 +54,12 @@ at scale 10³⁵, above the required 10²³. The minimum occurs at
 `((15, 1), (8, 0))`. The [replay log](replay.log) records the total digest
 and the Lean axiom reports.
 
+The replay regenerates the [107 Lean menus](../../C7Lean/Seven/FrontData.lean)
+from the pinned schedule and compares the export byte for byte.
+The separate [menu proof](../../C7Lean/Front.md) checks normalization and
+fixed masks by kernel reduction and specializes the conditional layer
+theorem to this exact threshold. Run `sh C7Lean/check_matching.sh` to check it.
+
 Lean checks the supplied covers, finite balance and ratio tables,
 strict margins and numerator comparison at common denominator 10³⁰.
 Some finite checks use `native_decide`. Table construction, geometry and
