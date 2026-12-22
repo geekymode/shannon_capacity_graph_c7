@@ -4,7 +4,7 @@ The formalization has two distinct conclusions. [Seven.Five.rate](Seven/Five.lea
 
 ## Matching schedules
 
-[Global matching in Lean](GlobalMatching.md) covers the exact one-pool law, uniform rank restrictions, the joint probability of shared instructions, and a local extension criterion for the seven-cycle. The conditional theorem [Seven.LayerBound.capacity_of_layers](Seven/LayerBound.lean) requires a concrete proposal tree with comparison and weight bounds. The numerical certificates still need that construction. Run `sh check_matching.sh` from this directory to build and replay the matching modules.
+[Global matching in Lean](GlobalMatching.md) covers the exact one-pool law, uniform rank restrictions, the joint probability of shared instructions, a [lower bound for overlapping tests on one permutation](Seven/SharedDraw.lean), and a local extension criterion for the seven-cycle. The conditional theorem [Seven.LayerBound.capacity_of_layers](Seven/LayerBound.lean) requires a concrete proposal tree with comparison and weight bounds. The numerical certificates still need that construction. Run `sh check_matching.sh` from this directory to build and replay the matching modules.
 
 ## Build and inspect
 

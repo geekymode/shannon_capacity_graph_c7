@@ -37,6 +37,26 @@ The formula permits overlapping proposal events. An unrestricted address contrib
 
 The theorem `drop_mask` proves that evaluating any payoff on retained ranks has the same sum over all permutations for any two injective placements of those ranks. The proof extends the change of injection to a permutation and reindexes the sum. This applies to a fixed mask chosen before that permutation is revealed. It does not authorize a mask chosen by inspecting the permutation.
 
+### Overlapping tests on one permutation
+
+[Seven.SharedDraw.shared_mass](Seven/SharedDraw.lean) treats several tests on the **same** draw. Suppose a feasible fine profile has groups $g$ and counts $n_{ga}$ of role $a$. Test $i$ groups these via $q_i$ and requests counts $m^{(i)}_{ja}$. If
+
+$$
+m^{(i)}_{ja}=\sum_{g:q_i(g)=j} n_{ga}
+\quad\text{for every }i,j,a,
+$$
+
+then every permutation realizing the fine profile passes all tests. Writing $E_i$ for the event of passing test $i$, Lean proves
+
+$$
+\Pr\!\left(\bigcap_i E_i\right)\ \geq
+\frac{\prod_g \binom{\sum_a n_{ga}}{(n_{ga})_a}}{\binom{\sum_a n_a}{(n_a)_a}}.
+$$
+
+For example, one test can prescribe row counts and another column counts on the same grid of receiving places. A feasible table of role counts in each intersection gives a common fine profile. The bound counts only permutations realizing that table. Other tables may also pass both tests, so the inequality can be strict.
+
+The proof uses `regroup` to split a coarse fiber into fine fibers, `merge` to add their counts, and `shared_subset` to obtain simultaneous acceptance. The theorem `physical_compatible` transfers a compatibility witness to physical tests whenever every permitted profile outcome passes the corresponding physical tests. Both histories retain the same instruction and permutation at each address.
+
 ## 3. Pass from proposals to capacity
 
 [Seven.MatchedSchedule.capacity_of_profiles](Seven/MatchedSchedule.lean) takes one instruction and one uniform permutation per address. The permitted group profile can depend on the history and instruction. The theorem derives normalization, substitutes the exact pool law and uses the alignment comparison to construct a separated partial code at each schedule. If the resulting explicit proposal sum at $t$ exceeds one, then $\Theta(C_7)>t$.
@@ -59,7 +79,7 @@ For a scale $S>0$, level-zero mass must be at least $\exp(-SB)$. At each parent 
 | PS2026-9a-refit | Transport the v14 realization through the changed probabilities and prove the weighted local extension inequalities. |
 | PS2026-9a-ternary and the [996-node trial](../matching-ten-graph/) | Connect the exported trees and signature tables to the same physical model, including the new factor choices. Prove the initial and terminal charges and the extension inequalities for the resulting schedule. |
 
-In particular, the interface requires every independent permutation to appear only once. A reused permutation must retain all tests on that single draw. The numerical balance equalities alone do not construct such an address map. If an outcome imposes several group constraints, one must justify their representation as a single permitted profile or use the more general `capacity_of_tests` theorem.
+In particular, the interface requires every independent permutation to appear only once. A reused permutation must retain all tests on that single draw. The numerical balance equalities alone do not construct such an address map. If an outcome imposes several group constraints, one must justify their representation as a single permitted profile or use the more general `capacity_of_tests` theorem. The shared-draw result supplies a sufficient condition. For the [combined Kamieth v2 trial](../experiments/kamieth-tree/), we still need to construct feasible fine counts for the actual histories, prove that they imply all physical tests, and justify the layer estimates.
 
 ## Reproduce
 
@@ -71,6 +91,6 @@ lake exe cache get
 sh check_matching.sh
 ```
 
-The [check script](check_matching.sh) builds both entry points and runs `leanchecker` on each of the six modules separately. A full `lake build` also checks the earlier modules. The new theorems report only `propext`, `Classical.choice` and `Quot.sound`. The separate finite certificate uses compiled decisions for some checks. Those checks are not premises imported by the general matching proof.
+The [check script](check_matching.sh) builds all three entry points and runs `leanchecker` on each of the seven modules separately. A full `lake build` also checks the earlier modules. The new theorems report only `propext`, `Classical.choice` and `Quot.sound`. The separate finite certificate uses compiled decisions for some checks. Those checks are not premises imported by the general matching proof.
 
 OpenAI Codex assisted with formalization, testing and documentation.

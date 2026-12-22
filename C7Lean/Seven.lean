@@ -9,6 +9,7 @@ import Seven.Collapse
 import Seven.Entropy
 import Seven.LayerBound
 import Seven.MatchingExamples
+import Seven.SharedDraw
 
 #print axioms Seven.Five.rate
 #print axioms Seven.Dag.certificate
@@ -26,3 +27,5 @@ import Seven.MatchingExamples
 #print axioms Seven.GlobalMatching.drop_mask
 #print axioms Seven.MatchedSchedule.capacity_of_profiles
 #print axioms Seven.LayerBound.capacity_of_layers
+#print axioms Seven.SharedDraw.shared_mass
+#print axioms Seven.SharedDraw.physical_compatible
