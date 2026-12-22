@@ -1,6 +1,7 @@
 import Seven.MatchedSchedule
+import Seven.Reservations
 
-/-! Small checks for a spare rank and a reused instruction. -/
+/-! Small checks for a spare rank, a reused instruction and a released rank. -/
 namespace Seven.MatchingExamples
 open Seven.PoolLaw Seven.GlobalMatching
 open Finset
@@ -33,6 +34,14 @@ theorem conflict :
       (fun _ => ({true} : Finset Bool) ∩ {false}) = 0 := by
   simp [mass]
 
+/-- Two children each use the first and third of four reserved ranks.
+The second child receives rank 1, which the first child released. -/
+theorem reuse_released :
+    Seven.Reservations.run [[true, false, true, false], [true, false, true, false]]
+      (List.range 8) = ([0, 2, 1, 4], [3, 5, 6, 7]) := by
+  decide +kernel
+
+#print axioms reuse_released
 #print axioms two_groups
 #print axioms shared
 #print axioms conflict

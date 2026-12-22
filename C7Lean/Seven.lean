@@ -11,6 +11,7 @@ import Seven.LayerBound
 import Seven.MatchingExamples
 import Seven.SharedDraw
 import Seven.FrontLayer
+import Seven.Adaptive
 
 #print axioms Seven.Five.rate
 #print axioms Seven.Dag.certificate
@@ -34,3 +35,8 @@ import Seven.FrontLayer
 #print axioms Seven.Front.masked_draw
 #print axioms Seven.Front.rate_eq
 #print axioms Seven.Front.capacity_of_front
+#print axioms Seven.Reservations.enough
+#print axioms Seven.Reservations.compress
+#print axioms Seven.Reservations.step_count
+#print axioms Seven.Reservations.probability
+#print axioms Seven.Reservations.adaptive
