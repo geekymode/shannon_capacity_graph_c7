@@ -1,4 +1,4 @@
-PASS disjoint ternary boxes in 36 packings with 6576 rows
+PASS disjoint ternary boxes in 36 packings with 7949 rows
 PASS numerical changes only, marginals normalized, variant residuals positive
 PASS full-template ranks, 102 masked words, no omission with repeated parent pool
 PASS shared-list identity and all 107 policy probability budgets
@@ -21,10 +21,10 @@ right edits 612 Counter({(39, 1, 0): 315, (6, 1, 0): 229, (39, 1, 37): 34, (6, 1
 local comparisons {'request': 3648, 'supply0': 6666, 'supply1': 2340, 'within': 24} over contacts 11766
 local comparisons {'request': 3648, 'supply0': 6666, 'supply1': 2340, 'within': 24} over contacts 11766
 signatures 1045 smallest positive weight bits 783
-counts 1045 multiplier bits 55229 total bits 56126 least relative gain 13626301063784529384711765 at ((15, 1), (8, 0))
-total SHA-256 6b725c3dc2745a7b3968fab2a499353766d1d50888638c06e035966858e0f83f
+counts 1045 multiplier bits 55409 total bits 56306 least relative gain 730771862174849043720943 at ((4, 1), (8, 0))
+total SHA-256 f322cee560ad0ce068ae04763d11fc48e4be322c012f7f14280ca3c12c23c37b
 finite endpoint P* bound 8117877241865825282954378 cost 225904063/2500000000000000000000000000000000000000 log weight/S exceeds 10^10
-PASS schedule 3258852541201000000000000000000 minimum 13626301063784529384711765 total bits 56126
+PASS schedule 3258852541203800000000000000000 minimum 730771862174849043720943 total bits 56306
 ten 137987072 134753 27512
 physical pairs 63369790
 all pairs of equal widths 7578 separated 2786 nodes by width [(1, 66), (2, 36), (3, 61), (4, 44), (5, 42), (6, 39), (7, 17), (8, 18), (9, 17)]
@@ -37,12 +37,12 @@ packed right comparisons {'common': 11374, 'removed': 72, 'even': 34}
 BFS class reconstruction, linked comparisons 11766 conditional views 12654 within rows 24
 joint lists 479 344 classes 3073 2121
 independent conditional products checked 59
-choices 1593945 expanded 94027092203 balances 72
-total SHA-256 6b725c3dc2745a7b3968fab2a499353766d1d50888638c06e035966858e0f83f
-PASS 3258852541201000000000000000000 1045 gain floors 13626301063784529384711765 ((15, 1), (8, 0))
-independent tables [563, 472, 426, 472, 384] [431, 339, 264, 339, 259] 480 3075
+choices 1589447 expanded 94016923425 balances 72
+total SHA-256 f322cee560ad0ce068ae04763d11fc48e4be322c012f7f14280ca3c12c23c37b
+PASS 3258852541203800000000000000000 1045 gain floors 730771862174849043720943 ((4, 1), (8, 0))
+independent tables [559, 468, 418, 468, 380] [431, 339, 264, 339, 259] 480 3075
 independent per-word mask expansion 59
-positive coarse choices 1593945 expanded count J 94027092203 repeated in one or both blocks 19733689010
-Z digest 6b725c3dc2745a7b3968fab2a499353766d1d50888638c06e035966858e0f83f gain floor 13626301063784529384711765 where [((15, 1), (8, 0))]
-P* 94027093249 D(L,R) upper 9.03616252e-32 logW/S lower 99999988227.0 n/S upper 4200000000000000000000006300
+positive coarse choices 1589447 expanded count J 94016923425 repeated in one or both blocks 19732221924
+Z digest f322cee560ad0ce068ae04763d11fc48e4be322c012f7f14280ca3c12c23c37b gain floor 730771862174849043720943 where [((4, 1), (8, 0))]
+P* 94016924471 D(L,R) upper 9.03616252e-32 logW/S lower 99999988227.0 n/S upper 4200000000000000000000006300
 PASS expansion by block, 72 equalities, finite endpoints, 21 direct inequalities

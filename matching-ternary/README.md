@@ -2,12 +2,13 @@
 
 The ternary packing construction is joint work by **Rethna Pulikkoonattu and Pavan Shivaram**.
 
-**Provisional lower bound** $\Theta(C_7)>3.258852541201$. This result uses the scheduling and matching assumptions of [Jason Champagne’s trial 60](https://github.com/champagnej/c7-matching-9a/tree/4d24d54fd516d5933cc6542ef3dc0b7bf4b2451c/v14). It is a computer-assisted result pending independent review.
+**Provisional lower bound** $\Theta(C_7)>3.2588525412038$. This result uses the scheduling and matching assumptions of [Jason Champagne’s trial 60](https://github.com/champagnej/c7-matching-9a/tree/4d24d54fd516d5933cc6542ef3dc0b7bf4b2451c/v14). It is a computer-assisted result pending independent review.
 
 | Reference | Threshold | Increase over that threshold |
 |---|---:|---:|
-| [Champagne v14](https://github.com/teorth/optimizationproblems/pull/1380) | 3.25885254044938 | 0.00000000075162 |
-| [Pulikkoonattu–Shivaram numerical refit](https://github.com/teorth/optimizationproblems/pull/1382) | 3.258852540557 | 0.000000000644 |
+| [Champagne v14](https://github.com/teorth/optimizationproblems/pull/1380) | 3.25885254044938 | 0.00000000075442 |
+| [Pulikkoonattu–Shivaram numerical refit](https://github.com/teorth/optimizationproblems/pull/1382) | 3.258852540557 | 0.0000000006468 |
+| [Previous ternary packing](https://github.com/geekymode/shannon_capacity_graph_c7/tree/62783b64a2741be01d41cba3251cb2e8c4834a4c/matching-ternary) | 3.258852541201 | 0.0000000000028 |
 
 ## Construction
 
@@ -29,7 +30,13 @@ $$
 $$
 A cell with an eligible singleton filler can always receive it when uncovered. The search subtracts those baseline weights from candidate boxes and packs positive surpluses. It then restores uncovered singleton fillers. The solver has a time limit and we claim no optimality.
 
-The [data](packings.json) specify 14 X and 22 Y packings on 22 trees, with 6,576 product words. Ten entries replace explicit v14 packings and 26 replace default products. All cuts have two through six parts. Reusing these substitutions inside larger products changes their weights, so we refit the numerical parameters and recompute the integer balance correction. The request menus, variant words, separator edits and shared-list indices stay fixed. The [earlier refit](../matching-v14-refit/) describes the numerical method. At the new trial rate the numerical score was approximately 1.000000000129 with only the X changes and 0.999999937073 with only the Y changes after rebalancing prices. These are diagnostics only.
+The [data](packings.json) specify 14 X and 22 Y packings on 22 trees, with 7,949 product words. Ten entries replace explicit v14 packings and 26 replace default products. Three replacements use seven parts. These comprise one X and two Y packings, containing 715, 673 and 745 words respectively. The remaining cuts use at most six parts. Reusing these substitutions inside larger products changes their weights, so we refit the numerical parameters and recompute the integer balance correction. The request menus, variant words, separator edits and shared-list indices stay fixed. The [earlier refit](../matching-v14-refit/) describes the numerical method. At the earlier rate of 3.258852541201 with the previous packings the numerical score was approximately 1.000000000129 with only the X changes and 0.999999937073 with only the Y changes after rebalancing prices. These are diagnostics only.
+
+### From six to seven parts
+
+Only three cuts changed. Their word counts rose from 244 to 715 for X and from 250 to 673 and 266 to 745 for Y. The other 33 packings are unchanged. The extra 1,373 words are local product choices. The capacity estimate comes from recomputing the schedule and balances.
+
+For a graph interpretation, join distinct words when their boxes intersect. The selected words form an independent set in this auxiliary graph. In the physical strong power $C_7^{\boxtimes n}$, distinct codewords must differ in some coordinate by one of $\{2,3,4,5\}$ modulo seven. A disjoint factor pair supplies a local separation witness through the child construction. The geometry checks also test the required external comparisons.
 
 ## Reproduce
 
@@ -37,9 +44,9 @@ Run `sh replay.sh` here with Python 3.11+, NumPy, SciPy, a C11 compiler, Git, cu
 
 The replay downloads pinned upstream sources. It checks the ternary packing, appends only the new TILES entries to Champagne’s original data, and reconstructs the numerical schedule. It then runs the original geometry check and the three arithmetic programs. No acceptance test has been weakened. See [replay.log](replay.log).
 
-The trial numerator is 3258852541201000000000000000000 over 10³⁰. The expected SHA-256 of the hexadecimal total is `6b725c3dc2745a7b3968fab2a499353766d1d50888638c06e035966858e0f83f`. The minimum gain floor is 13626301063784529384711765 at scale 10³⁵, at ((15,1),(8,0)).
+The trial numerator is 3258852541203800000000000000000 over 10³⁰. The expected SHA-256 of the hexadecimal total is `f322cee560ad0ce068ae04763d11fc48e4be322c012f7f14280ca3c12c23c37b`. The minimum gain floor is 730771862174849043720943 at scale 10³⁵, at ((4,1),(8,0)).
 
-For exploration, [search.py](search.py) accepts a lane number from 0 to 5, the maximum cut length (6 in this run), the path to an unmodified v14 trial60 directory and an output directory. Run it from the patched upstream working directory used for arithmetic. The six lanes partition the tree and label pairs. The search is optional and solver choices can vary. Verification uses the supplied packings directly.
+For exploration, [search.py](search.py) accepts a lane number from 0 to 5, the maximum cut length (6 for the initial pass, then 7 with the initial packings installed), the path to the corresponding v14 trial60 directory (unmodified for the initial pass, then updated with the [previous packing installer](https://github.com/geekymode/shannon_capacity_graph_c7/tree/62783b64a2741be01d41cba3251cb2e8c4834a4c/matching-ternary/pack.py)) and an output directory. Run it from the patched upstream working directory used for arithmetic. The six lanes partition the tree and label pairs. The search is optional and solver choices can vary. Verification uses the supplied packings directly.
 
 ## Scope and attribution
 

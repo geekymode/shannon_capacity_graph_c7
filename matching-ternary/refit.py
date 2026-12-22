@@ -8,7 +8,7 @@ assert sha256(p.read_bytes()).hexdigest()=='3446dca1a616a82688cde4bf6b710a20f283
 s=json.loads(p.read_bytes())
 w=json.loads(Path(__file__).with_name('weights.json').read_bytes())
 assert s['numerator']==3258852540449380000000000000000
-assert w['numerator']-s['numerator']==75162*10**16
+assert w['numerator']-s['numerator']==75442*10**16
 for key in ('x','u'):
     assert len(s[key])==len(w[key])==72
     assert all(type(n) is int and 0<n<2*10**30 for n in w[key])
@@ -29,6 +29,6 @@ for h,z,n,words in s['variants']:
     remaining[h][z]-=n
     assert remaining[h][z]>0
 raw=(json.dumps(s,indent=2)+'\n').encode()
-assert sha256(raw).hexdigest()=='db723e21f4aff6cf04cdf0103585769bb38c2e163be0e1d07e66009fe17fc0b3'
+assert sha256(raw).hexdigest()=='984e082b4973dde208ebde007f2faebe80941a15c4ded5b2d74540196926c3bb'
 p.write_bytes(raw)
 print('PASS numerical changes only, marginals normalized, variant residuals positive')
