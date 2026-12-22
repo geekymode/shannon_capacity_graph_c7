@@ -1,18 +1,22 @@
 # The Shannon capacity of the seven-cycle
 
+**Our best provisional lower bound and the Lovász upper bound**
+
+$$
+\small\boxed{3.25885255932 < \Theta(C_7) < 3.3176672074}
+$$
+
+**Lower bound.** Rethna Pulikkoonattu and Pavan Shivaram propose [the exact threshold **3.25885255932**](experiments/kamieth-tree-polish/), conditional on the [remaining steps of the matching argument](C7Lean/EndToEnd.md).
+
+**Upper bound.** [László Lovász](https://people.orie.cornell.edu/miketodd/cornellonly/or637/lovshannon.pdf#page=5) proved $\Theta(C_7)\leq\vartheta(C_7)=\frac{7\cos(\pi/7)}{1+\cos(\pi/7)}$. The decimal above is rounded up.
+
+For comparison, [G. Du’s 700-use construction](https://github.com/math-optimization-problems/c9a-shannon-capacity-c7/tree/9094aa7458e4204f431032444358efefb14e436b/lower-bound-lean) establishes $\Theta(C_7)\gt 3.258840794799$. The [public tracker](https://teorth.github.io/optimizationproblems/constants/9a.html) marks provisional results with an asterisk.
+
 A sender has seven symbols, numbered 0 through 6. A noisy channel delivers either the symbol sent or the next one around the circle. After 6 comes 0. The receiver must recover the message **with zero error, whatever the channel does**.
 
 One use of this channel can carry **three** messages. Choosing among those three symbols twice gives nine messages. By choosing pairs of symbols together, the sender can carry **ten messages in two uses**. How fast can the number of messages grow if the sender plans a whole block at once?
 
 The best long-run growth factor per use is the **Shannon capacity of the seven-cycle graph**, written $\Theta(C_7)$. Its exact value is open.
-
-[G. Du’s 700-use construction](https://github.com/math-optimization-problems/c9a-shannon-capacity-c7/tree/9094aa7458e4204f431032444358efefb14e436b/lower-bound-lean) and [László Lovász’s upper bound](https://people.orie.cornell.edu/miketodd/cornellonly/or637/lovshannon.pdf#page=5) give the following interval, rounded outward.
-
-$$
-3.258840794799 < \Theta(C_7) < 3.317668.
-$$
-
-> **Our provisional result.** This repository proposes $\Theta(C_7)\gt 3.25885255932$, conditional on the [remaining steps of the matching argument](C7Lean/EndToEnd.md). The [public tracker](https://teorth.github.io/optimizationproblems/constants/9a.html) marks provisional results with an asterisk.
 
 **Tutorial** · [One use](#from-a-channel-to-a-graph) · [Two uses](#why-two-uses-beat-repetition) · [Capacity](#from-finite-codes-to-capacity) · [Information theory](#ordinary-channel-capacity-and-zero-error-capacity) · [Geometry](#packing-cubes-on-a-torus) · [Lovász’s bound](#how-the-lovász-bound-works) · [History](#from-claude-shannon-to-lászló-lovász)
 
