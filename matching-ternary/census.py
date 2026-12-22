@@ -36,4 +36,4 @@ for tree,d in json.loads(Path(sys.argv[1]).read_bytes()).items():
   for (image,volume),n in counts.items():
    if {'X':'A','Y':'D'}[label] not in image:good[volume]+=n
   assert good[1]==(3**(m+1)+(-1)**m)//4
-  if m==8:print(tree,label,sum(good.values()),max(good),good[max(good)],sorted(good.items()))
+  if m>=8:print(tree,label,sum(good.values()),max(good),good[max(good)],sorted(good.items()))

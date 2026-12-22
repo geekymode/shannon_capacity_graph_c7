@@ -1,0 +1,2 @@
+'Twenty.actual' depends on axioms: [propext, Quot.sound, actual._native.native_decide.ax_1_1]
+'Twenty.winner5' depends on axioms: [propext, Quot.sound, winner5._native.native_decide.ax_1_1]

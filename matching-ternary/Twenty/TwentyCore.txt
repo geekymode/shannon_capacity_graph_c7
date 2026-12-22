@@ -1,0 +1,55 @@
+import Std
+namespace Twenty
+inductive Tree where
+ | a | b | fork (l r : Tree)
+open Tree
+def size : Tree → Nat
+ | a | b => 1
+ | fork l r => size l + size r
+
+def op (i j : Nat) : Nat := if j == 2 then i else if i == 2 then 1-j else 2
+def mem (mask i : Nat) := mask.testBit i
+
+def rect (x y : Nat) := (List.range 9).foldl (fun m i =>
+ if mem x (i/3) && mem y (i%3) then m + 2^i else m) (0:Nat)
+def allowed (k : Nat) := (List.range 9).foldl (fun m i =>
+ if mem k (op (i/3) (i%3)) then m + 2^i else m) (0:Nat)
+
+-- Exact maximum for a binary node, over all 49 nonempty rectangles.
+def merge (v w : Array Nat) : Array Nat := Id.run do
+  let mut boxes := #[]
+  for x in [1:8] do
+    for y in [1:8] do
+      boxes := boxes.push (rect x y, v[x]! * w[y]!)
+  let mut best : Array Nat := #[0]
+  for m in [1:512] do
+    let mut high := 0
+    for (mask,val) in boxes do
+      if mask &&& m == mask then high := max high (val + best[m-mask]!)
+    best := best.push high
+  return (Array.range 8).map fun k => best[allowed k]!
+
+def seed (x y : Nat) : Array Nat :=
+  let z := 87605691786921300
+  #[0,x,y,x+y,z,x+z,y+z,10^17]
+def binary : Tree → Array Nat
+ | a => seed 5169279950159953 7073751510745199
+ | b => seed 7073751510745199 5169279950159953
+ | fork l r => merge (binary l) (binary r)
+
+def verify (l m r : Tree) (k : Nat) (rows : List (Nat × Nat × Nat))
+    (old new : Nat) : Bool := Id.run do
+  let x := binary l
+  let y := binary m
+  let z := binary r
+  if size l + size m + size r != 20 || (merge (merge x y) z)[k]! != old then return false
+  for i in [:3] do
+    for j in [:3] do
+      for h in [:3] do
+        let n := (rows.filter fun (u,v,w) => mem u i && mem v j && mem w h).length
+        if n != (if mem k (op (op i j) h) then 1 else 0) then return false
+  let mut total := 0
+  for (u,v,w) in rows do
+    if u == 0 || v == 0 || w == 0 || u > 7 || v > 7 || w > 7 then return false
+    total := total + x[u]! * y[v]! * z[w]!
+  return total == new && old < new

@@ -20,3 +20,7 @@ The Git patch omits the large generated file and tables. From matching-ternary, 
 * improved compares the fixed numerator with the earlier threshold on the same denominator of 10^30.
 
 The exact cover and balance computations use native_decide, which trusts the Lean compiler and runtime. The file prints the relevant axiom dependencies. The threshold comparison and the margin check do not establish that the signature table was generated correctly at that threshold. The upstream Python and C programs supply the physical geometry, schedule expansion and endpoint checks. The global matching implication remains conditional. There is no Lean theorem of the claimed Shannon capacity lower bound here.
+
+## Abstract matching theorem
+
+RoleMatching.lean is independent of the numerical replay. In a project with Mathlib v4.36.0, run lake env lean RoleMatching.lean. It proves a type-preserving bijection exists given equal fibre cardinalities and counts all such bijections. Additional constraints such as shared decisions are not encoded by the type alone.
