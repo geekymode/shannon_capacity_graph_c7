@@ -2,6 +2,10 @@
 
 The formalization has two distinct conclusions. [Seven.Five.rate](Seven/Five.lean) proves the unconditional benchmark $\Theta(C_7)\ge 367^{1/5}$. For the stronger [coupled matching certificate](../matching-coupled-9a/), Lean checks components and proves a **conditional** reduction to a counting estimate. The bound $\Theta(C_7)>3.25885212577686563$ remains computer-assisted. A successful build does not prove this decimal inequality end to end.
 
+## Matching schedules
+
+[Global matching in Lean](GlobalMatching.md) covers the exact one-pool law, uniform rank restrictions, the joint probability of shared instructions, and a local extension criterion for the seven-cycle. The conditional theorem [Seven.LayerBound.capacity_of_layers](Seven/LayerBound.lean) requires a concrete proposal tree with comparison and weight bounds. The numerical certificates still need that construction. Run `sh check_matching.sh` from this directory to build and replay the matching modules.
+
 ## Build and inspect
 
 Install [elan](https://github.com/leanprover/elan), then run these commands from the repository root.

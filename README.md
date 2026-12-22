@@ -216,6 +216,8 @@ The script checks the pinned source archive’s SHA-256 digest, runs the origina
 
 ## What Lean proves
 
+The [global matching proof and remaining hypotheses](C7Lean/GlobalMatching.md) explain how to count a uniform permutation with group constraints and spare places, how to average over shared schedule instructions, and how to pass from local extension estimates to a capacity bound. The [conditional theorem](C7Lean/Seven/LayerBound.lean) leaves three tasks for the concrete schedules. Construct the proposal tree, prove separation for compatible histories, and establish the weight estimates at its boundaries and each extension step. To check the six matching modules, run `sh C7Lean/check_matching.sh` with the pinned dependencies installed.
+
 [RoleMatching.lean](matching-ternary/Lean/RoleMatching.lean) proves that if every request may use any supply of its type and each type has equal demand and supply, the number of labelled bijections is the product of the factorials of the type counts. Shared instructions impose further constraints. The [20-leaf experiment](matching-ternary/Twenty/) uses separate local weights and does not contribute to the rate.
 
 The [Lean 4.36.0 checks](matching-ten-rate/Lean/) and [numerator comparison](experiments/tree-search/Improved.lean) cover the increase over the 996-node threshold at `a272b01`, the admissible-cell formula, exact coverage and disjointness of all 44 exported lists, 72 balances and 1,045 gain floors. The coverage and balance checks use compiled Lean. The strict margin check uses kernel reduction. Python and C produce the geometry and signature tables. The global matching and counting implication remains conditional.
@@ -296,7 +298,7 @@ pinned public sources by `fetch_upstream.sh` and are not redistributed here.
 
 ## AI assistance
 
-- **OpenAI Codex** assisted with ternary packing, optimization, replay and documentation.
+- **OpenAI Codex** assisted with ternary packing, optimization, replay, Lean formalization and documentation.
 - **OpenAI Codex** assisted with the v14 numerical refit, computational checks and documentation.
 
 - OpenAI Codex assisted with policy optimization, decoupling, component refinement and replay for the paired substitution result, building on Felix Kamieth’s MIT-licensed certificate.

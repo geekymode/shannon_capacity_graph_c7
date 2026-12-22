@@ -1,0 +1,39 @@
+import Seven.MatchedSchedule
+
+/-! Small checks for a spare rank and a reused instruction. -/
+namespace Seven.MatchingExamples
+open Seven.PoolLaw Seven.GlobalMatching
+open Finset
+
+def labels (i : Fin 5) : Option Bool :=
+  if i.val = 4 then none else some (decide (i.val % 2 = 0))
+
+def groups (i : Fin 5) : Fin 3 := ⟨i.val / 2, by omega⟩
+
+/-- Two active groups each require one true and one false. The fifth place is
+a spare. Exactly 16 of the 120 permutations work, with probability 2/15. -/
+theorem two_groups : (good labels groups labels).card = 16 := by
+  have h := hypergeometric labels groups labels rfl
+  have a : Nat.multinomial univ (hist labels) = 30 := by decide +kernel
+  have b : (∏ j, Nat.multinomial univ (hist (part groups labels j))) = 4 := by
+    decide +kernel
+  rw [a, b, Fintype.card_fin] at h
+  norm_num at h
+  omega
+
+/-- A repeated read of a single fair Boolean instruction has mass 1/2.
+Charging independent draws would give the erroneous value 1/4. -/
+theorem shared :
+    mass (D := Unit) (A := fun _ => Bool) (fun _ _ => 1/2)
+      (fun _ => ({true} : Finset Bool) ∩ {true}) = 1/2 := by
+  simp [mass]
+
+theorem conflict :
+    mass (D := Unit) (A := fun _ => Bool) (fun _ _ => 1/2)
+      (fun _ => ({true} : Finset Bool) ∩ {false}) = 0 := by
+  simp [mass]
+
+#print axioms two_groups
+#print axioms shared
+#print axioms conflict
+end Seven.MatchingExamples
