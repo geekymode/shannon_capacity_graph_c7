@@ -1,0 +1,117 @@
+import Std
+namespace Seven.Ternary
+set_option maxRecDepth 8192
+set_option maxHeartbeats 4000000
+inductive Tree where
+ | leaf
+ | fork (l r : Tree)
+open Tree
+
+def width : Tree → Nat
+ | leaf => 1
+ | fork l r => width l + width r
+
+def join (a b : Nat) : Nat :=
+ if b == 2 then a else if a == 2 then 1-b else 2
+
+-- Enumerate (cell index, root class) independently of the proposed boxes.
+def atlas : Tree → List (Nat × Nat)
+ | leaf => [(0,0),(1,1),(2,2)]
+ | fork l r =>
+   let right := atlas r
+   let stride := 3 ^ width r
+   (atlas l).flatMap fun x =>
+     right.map fun y => (x.1 * stride + y.1, join x.2 y.2)
+
+def letters : Char → List Nat
+ | 'A' => [0]
+ | 'D' => [1]
+ | 'N' => [2]
+ | 'X' => [1,2]
+ | 'Y' => [0,2]
+ | '*' => [0,1,2]
+ | _ => []
+
+def expand (w : String) : List Nat :=
+ w.toList.foldl (fun xs c => xs.flatMap fun n =>
+   (letters c).map fun d => 3*n+d) [0]
+
+structure Packing where
+ tree : Tree
+ forbidden : Nat
+ rows : String
+
+def words (p : Packing) := p.rows.splitOn " "
+def covered (p : Packing) := (words p).flatMap expand
+def legal (p : Packing) :=
+ ((atlas p.tree).filter fun x => x.2 != p.forbidden).map Prod.fst
+
+def valid (p : Packing) : Bool :=
+ p.forbidden < 2 &&
+ (words p).all (fun w => w.length == width p.tree && !(expand w).isEmpty) &&
+ (covered p).mergeSort == legal p &&
+ ((legal p).zipWith (fun x y => decide (x < y)) (legal p).tail).all id
+
+theorem exactCover {p : Packing} (h : valid p = true) :
+    (covered p).Perm (legal p) := by
+  simp only [valid, Bool.and_eq_true, beq_iff_eq] at h
+  have eq : (covered p).mergeSort = legal p := h.1.2
+  rw [← eq]
+  exact (List.mergeSort_perm _ _).symm
+
+def allValid (ps : List Packing) := ps.all valid
+theorem eachCover {ps : List Packing} (h : allValid ps = true) :
+    ∀ p ∈ ps, (covered p).Perm (legal p) := by
+  intro p hp
+  exact exactCover ((List.all_eq_true.mp h) p hp)
+
+-- Fibre recurrence for a single class A (also D) and the neutral class.
+def fibres : Tree → Int × Int
+ | leaf => (1,1)
+ | fork l r =>
+   let (a,n) := fibres l
+   let (b,m) := fibres r
+   (a*m+n*b,n*m+4*a*b)
+
+theorem counts (t : Tree) :
+    (fibres t).2 + 2*(fibres t).1 = (3:Int)^width t ∧
+    (fibres t).2 - 2*(fibres t).1 = (-1:Int)^width t := by
+  induction t with
+  | leaf => decide
+  | fork l r hl hr =>
+    simp only [width, fibres, Int.pow_add, ← hl.1, ← hl.2, ← hr.1, ← hr.2]
+    constructor <;> grind
+
+theorem legalCount (t : Tree) :
+    4*((fibres t).1 + (fibres t).2) =
+    (3:Int)^(width t + 1) + (-1:Int)^width t := by
+  rw [Int.pow_succ]
+  have h := counts t
+  omega
+
+def increasing (xs : List Nat) :=
+  (xs.zipWith (fun x y => decide (x < y)) xs.tail).all id
+
+theorem ordered (xs : List Nat) (h : increasing xs = true) :
+    xs.Pairwise (· < ·) := by
+  induction xs with
+  | nil => simp
+  | cons a l ih =>
+    cases l with
+    | nil => simp
+    | cons b rest =>
+      have step : a < b ∧ increasing (b :: rest) = true := by
+        simpa [increasing, List.zipWith] using h
+      have tail := ih step.2
+      refine List.pairwise_cons.mpr ⟨?_,tail⟩
+      intro z hz
+      rcases List.mem_cons.mp hz with rfl | hz
+      · exact step.1
+      · exact Nat.lt_trans step.1 ((List.pairwise_cons.mp tail).1 z hz)
+
+theorem noOverlap {p : Packing} (h : valid p = true) : (covered p).Nodup := by
+  apply (exactCover h).nodup_iff.mpr
+  have h' : increasing (legal p) = true := by
+    simp only [valid, Bool.and_eq_true] at h
+    exact h.2
+  exact (ordered _ h').imp (fun hab => Nat.ne_of_lt hab)

@@ -1,0 +1,45 @@
+-- Exact arithmetic from the supplied signature table. Type i has partner i xor 1.
+def arithmetic (rows : List String) (basis : Array Int) (demand x u : Array Nat)
+    (total : Nat) (floors : List Nat) : Bool := Id.run do
+  if rows.length != 1045 || floors.length != 1045 || basis.size != 73 ||
+     demand.size != 72 || x.size != 72 || u.size != 72 then return false
+  let D : Nat := 10^30
+  let G : Nat := 10^45
+  let mut offered := Array.replicate 72 (0 : Nat)
+  let mut asked := Array.replicate 72 (0 : Nat)
+  let mut mass := 0
+  let mut seen := Array.replicate 5329 false
+  for row in rows, floor in floors do
+    let some fields := (row.splitOn " ").mapM String.toNat? | return false
+    let len :: v :: rest := fields | return false
+    if len > 2 || rest.length < len || v == 0 then return false
+    let sig := rest.take len
+    let mut key := 0
+    let mut a := basis[0]!
+    let mut mult := D^(2-len)
+    let mut num := total
+    let mut den := G^6
+    for i in sig do
+      if i >= 72 then return false
+      key := key*73 + i + 1
+      a := a + basis[i+1]!
+      mult := mult*u[i]!
+      num := num*D*demand[i]!
+      den := den*(demand[i]! + demand[i ^^^ 1]!)*x[i]!
+    if seen[key]! || a <= 0 then return false
+    seen := seen.set! key true
+    let c := a.toNat * mult
+    den := den*c
+    if den == 0 || num <= den || (num-den)*10^35 / den != floor then return false
+    let weight := c*v
+    mass := mass + weight
+    for i in sig do
+      offered := offered.modify i (· + weight)
+    let pairs := (rest.drop len).toArray
+    if pairs.size % 2 != 0 then return false
+    for j in [:pairs.size / 2] do
+      let i := pairs[2*j]!
+      if i >= 72 then return false
+      asked := asked.modify i (· + c*pairs[2*j+1]!)
+  return mass == total && offered == demand && asked == demand &&
+    demand.all (fun n => decide (0 < n)) && demand.toList.sum < 2*total
