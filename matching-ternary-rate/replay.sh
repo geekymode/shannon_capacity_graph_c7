@@ -4,6 +4,13 @@ here=$(cd "$(dirname "$0")" && pwd)
 mt="$here/../matching-ternary"
 d=$(mktemp -d)
 trap 'rm -rf "$d"' EXIT
+# Keep the nine-part input stable if the sibling certificate changes.
+rev=8cfd3bdc33f891ecf08d586f574b2e7ae5a9e4cb
+if ! echo "7e62bd11dd75f0ba6f872f4940676b621527a53bf9373ba5f1a75e65d41d37e7  $mt/packings.json" | shasum -a 256 -c - >/dev/null 2>&1; then
+    git -C "$here/.." archive -o "$d/nine.tar" "$rev" matching-ternary
+    tar xf "$d/nine.tar" -C "$d"
+    mt="$d/matching-ternary"
+fi
 v=4d24d54fd516d5933cc6542ef3dc0b7bf4b2451c
 u=0a939e165ae0679b2c36bb6efc2550636bdbe60f
 git clone -q --no-checkout "${1:-https://github.com/champagnej/c7-matching-9a.git}" "$d/source"

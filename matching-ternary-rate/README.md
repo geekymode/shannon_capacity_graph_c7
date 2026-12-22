@@ -2,7 +2,7 @@
 
 **Rethna Pulikkoonattu and Pavan Shivaram**
 
-The provisional result is $\Theta(C_7) > 3.2588525431500921$. It raises the [nine-part ternary certificate](../matching-ternary/) at revision `de3f8ab` (`3.25885254315`) by `0.0000000000000921` (`92100000000000000 / 10³⁰`). The only input change is the numerator in `schedule.json`.
+The provisional result is $\Theta(C_7) > 3.2588525431500921$. It raises the [nine-part ternary certificate](https://github.com/geekymode/shannon_capacity_graph_c7/tree/8cfd3bdc33f891ecf08d586f574b2e7ae5a9e4cb/matching-ternary/) at revision `de3f8ab` (`3.25885254315`) by `0.0000000000000921` (`92100000000000000 / 10³⁰`). The only input change is the numerator in `schedule.json`.
 
 | Trial | Minimum gain floor at scale $10^{35}$ | Bottleneck signature | Test against $10^{23}$ |
 |---|---:|---|---|
@@ -46,3 +46,5 @@ REBUILD=1 sh replay.sh
 ```
 
 The expected `schedule.json` SHA-256 is `bd0e9ba54033d4c6d5c136a22dd95cde82337e9e93dedd040d44bc010fda5ca4`. The expected total SHA-256 (hashing the hex string `proof['total']`) is `c32704a8ef5763063d24e2abe96a71b1c72082c3a89c54d5077cb12dade156fc`.
+
+Use a full Git clone for this historical replay. If the adjacent packing has changed, the script reads its original nine-part inputs from commit `8cfd3bd`.
