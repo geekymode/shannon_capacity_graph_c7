@@ -6,13 +6,13 @@ t=Path(sys.argv[1])
 def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 assert digest(t)=='97134afc4610bdf92bd73c7e9547e484ef0e8312fb827704bcfe92d6bd4d360d'
 src=Path(__file__).with_name('packings.json')
-assert digest(src)=='2de48d4488c0dfe73e52136c0ac92e27a934823c075b226c0080b980a5a233ba'
+assert digest(src)=='cd999def6771b0e150729625fbe8dd3adbf3d85ce347e4e67403ac9ee9d9dc1e'
 data=json.loads(src.read_bytes())
 box={'A':'A','D':'D','N':'N','X':'DN','Y':'AN','*':'ADN'}
 count=rows=0
 for tree,entries in data.items():
     for label,(parts,words) in entries.items():
-        assert label in ('X','Y') and 2<=len(parts)<=7
+        assert label in ('X','Y') and 2<=len(parts)<=8
         seen=set()
         for word in words:
             assert len(word)==len(parts)
@@ -21,8 +21,8 @@ for tree,entries in data.items():
                 seen.add(cell)
         rows+=len(words)
         count+=1
-assert (len(data),count,rows)==(22,36,7949)
-print('PASS disjoint ternary boxes in 36 packings with 7949 rows')
+assert (len(data),count,rows)==(22,38,16331)
+print('PASS disjoint ternary boxes in 38 packings with 16331 rows')
 with t.open('a') as f:
     f.write('\nfor tree,replacements in '+repr(data)+'.items(): TILES.setdefault(tree,{}).update(replacements)\n')
-assert digest(t)=='13b8b481fe4d414e4aaff8340047d2d9117e98ad47265aba63f96dc5c4956d4d'
+assert digest(t)=='dba166c13044a3d03a7fc3da9833e518525fc6e2ed907ba6ca96dd71275555d5'

@@ -5,7 +5,7 @@ How many messages can you send through a noisy channel if **even one possible de
 That question leads to the Shannon capacity of the seven-cycle, $C_7$. Its exact value remains open. The [provisional lower bound](matching-ternary/) uses new product packings and a probability refit of Jason Champagne’s v14 trial 60. **László Lovász** proved the upper bound in 1979.
 
 $$
-\boxed{3.2588525412038 < \Theta(C_7) \leq \frac{7\cos(\pi/7)}{1+\cos(\pi/7)} \approx 3.317667207394096}
+\boxed{3.2588525412401 < \Theta(C_7) \leq \frac{7\cos(\pi/7)}{1+\cos(\pi/7)} \approx 3.317667207394096}
 $$
 
 [Shannon and Lovász](#from-claude-shannon-to-lászló-lovász) · [Seven-cycle milestones](#seven-cycle-milestones) · [Our result](#the-result-in-this-repository) · [Run the verification](matching-ternary/#reproduce) · [Certificate and method](matching-ternary/) · [Lean proof guide](C7Lean/) · [Research documents](docs/2026-12-20/) · [Public tracker](https://teorth.github.io/optimizationproblems/constants/9a.html)
@@ -102,7 +102,7 @@ $$
 | Cycle | Achievable rate | Lovász upper bound | What follows |
 |---|---:|---:|---|
 | Pentagon $C_5$ | $\sqrt{5}$ from Shannon’s five words | $\sqrt{5}$ | Exact capacity |
-| Seven-cycle $C_7$ | $>3.2588525412038$ from the provisional certificate | $\approx 3.317667207394096$ | The gap remains open |
+| Seven-cycle $C_7$ | $>3.2588525412401$ from the provisional certificate | $\approx 3.317667207394096$ | The gap remains open |
 
 <details>
 <summary>Why a single geometric construction controls every block length</summary>
@@ -156,7 +156,7 @@ The numbers below compare different block lengths on the same scale. A code of s
 
 The ternary packing construction is joint work by **Rethna Pulikkoonattu and Pavan Shivaram**.
 
-The [ternary packing certificate](matching-ternary/) gives the provisional lower bound $\Theta(C_7)>3.2588525412038$. Of the 36 packings on 22 trees, three now use seven parts. After refitting the probabilities, the threshold exceeds the [six-part result](https://github.com/geekymode/shannon_capacity_graph_c7/tree/62783b64a2741be01d41cba3251cb2e8c4834a4c/matching-ternary) by $2.8 \times 10^{-12}$. This increases the preceding numerical refit by $6.468 \times 10^{-10}$. The construction builds on [Champagne v14](https://github.com/champagnej/c7-matching-9a/tree/4d24d54fd516d5933cc6542ef3dc0b7bf4b2451c/v14). Its mathematical assumptions still require independent review.
+The [ternary packing certificate](matching-ternary/) gives the provisional lower bound $\Theta(C_7)>3.2588525412401$. Five eight-part lists replace three earlier lists and two defaults. The 38 lists on 22 trees contain 16,331 product words. The new threshold exceeds the [seven-part result](https://github.com/geekymode/shannon_capacity_graph_c7/tree/e04b2783bd4bc49fef213cf8a4a5c1bd2e81b43e/matching-ternary) by $3.63 \times 10^{-11}$. The construction builds on [Champagne v14](https://github.com/champagnej/c7-matching-9a/tree/4d24d54fd516d5933cc6542ef3dc0b7bf4b2451c/v14). Its mathematical assumptions still require independent review.
 
 ### Previous numerical refit
 
