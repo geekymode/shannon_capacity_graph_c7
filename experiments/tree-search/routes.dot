@@ -1,0 +1,32 @@
+digraph tree23 {
+    graph [bgcolor="#f8fafc", pad=0.21, splines=line, outputorder=edgesfirst]
+    node [fontname="DejaVu Sans", fontsize=13, fontcolor="#102940",
+          shape=box, style="rounded,filled", penwidth=1.1, margin="0.15,0.10"]
+    edge [arrowsize=0.78, penwidth=2.1, color="#01847b"]
+    before [pos="140,138!", color="#bccfe3", fillcolor="#e4eef9", width=3.65, height=1.32, label=<
+        <TABLE BORDER="0" CELLBORDER="0" CELLPADDING="2">
+        <TR><TD><FONT POINT-SIZE="12" COLOR="#325c85">BEFORE · a272b01</FONT></TD></TR>
+        <TR><TD><FONT POINT-SIZE="20"><B>21 lists share tree 23</B></FONT></TD></TR>
+        <TR><TD>14 leaves · YD terminal rule</TD></TR>
+        </TABLE>>]
+    new [pos="579,235!", color="#67b8a8", fillcolor="#d7f6ed", width=5.6,height=1.08, label=<
+        <TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1">
+        <TR><TD><FONT POINT-SIZE="16"><B>1 list switches to trees 34 and 35</B></FONT></TD></TR>
+        <TR><TD>(5, 23, 26) &#8594; (5, 34, 35) · 15 and 12 leaves</TD></TR>
+        <TR><TD><FONT COLOR="#056657">Estimated gain of 1.007 &#215; 10&#8315;&#8313;</FONT></TD></TR>
+        </TABLE>>]
+    alt [pos="579,138!", color="#79bdb3", fillcolor="#e6f7f3", width=5.6,height=1.08, label=<
+        <TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1">
+        <TR><TD><FONT POINT-SIZE="16"><B>4 lists switch to tree 37</B></FONT></TD></TR>
+        <TR><TD>Same 14 leaves · AX terminal rule</TD></TR>
+        <TR><TD><FONT COLOR="#056657">Estimated gain of 0.314 &#215; 10&#8315;&#8313;</FONT></TD></TR>
+        </TABLE>>]
+    keep [pos="579,41!", color="#c3d0dd", fillcolor="#f0f4f8", width=5.6,height=1.08, label=<
+        <TABLE BORDER="0" CELLBORDER="0" CELLPADDING="2">
+        <TR><TD><FONT POINT-SIZE="16"><B>16 lists keep tree 23</B></FONT></TD></TR>
+        <TR><TD>Same 14 leaves · YD terminal rule</TD></TR>
+        </TABLE>>]
+    before -> new:w
+    before -> alt:w
+    before -> keep:w [color="#8194a7"]
+}
