@@ -53,7 +53,7 @@ sh check_matching.sh
 
 [generate.py](generate.py) emits a finite Lean certificate. The kernel checks the threshold comparisons and strict margins. The balance and ratio computation uses `native_decide` on the supplied table, which trusts native evaluation. The external programs establish the correspondence between that table and the construction.
 
-[instantiate.py](instantiate.py) generates a separate [C7Lean](../../C7Lean/) instance with the new schedule and coupled requests. It charges the full 24,020-letter allowance in both the boundary and the loss term. The original instance remains available for reproducing the earlier result.
+[instantiate.py](instantiate.py) generates a separate [C7Lean](../../C7Lean/) instance with the new schedule and coupled requests. It charges the full 24,020-letter allowance in both the boundary and the loss term. The [build and kernel replay log](matching.log) records successful replay of all 22 modules with `leanchecker`. The original instance remains available for reproducing the earlier result.
 
 The [conditional capacity theorem](../../C7Lean/EndToEnd.md) still requires a physical realization of legal histories, separation for compatible histories and the initial, continuation and terminal estimates for that realization. Independent review remains open.
 

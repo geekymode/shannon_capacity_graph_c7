@@ -1,0 +1,28 @@
+PASS exported 3.25885306574 Lean instance with 24020-letter costs
+info: Seven.lean:43:0: 'Seven.Front.rate_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Seven.lean:44:0: 'Seven.Front.capacity_of_front' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Seven.lean:72:0: 'Seven.EndToEnd.capacity_of_coupled_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Seven.lean:73:0: 'Seven.EndToEnd.partial_of_ternary_boxes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (4716 jobs).
+replaying Seven.RoleMatching
+replaying Seven.PoolLaw
+replaying Seven.GlobalMatching
+replaying Seven.MatchedSchedule
+replaying Seven.LayerBound
+replaying Seven.SharedDraw
+replaying Seven.FrontData
+replaying Seven.Front
+replaying Seven.FrontLayer
+replaying Seven.Reservations
+replaying Seven.StepLaw
+replaying Seven.Adaptive
+replaying Seven.CoupledData
+replaying Seven.Coupled
+replaying Seven.ModeLaw
+replaying Seven.Compile
+replaying Seven.RoleTrace
+replaying Seven.TernarySoundness
+replaying Seven.StirlingBridge
+replaying Seven.AdaptiveCapacity
+replaying Seven.EndToEnd
+replaying Seven.MatchingExamples
