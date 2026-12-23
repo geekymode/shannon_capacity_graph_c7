@@ -3,10 +3,10 @@
 **Our best provisional lower bound and the Lovász upper bound**
 
 $$
-\small\boxed{3.2588531940278 < \Theta(C_7) < 3.3176672074}
+\small\boxed{3.25885319782917 < \Theta(C_7) < 3.3176672074}
 $$
 
-**Lower bound.** Rethna Pulikkoonattu and Pavan Shivaram propose [the exact threshold **3.2588531940278**](experiments/dual-right-arms/), conditional on the [remaining steps of the matching argument](experiments/dual-right-arms/#proof-scope).
+**Lower bound.** Rethna Pulikkoonattu and Pavan Shivaram propose [the exact threshold **3.25885319782917**](experiments/dual-joint/), conditional on the [remaining steps of the matching argument](experiments/dual-joint/#proof-scope).
 
 **Upper bound.** [László Lovász](https://people.orie.cornell.edu/miketodd/cornellonly/or637/lovshannon.pdf#page=5) proved $\Theta(C_7)\leq\vartheta(C_7)=\frac{7\cos(\pi/7)}{1+\cos(\pi/7)}$. The decimal above is rounded up.
 
@@ -20,7 +20,7 @@ The best long-run growth factor per use is the **Shannon capacity of the seven-c
 
 **Tutorial** · [One use](#from-a-channel-to-a-graph) · [Two uses](#why-two-uses-beat-repetition) · [Capacity](#from-finite-codes-to-capacity) · [Information theory](#ordinary-channel-capacity-and-zero-error-capacity) · [Geometry](#packing-cubes-on-a-torus) · [Lovász’s bound](#how-the-lovász-bound-works) · [History](#from-claude-shannon-to-lászló-lovász)
 
-**Research** · [Seven-cycle milestones](#seven-cycle-milestones) · [Our result](#the-result-in-this-repository) · [Certificate and method](experiments/dual-right-arms/) · [Run the verification](experiments/dual-right-arms/#verification) · [What Lean proves](#what-lean-proves) · [Research documents](docs/2026-12-20/)
+**Research** · [Seven-cycle milestones](#seven-cycle-milestones) · [Our result](#the-result-in-this-repository) · [Certificate and method](experiments/dual-joint/) · [Run the verification](experiments/dual-joint/#verification) · [What Lean proves](#what-lean-proves) · [Research documents](docs/2026-12-20/)
 
 ## From a channel to a graph
 
@@ -411,6 +411,10 @@ This is why the repository includes both [finite packing checks](experiments/dua
 
 The ternary packing construction is joint work by **Rethna Pulikkoonattu and Pavan Shivaram**.
 
+Our [joint optimization of the dual-arm schedule](experiments/dual-joint/) raises the provisional threshold to **3.25885319782917**. The words and their separation rules stay fixed. We redistribute probability among existing choices and refit the two balance vectors. This increases the threshold by exactly $3.80137\times10^{-9}$ over the previous dual-arm construction. The [verification log](experiments/dual-joint/evidence.txt) records agreement across all three arithmetic evaluations.
+
+### Previous dual right-branch arm construction
+
 Our [dual right-branch arm construction](experiments/dual-right-arms/) gives the provisional threshold **3.2588531940278**, an exact increase of $1.3374779\times10^{-7}$ over [Jason Champagne’s right-branch threshold of 3.25885306028001](https://github.com/champagnej/c7-matching-9a/tree/77c94e0da00b95dc0ab53ecc6358930acce7bb32/right-branches) (and $+1.282878\times10^{-7}$ over our earlier [right-branch refit](experiments/right-refit/) at $3.25885306574$). Staying within the exact same 4-region / 24,020-letter allocation and 8,704-bit radix (`max degree = 432`), we introduce width-$k=3$ right-branch prefixes, dual right-branch arms on 2-edited-column Level-2 lists ($e + r \le 4$), full 3-level `[10, 11, 78]` adjoint-DP + HiGHS MILP optimization (`93` arm records, `152,920` right-subtree comparisons, `5,626` operations), and a joint constrained L-BFGS-B refit of all 41 request policies, all 59 variants, and the 72 balance vectors. [Six exact zero-float checks](experiments/dual-right-arms/replay.log) agree on the total digest and the least margin across 1,045 signatures.
 
 ### Previous polished combined trial
@@ -487,7 +491,7 @@ The script checks the pinned source archive’s SHA-256 digest, runs the origina
 
 ## What Lean proves
 
-For **3.2588531940278**, the [verification script](experiments/dual-right-arms/#verification) generates a separate 22-module Lean 4.36.0 instance with the new schedule and the full 24,020-letter allowance (all 22 modules replayed via `leanchecker -v` in [matching.log](experiments/dual-right-arms/matching.log)). The [proof scope](experiments/dual-right-arms/#proof-scope) distinguishes the finite arithmetic checks from the hypotheses needed for the capacity theorem.
+For **3.25885319782917**, the [verification script](experiments/dual-joint/#verification) generates a separate 22-module Lean 4.36.0 instance with the new schedule and the full 24,020-letter allowance (all 22 modules replayed via `leanchecker -v` in [matching.log](experiments/dual-joint/matching.log)). The [proof scope](experiments/dual-joint/#proof-scope) distinguishes the finite arithmetic checks from the hypotheses needed for the capacity theorem.
 
 The [global matching proof and remaining hypotheses](C7Lean/GlobalMatching.md) explain how to count a uniform permutation with group constraints and spare places, how to average over shared schedule instructions, and how to pass from local extension estimates to a capacity bound. The [conditional theorem](C7Lean/Seven/LayerBound.lean) leaves three tasks for the concrete schedules. Construct the proposal tree, prove separation for compatible histories, and establish the weight estimates at its boundaries and each extension step. To check the six matching modules, run `sh C7Lean/check_matching.sh` with the pinned dependencies installed.
 
@@ -571,6 +575,7 @@ pinned public sources by `fetch_upstream.sh` and are not redistributed here.
 
 ## AI assistance
 
+- OpenAI Codex assisted with the joint optimization of the dual-arm schedule, arithmetic verification, Lean replay and documentation.
 - For the right-branch refit, Google DeepMind Antigravity (Gemini) assisted with testing combinations and the equilibrium model. OpenAI Codex assisted with the refit, exact replay, Lean checks and documentation.
 
 - **Google DeepMind Antigravity (Gemini)** assisted with the 10-core OTF LNS private-cover optimization, `AX` list upgrades, public `Y(w=6)` DAG refinement, constrained L-BFGS-B refitting, the four new Lean bridge modules (`TernarySoundness`, `StirlingBridge`, `AdaptiveCapacity`, `EndToEnd`), verification, and documentation for the `3.25885255932` trial.
