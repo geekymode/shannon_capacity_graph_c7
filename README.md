@@ -3,10 +3,10 @@
 **Our best provisional lower bound and the Lovász upper bound**
 
 $$
-\small\boxed{3.25885255932 < \Theta(C_7) < 3.3176672074}
+\small\boxed{3.25885306574 < \Theta(C_7) < 3.3176672074}
 $$
 
-**Lower bound.** Rethna Pulikkoonattu and Pavan Shivaram propose [the exact threshold **3.25885255932**](experiments/kamieth-tree-polish/), conditional on the [remaining steps of the matching argument](C7Lean/EndToEnd.md).
+**Lower bound.** Rethna Pulikkoonattu and Pavan Shivaram propose [the exact threshold **3.25885306574**](experiments/right-refit/), conditional on the [remaining steps of the matching argument](experiments/right-refit/#proof-scope).
 
 **Upper bound.** [László Lovász](https://people.orie.cornell.edu/miketodd/cornellonly/or637/lovshannon.pdf#page=5) proved $\Theta(C_7)\leq\vartheta(C_7)=\frac{7\cos(\pi/7)}{1+\cos(\pi/7)}$. The decimal above is rounded up.
 
@@ -20,7 +20,7 @@ The best long-run growth factor per use is the **Shannon capacity of the seven-c
 
 **Tutorial** · [One use](#from-a-channel-to-a-graph) · [Two uses](#why-two-uses-beat-repetition) · [Capacity](#from-finite-codes-to-capacity) · [Information theory](#ordinary-channel-capacity-and-zero-error-capacity) · [Geometry](#packing-cubes-on-a-torus) · [Lovász’s bound](#how-the-lovász-bound-works) · [History](#from-claude-shannon-to-lászló-lovász)
 
-**Research** · [Seven-cycle milestones](#seven-cycle-milestones) · [Our result](#the-result-in-this-repository) · [Certificate and method](experiments/kamieth-tree-polish/) · [Run the verification](experiments/kamieth-tree-polish/#verification) · [What Lean proves](#what-lean-proves) · [Research documents](docs/2026-12-20/)
+**Research** · [Seven-cycle milestones](#seven-cycle-milestones) · [Our result](#the-result-in-this-repository) · [Certificate and method](experiments/right-refit/) · [Run the verification](experiments/right-refit/#verification) · [What Lean proves](#what-lean-proves) · [Research documents](docs/2026-12-20/)
 
 ## From a channel to a graph
 
@@ -405,11 +405,15 @@ A code can be far too large to list and still have a short description. Think of
 
 In the experiments below, a **pool** is a collection of positions available for a particular kind of request. A **matching** assigns requests to compatible positions without using a position twice. Totals alone can be misleading. If two requests both need the same one position, a second unused position elsewhere cannot help them. A valid construction must also show that the resulting words remain pairwise distinguishable.
 
-This is why the repository includes both [finite packing checks](experiments/kamieth-tree-polish/) and [proofs about assigning positions](C7Lean/Reservations.md). The checks address local conflicts and the arithmetic of the proposed schedule. The [remaining proof obligations](C7Lean/EndToEnd.md) concern how legal choices across the whole construction produce a zero-error code of the claimed size.
+This is why the repository includes both [finite packing checks](experiments/right-refit/) and [proofs about assigning positions](C7Lean/Reservations.md). The checks address local conflicts and the arithmetic of the proposed schedule. The [remaining proof obligations](C7Lean/EndToEnd.md) concern how legal choices across the whole construction produce a zero-error code of the claimed size.
 
 ## The result in this repository
 
 The ternary packing construction is joint work by **Rethna Pulikkoonattu and Pavan Shivaram**.
+
+Our [right-branch refit](experiments/right-refit/) gives the provisional threshold **3.25885306574**, an exact increase of $5.45999\times10^{-9}$ over [Jason Champagne’s right-branch threshold of 3.25885306028001](https://github.com/champagnej/c7-matching-9a/tree/77c94e0da00b95dc0ab53ecc6358930acce7bb32/right-branches). We extend the public refinement graph from 340 to 1,294 nodes, change two paired queries and refit the balance vectors. [Three exact computations](experiments/right-refit/replay.log) agree on the total and the least margin across 1,045 signatures.
+
+### Previous polished combined trial
 
 The [polished combined certificate](experiments/kamieth-tree-polish/) gives the provisional threshold **$3.25885255932$**, exactly $7.0 \times 10^{-11}$ above our [previous combined trial](experiments/kamieth-tree/) ($3.25885255925$) and $1.531349 \times 10^{-9}$ above [Felix Kamieth’s v2 threshold](https://github.com/teorth/optimizationproblems/pull/1403) ($3.258852557788651$). Building on the private-tree transfers and Kamieth v2 refinements, it improves six `m=10` private covers (`priv 34, 21, 23/37, 30, 26, 35`) via on-the-fly coordinate-slice LNS, upgrades `pol 48[0]` and `pol 45[0]` from tree 23 (`YD`) to tree 37 (`AX`), compresses public `Y(w=6)` into 24 additional DAG nodes (`1270 → 1294`), and refits the joint schedule weights and 72-entry balance vectors `x, u`.
 
@@ -482,6 +486,8 @@ Run the following from the repository root with Python 3.11+, a C11 compiler, cu
 The script checks the pinned source archive’s SHA-256 digest, runs the original verifier on the [product-split plan](matching-split-9a/plan.json), compares the regenerated [certificate](matching-split-9a/proof.json) byte for byte and runs two more audits. See the [verification log](matching-split-9a/replay.log).
 
 ## What Lean proves
+
+For **3.25885306574**, the [verification script](experiments/right-refit/#verification) generates a separate Lean instance with the new schedule and the full 24,020-letter allowance. The [proof scope](experiments/right-refit/#proof-scope) distinguishes the finite arithmetic checks from the hypotheses needed for the capacity theorem.
 
 The [global matching proof and remaining hypotheses](C7Lean/GlobalMatching.md) explain how to count a uniform permutation with group constraints and spare places, how to average over shared schedule instructions, and how to pass from local extension estimates to a capacity bound. The [conditional theorem](C7Lean/Seven/LayerBound.lean) leaves three tasks for the concrete schedules. Construct the proposal tree, prove separation for compatible histories, and establish the weight estimates at its boundaries and each extension step. To check the six matching modules, run `sh C7Lean/check_matching.sh` with the pinned dependencies installed.
 
@@ -564,6 +570,8 @@ side books and seed data are the work of the contributors listed there; the upst
 pinned public sources by `fetch_upstream.sh` and are not redistributed here.
 
 ## AI assistance
+
+- For the right-branch refit, Google DeepMind Antigravity (Gemini) assisted with testing combinations and the equilibrium model. OpenAI Codex assisted with the refit, exact replay, Lean checks and documentation.
 
 - **Google DeepMind Antigravity (Gemini)** assisted with the 10-core OTF LNS private-cover optimization, `AX` list upgrades, public `Y(w=6)` DAG refinement, constrained L-BFGS-B refitting, the four new Lean bridge modules (`TernarySoundness`, `StirlingBridge`, `AdaptiveCapacity`, `EndToEnd`), verification, and documentation for the `3.25885255932` trial.
 - **OpenAI ChatGPT and Codex** assisted with combining the private-tree substitutions with Kamieth v2, numerical refitting, Lean matching/reservation/coupled-request formalization, replay and documentation.
