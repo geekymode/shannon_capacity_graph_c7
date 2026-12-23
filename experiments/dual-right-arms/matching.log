@@ -1,0 +1,185 @@
+⚠ [4204/4693] Replayed Seven.Capacity
+warning: Seven/Capacity.lean: imports `Mathlib.Combinatorics.SimpleGraph.CycleGraph` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Seven/Capacity.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Seven/Capacity.lean: imports `Mathlib.Data.Fintype.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Seven/Capacity.lean: imports `Mathlib.Data.Fintype.BigOperators` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Seven/Capacity.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Seven/Capacity.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Seven/Capacity.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [4205/4693] Ran Seven.Capacity:irArts
+warning: Seven/Capacity.lean: imports `Mathlib.Combinatorics.SimpleGraph.CycleGraph` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Seven/Capacity.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Seven/Capacity.lean: imports `Mathlib.Data.Fintype.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Seven/Capacity.lean: imports `Mathlib.Data.Fintype.BigOperators` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Seven/Capacity.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Seven/Capacity.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Seven/Capacity.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [4206/4693] Replayed Seven.Alignment
+warning: Seven/Alignment.lean: imports `Mathlib.Combinatorics.SimpleGraph.CycleGraph` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [4207/4693] Ran Seven.Alignment:irArts
+warning: Seven/Alignment.lean: imports `Mathlib.Combinatorics.SimpleGraph.CycleGraph` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [4208/4693] Replayed Seven.Conversion
+info: Seven/Conversion.lean:76:0: 'Shannon.Partial.capacity_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4210/4693] Replayed Seven.Schedule
+info: Seven/Schedule.lean:30:0: 'Shannon.by_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [4218/4693] Replayed Seven.GlobalMatching
+warning: Seven/GlobalMatching.lean: imports `Mathlib.Data.Fintype.Perm` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Seven/GlobalMatching.lean: imports `Mathlib.Logic.Equiv.Fintype` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: Seven/GlobalMatching.lean:104:0: 'Seven.GlobalMatching.expected' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Seven/GlobalMatching.lean:105:0: 'Seven.GlobalMatching.capacity_of_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Seven/GlobalMatching.lean:155:0: 'Seven.GlobalMatching.drop_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Seven/GlobalMatching.lean:156:0: 'Seven.GlobalMatching.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [4219/4693] Ran Seven.GlobalMatching:irArts
+warning: Seven/GlobalMatching.lean: imports `Mathlib.Data.Fintype.Perm` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Seven/GlobalMatching.lean: imports `Mathlib.Logic.Equiv.Fintype` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [4220/4693] Replayed Seven.RoleMatching
+warning: Seven/RoleMatching.lean: imports `Mathlib.Data.Fintype.Perm` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Seven/RoleMatching.lean: imports `Mathlib.Data.Fintype.BigOperators` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: Seven/RoleMatching.lean:55:0: 'Seven.RoleMatching.exactCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [4221/4693] Ran Seven.RoleMatching:irArts
+warning: Seven/RoleMatching.lean: imports `Mathlib.Data.Fintype.Perm` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Seven/RoleMatching.lean: imports `Mathlib.Data.Fintype.BigOperators` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [4240/4693] Replayed Seven.PoolLaw
+warning: Seven/PoolLaw.lean: imports `Mathlib.Data.Nat.Choose.Multinomial` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: Seven/PoolLaw.lean:177:0: 'Seven.PoolLaw.hypergeometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Seven/PoolLaw.lean:178:0: 'Seven.PoolLaw.spare_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [4241/4693] Ran Seven.PoolLaw:irArts
+warning: Seven/PoolLaw.lean: imports `Mathlib.Data.Nat.Choose.Multinomial` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [4242/4693] Replayed Seven.MatchedSchedule
+info: Seven/MatchedSchedule.lean:111:0: 'Seven.MatchedSchedule.capacity_of_profiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [4656/4693] Replayed Seven.Loss
+warning: Seven/Loss.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Seven/Loss.lean: imports `Mathlib.Analysis.Complex.ExponentialBounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Seven/Loss.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Seven/Loss.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Seven/Loss.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [4657/4693] Ran Seven.Loss:irArts
+warning: Seven/Loss.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Seven/Loss.lean: imports `Mathlib.Analysis.Complex.ExponentialBounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Seven/Loss.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Seven/Loss.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Seven/Loss.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [4658/4693] Replayed Seven.LayerBound
+info: Seven/LayerBound.lean:82:0: 'Seven.LayerBound.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Seven/LayerBound.lean:83:0: 'Seven.LayerBound.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Seven/LayerBound.lean:84:0: 'Seven.LayerBound.capacity_of_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4660/4693] Replayed Seven.SharedDraw
+info: Seven/SharedDraw.lean:91:0: 'Seven.SharedDraw.physical_compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Seven/SharedDraw.lean:92:0: 'Seven.SharedDraw.shared_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4664/4693] Replayed Seven.Front
+info: Seven/Front.lean:56:0: 'Seven.Front.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Seven/Front.lean:90:0: 'Seven.Front.masked_draw' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4666/4693] Replayed Seven.Reservations
+info: Seven/Reservations.lean:148:0: 'Seven.Reservations.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Seven/Reservations.lean:149:0: 'Seven.Reservations.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4670/4693] Replayed Seven.StepLaw
+info: Seven/StepLaw.lean:91:0: 'Seven.Reservations.step_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4672/4693] Replayed Seven.Adaptive
+info: Seven/Adaptive.lean:93:0: 'Seven.Reservations.probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Seven/Adaptive.lean:94:0: 'Seven.Reservations.adaptive' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4674/4693] Replayed Seven.Coupled
+info: Seven/Coupled.lean:69:0: 'Seven.Coupled.mode_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4676/4693] Replayed Seven.MatchingExamples
+info: Seven/MatchingExamples.lean:55:0: 'Seven.MatchingExamples.repeated_pool' depends on axioms: [propext]
+info: Seven/MatchingExamples.lean:56:0: 'Seven.MatchingExamples.paired_parent' depends on axioms: [propext]
+info: Seven/MatchingExamples.lean:57:0: 'Seven.MatchingExamples.reuse_released' does not depend on any axioms
+info: Seven/MatchingExamples.lean:58:0: 'Seven.MatchingExamples.two_groups' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Seven/MatchingExamples.lean:59:0: 'Seven.MatchingExamples.shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Seven/MatchingExamples.lean:60:0: 'Seven.MatchingExamples.conflict' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4678/4693] Replayed Seven.FrontLayer
+info: Seven/FrontLayer.lean:44:0: 'Seven.Front.capacity_of_front' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4680/4693] Replayed Seven.Compile
+info: Seven/Compile.lean:98:0: 'Seven.Coupled.exact_load' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Seven/Compile.lean:99:0: 'Seven.Coupled.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4682/4693] Replayed Seven.ModeLaw
+info: Seven/ModeLaw.lean:49:0: 'Seven.Coupled.marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Seven/ModeLaw.lean:50:0: 'Seven.Coupled.normalized_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Seven/ModeLaw.lean:51:0: 'Seven.Coupled.disjoint_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4684/4693] Replayed Seven.RoleTrace
+info: Seven/RoleTrace.lean:64:0: 'Seven.Coupled.realizable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Seven/RoleTrace.lean:78:0: 'Seven.Coupled.extension_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4686/4693] Replayed Seven.TernarySoundness
+info: Seven/TernarySoundness.lean:469:0: 'Seven.TernarySoundness.disjoint_boxes_iff_sep' depends on axioms: [propext]
+info: Seven/TernarySoundness.lean:470:0: 'Seven.TernarySoundness.disjoint_word_boxes_sep' depends on axioms: [propext]
+info: Seven/TernarySoundness.lean:471:0: 'Seven.TernarySoundness.binRules_preserves_univEdge' depends on axioms: [propext]
+info: Seven/TernarySoundness.lean:472:0: 'Seven.TernarySoundness.X_admissible_sep_AV' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Seven/TernarySoundness.lean:473:0: 'Seven.TernarySoundness.Y_admissible_sep_DH' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Seven/TernarySoundness.lean:474:0: 'Seven.TernarySoundness.leaf_dominance_X_weight' depends on axioms: [propext]
+info: Seven/TernarySoundness.lean:475:0: 'Seven.TernarySoundness.leaf_dominance_Y_weight' depends on axioms: [propext]
+info: Seven/TernarySoundness.lean:476:0: 'Seven.TernarySoundness.liftLetter_exact_partition' depends on axioms: [propext]
+info: Seven/TernarySoundness.lean:477:0: 'Seven.TernarySoundness.liftLetter_pairwise_sep' depends on axioms: [propext]
+info: Seven/TernarySoundness.lean:478:0: 'Seven.TernarySoundness.liftLetter_zero_loss' depends on axioms: [propext, Quot.sound]
+info: Seven/TernarySoundness.lean:479:0: 'Seven.TernarySoundness.FWZ_edges_sub_N' depends on axioms: [propext]
+info: Seven/TernarySoundness.lean:480:0: 'Seven.TernarySoundness.FWZ_weights_eq_N_step' depends on axioms: [propext]
+⚠ [4688/4693] Replayed Seven.StirlingBridge
+warning: Seven/StirlingBridge.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Seven/StirlingBridge.lean: imports `Mathlib.Data.Nat.Choose.Multinomial` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Seven/StirlingBridge.lean: imports `Mathlib.Data.Fintype.BigOperators` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Seven/StirlingBridge.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Seven/StirlingBridge.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Seven/StirlingBridge.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: Seven/StirlingBridge.lean:268:0: 'Seven.StirlingBridge.log_factorial_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Seven/StirlingBridge.lean:269:0: 'Seven.StirlingBridge.log_factorial_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Seven/StirlingBridge.lean:270:0: 'Seven.StirlingBridge.log_multinomial_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Seven/StirlingBridge.lean:271:0: 'Seven.StirlingBridge.log_multinomial_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Seven/StirlingBridge.lean:272:0: 'Seven.StirlingBridge.log_chance_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [4689/4693] Ran Seven.StirlingBridge:irArts
+warning: Seven/StirlingBridge.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Seven/StirlingBridge.lean: imports `Mathlib.Data.Nat.Choose.Multinomial` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Seven/StirlingBridge.lean: imports `Mathlib.Data.Fintype.BigOperators` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Seven/StirlingBridge.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Seven/StirlingBridge.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Seven/StirlingBridge.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [4690/4693] Replayed Seven.AdaptiveCapacity
+info: Seven/AdaptiveCapacity.lean:101:0: 'Seven.AdaptiveCapacity.capacity_of_adaptive_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Seven/AdaptiveCapacity.lean:102:0: 'Seven.AdaptiveCapacity.capacity_of_adaptive_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Seven/AdaptiveCapacity.lean:103:0: 'Seven.AdaptiveCapacity.coupled_entropy_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4692/4693] Replayed Seven.EndToEnd
+info: Seven/EndToEnd.lean:163:0: 'Seven.EndToEnd.CoupledTree.to_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Seven/EndToEnd.lean:164:0: 'Seven.EndToEnd.capacity_of_coupled_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Seven/EndToEnd.lean:165:0: 'Seven.EndToEnd.partial_of_ternary_boxes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (4693 jobs).
+Checking Seven.RoleMatching
+replaying Seven.RoleMatching
+Checking Seven.PoolLaw
+replaying Seven.PoolLaw
+Checking Seven.GlobalMatching
+replaying Seven.GlobalMatching
+Checking Seven.MatchedSchedule
+replaying Seven.MatchedSchedule
+Checking Seven.LayerBound
+replaying Seven.LayerBound
+Checking Seven.SharedDraw
+replaying Seven.SharedDraw
+Checking Seven.FrontData
+replaying Seven.FrontData
+Checking Seven.Front
+replaying Seven.Front
+Checking Seven.FrontLayer
+replaying Seven.FrontLayer
+Checking Seven.Reservations
+replaying Seven.Reservations
+Checking Seven.StepLaw
+replaying Seven.StepLaw
+Checking Seven.Adaptive
+replaying Seven.Adaptive
+Checking Seven.CoupledData
+replaying Seven.CoupledData
+Checking Seven.Coupled
+replaying Seven.Coupled
+Checking Seven.ModeLaw
+replaying Seven.ModeLaw
+Checking Seven.Compile
+replaying Seven.Compile
+Checking Seven.RoleTrace
+replaying Seven.RoleTrace
+Checking Seven.TernarySoundness
+replaying Seven.TernarySoundness
+Checking Seven.StirlingBridge
+replaying Seven.StirlingBridge
+Checking Seven.AdaptiveCapacity
+replaying Seven.AdaptiveCapacity
+Checking Seven.EndToEnd
+replaying Seven.EndToEnd
+Checking Seven.MatchingExamples
+replaying Seven.MatchingExamples
