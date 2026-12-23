@@ -1,6 +1,6 @@
 # A 52-round partial-code certificate for the seven-cycle
 
-Provisional claim: **Θ(C₇) > 3.25885710244**. The increase over the 3.25885684 cutoff of [Jason Champagne's PR #1421](https://github.com/teorth/optimizationproblems/pull/1421) is 0.00000025172. The comparison is to the [pinned fifteen-round construction](https://github.com/champagnej/c7-matching-9a/tree/c59c1cd47f37592ab201237984a53ed03434d751/iterated). No priority, independent mathematical review or Lean verification is claimed.
+Provisional claim: **Θ(C₇) > 3.25885710244**. The increase over the 3.25885684 cutoff of [Jason Champagne's PR #1421](https://github.com/teorth/optimizationproblems/pull/1421) is 0.00000026244. The comparison is to the [pinned fifteen-round construction](https://github.com/champagnej/c7-matching-9a/tree/c59c1cd47f37592ab201237984a53ed03434d751/iterated). No priority, independent mathematical review or Lean verification is claimed.
 
 ## Replay
 
