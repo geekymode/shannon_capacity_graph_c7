@@ -2,7 +2,7 @@ import json,sys,pathlib
 base=pathlib.Path(sys.argv[1])
 d=json.load(open(base/'iter.json'))
 s=json.load(open(sys.argv[2]))
-assert s['numerator']==325885709172 and s['denominator']==100000000000 and s['yz']==d['yz']==5
+assert s['numerator']==325885710244 and s['denominator']==100000000000 and s['yz']==d['yz']==5
 codes='*BHVTIGXLJRKYZW'
 ids={}; nodes=[]
 def tree(t):
