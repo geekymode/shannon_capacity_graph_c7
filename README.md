@@ -3,10 +3,10 @@
 **Our best provisional lower bound and the Lovász upper bound**
 
 $$
-\small\boxed{3.25885710244 < \Theta(C_7) < 3.3176672074}
+\small\boxed{3.25885710741 < \Theta(C_7) < 3.3176672074}
 $$
 
-**Lower bound.** A [52-round refinement](experiments/c7-iter52/) of Jason Champagne's iterated partial code gives the provisional threshold **3.25885710244**. Both of Champagne's unchanged verifiers pass. The result is conditional on the validity of the iterated partial-code construction, which awaits independent review. The [Lean package](experiments/c7-iter52/lean/) checks the arithmetic and a conditional capacity theorem only.
+**Lower bound.** A [51-round refinement](experiments/c7-iter51/) of Jason Champagne's iterated partial code gives the provisional threshold **3.25885710741** (`+4.97 × 10⁻¹⁰` over our previous [52-round certificate](experiments/c7-iter52/) at **3.25885710244**, and `+2.6741 × 10⁻⁷` over Champagne's PR #1421 cutoff **3.25885684**). Both of Champagne's unchanged verifiers pass. The result is conditional on the validity of the iterated partial-code construction, which awaits independent review. The [Lean package](experiments/c7-iter51/lean/) checks the arithmetic and a conditional capacity theorem only.
 
 The previous threshold in this repository, **3.25885319782917**, is the [joint dual-arm optimization](experiments/dual-joint/) by Rethna Pulikkoonattu and Pavan Shivaram, conditional on the [remaining steps of the matching argument](experiments/dual-joint/#proof-scope).
 
@@ -22,7 +22,7 @@ The best long-run growth factor per use is the **Shannon capacity of the seven-c
 
 **Tutorial** · [One use](#from-a-channel-to-a-graph) · [Two uses](#why-two-uses-beat-repetition) · [Capacity](#from-finite-codes-to-capacity) · [Information theory](#ordinary-channel-capacity-and-zero-error-capacity) · [Geometry](#packing-cubes-on-a-torus) · [Lovász’s bound](#how-the-lovász-bound-works) · [History](#from-claude-shannon-to-lászló-lovász)
 
-**Research** · [Seven-cycle milestones](#seven-cycle-milestones) · [Our result](#the-result-in-this-repository) · [Certificate and method](experiments/c7-iter52/) · [Run the verification](experiments/c7-iter52/#replay) · [What Lean proves](#what-lean-proves) · [Research documents](docs/2026-12-20/)
+**Research** · [Seven-cycle milestones](#seven-cycle-milestones) · [Our result](#the-result-in-this-repository) · [Certificate and method](experiments/c7-iter51/) · [Run the verification](experiments/c7-iter51/#replay) · [What Lean proves](#what-lean-proves) · [Research documents](docs/2026-12-20/)
 
 ## From a channel to a graph
 
@@ -411,7 +411,11 @@ This is why the repository includes both [finite packing checks](experiments/dua
 
 ## The result in this repository
 
-The [52-round partial-code certificate](experiments/c7-iter52/) gives the provisional threshold **3.25885710244**. It starts from [Jason Champagne's pinned fifteen-round iterated construction](https://github.com/champagnej/c7-matching-9a/tree/c59c1cd47f37592ab201237984a53ed03434d751/iterated) and improves the 3.25885684 cutoff of [his PR #1421](https://github.com/teorth/optimizationproblems/pull/1421) by $2.5172\times10^{-7}$. The seed sets, 294 public nodes, 214 rows, first table and 18 terminal product labels are unchanged. The later table schedule and the three terminal trees are new, for 52 rounds in total. At $t=3.25885710244$ the terminal weight exceeds $1.000000001074654522$ in both the integer and the directed decimal evaluation. The next 11-digit numerator, 325885709173, fails. The [replay](experiments/c7-iter52/#replay) fetches Champagne's inputs and verifiers by SHA-256 and runs them unchanged. The construction and verifiers are Champagne's work. The refinement of the trees and schedule was generated with OpenAI Codex.
+The [51-round partial-code certificate](experiments/c7-iter51/) gives the provisional threshold **3.25885710741**. It starts from [Jason Champagne's pinned fifteen-round iterated construction](https://github.com/champagnej/c7-matching-9a/tree/c59c1cd47f37592ab201237984a53ed03434d751/iterated), improving the `3.25885684` cutoff of [his PR #1421](https://github.com/teorth/optimizationproblems/pull/1421) by $2.6741\times10^{-7}$ and our previous [52-round certificate](experiments/c7-iter52/) (**3.25885710244**) by $4.97\times10^{-10}$ ($+1.569\times10^{-8}$ over the initial `3.25885709172` 52-round revision). The seed sets, 294 public nodes, 214 rows, first table, threshold `yz = 5` and 18 terminal product labels are unchanged. The new schedule uses 5 table blocks of counts `40, 1, 6, 2, 1` after the initial round (51 rounds total, 153 unique tree nodes, 21,210 bytes — 4.5× smaller than `c7-iter52`'s 95,644 bytes). At $t=3.25885710741$ the terminal weight exceeds $1.000000000006684130$ in both the integer and the directed decimal evaluation. The next 11-digit numerator, `325885710742`, fails. The [replay](experiments/c7-iter51/#replay) fetches Champagne's inputs and verifiers by SHA-256 and runs them unchanged.
+
+### Previous 52-round partial-code certificate
+
+The [52-round partial-code certificate](experiments/c7-iter52/) gives the provisional threshold **3.25885710244**. It starts from [Jason Champagne's pinned fifteen-round iterated construction](https://github.com/champagnej/c7-matching-9a/tree/c59c1cd47f37592ab201237984a53ed03434d751/iterated) and improves the 3.25885684 cutoff of [his PR #1421](https://github.com/teorth/optimizationproblems/pull/1421) by $2.6244\times10^{-7}$. The seed sets, 294 public nodes, 214 rows, first table and 18 terminal product labels are unchanged. The later table schedule and the three terminal trees are new, for 52 rounds in total. The [replay](experiments/c7-iter52/#replay) fetches Champagne's inputs and verifiers by SHA-256 and runs them unchanged. The construction and verifiers are Champagne's work.
 
 ### Previous joint dual-arm optimization
 
@@ -497,7 +501,9 @@ The script checks the pinned source archive’s SHA-256 digest, runs the origina
 
 ## What Lean proves
 
-For **3.25885710244**, the [Lean 4.36.0 package](experiments/c7-iter52/lean/) recomputes the 52-round weight in units of $10^{-60}$ and obtains a terminal value of $1.000000001074654522571\ldots$, and it checks the seeds, local rules, public row separation, schedule shapes and the 18 terminal rows. These computations use `native_decide`. `Shannon.Partial.capacity_gt` proves, with standard axioms only, that a separated partial code of weight above one gives a strict capacity bound. `Iter52.assemble` derives $3.25885710244<\Theta(C_7)$ from three realizations of the terminal trees. Those realizations are hypotheses of the theorem. The 52-round induction that would construct them is not formalized.
+For **3.25885710741**, the [Lean 4.36.0 package](experiments/c7-iter51/lean/) recomputes the 51-round weight (153 tree nodes) in units of $10^{-60}$ and obtains a terminal value of $1.000000000006684130917\ldots$, and it checks the seeds, local rules, public row separation, schedule shapes and the 18 terminal rows. These computations use `native_decide`. `Shannon.Partial.capacity_gt` proves, with standard axioms only, that a separated partial code of weight above one gives a strict capacity bound. `Iter52.assemble` derives $3.25885710741<\Theta(C_7)$ from three realizations of the terminal trees. Those realizations are hypotheses of the theorem. The 51-round induction that would construct them is not yet finalized in this package.
+
+For **3.25885710244** / **3.25885709172**, the earlier [Lean 4.36.0 package](experiments/c7-iter52/lean/) checks the same structure at 52 rounds.
 
 For **3.25885319782917**, the [verification script](experiments/dual-joint/#verification) generates a separate 22-module Lean 4.36.0 instance with the new schedule and the full 24,020-letter allowance (all 22 modules replayed via `leanchecker -v` in [matching.log](experiments/dual-joint/matching.log)). The [proof scope](experiments/dual-joint/#proof-scope) distinguishes the finite arithmetic checks from the hypotheses needed for the capacity theorem.
 
