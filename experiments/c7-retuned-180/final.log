@@ -1,0 +1,122 @@
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+plausible 054b228ce0ac61d767c6e71ba73a24728f191b72
+LeanSearchClient 4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9
+importGraph 8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0
+proofwidgets 2f0f3520daeac2d9310ff25b7a877a0e5cdaa203
+aesop 66ff77cf0c4c898799e4b94d14db55f7a02d0c5a
+Qq ff055a2fcc835935e0ae607339b455a5f5896b4b
+batteries b4b25a3886a16daacaf6615c2eea7170a6e8f458
+Cli 50810f72af7618bee62fe9800dc26e806c188703
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Checking Iter52
+Checking Geometry52
+Checking Seven/Capacity
+Checking Seven/Conversion
+'Shannon.Partial.capacity_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Bridge
+'extract_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+(51, 1000000000001485782052353431863672614940421779068338755144521)
+Checking Proof52
+Checking Families52
+Checking Terminal52
+'Iter52.assemble' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Iter52.calculation._native.native_decide.ax_1_1,
+ Iter52.terminal_check._native.native_decide.ax_1_1,
+ Iter52.total_eq._native.native_decide.ax_1_1]
+'Shannon.Partial.capacity_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Placement52
+'Iter52.attach' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Rules52
+'Iter52.output_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Iter52.expand_rules' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Iter52.expand_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Iter52.partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Seed52
+'Iter52.sep5_apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Iter52.atom_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Soundness52
+Checking Check52
+Iter52.unconditional_c7_capacity_gt : 325885758539609 / 100000000000000 < Shannon.capacity (SimpleGraph.cycleGraph 7)
+Iter52.assemble {I J K : Type} [Fintype I] [Fintype J] [Fintype K] [Nonempty I] [Nonempty J] [Nonempty K]
+  (A : Iter52.Realizes I 0) (B : Iter52.Realizes J 1) (C : Iter52.Realizes K 2) :
+  Iter52.rate < Shannon.capacity Iter52.graph
+Iter52.attach {I J K : Type} (P Q : Iter52.Family (I ⊕ J)) (N : Iter52.Family (I ⊕ K))
+  (h : List.Pairwise Iter52.apart (P ++ Q)) (hn : List.Pairwise Iter52.apart N)
+  (hp : Iter52.cross (List.map Iter52.restrict Q) (List.map Iter52.restrict N)) :
+  List.Pairwise Iter52.apart (List.map (Iter52.move K) P ++ List.map (Iter52.move K) Q) ∧
+    List.Pairwise Iter52.apart (List.map (Iter52.extend J) N) ∧
+      Iter52.cross (List.map (Iter52.move K) Q) (List.map (Iter52.extend J) N) ∧
+        Iter52.mass (List.map (Iter52.move K) P) = Iter52.mass P ∧
+          Iter52.mass (List.map (Iter52.move K) Q) = Iter52.mass Q ∧
+            Iter52.mass (List.map (Iter52.extend J) N) = Iter52.mass N
+Iter52.expand_bound {I J : Type} {L R : Iter52.Rule} (a : Iter52.Bank I L) (b : Iter52.Bank J R) (u v : Char → Iter52.N)
+  (ha : ∀ (c : Char), Iter52.lower (u c) ≤ Iter52.mass (a.fam c))
+  (hb : ∀ (c : Char), Iter52.lower (v c) ≤ Iter52.mass (b.fam c)) (r : Iter52.Rule) :
+  Iter52.lower (List.map (fun x => Iter52.mul (u x.1) (v x.2)) r).sum ≤ Iter52.mass (Iter52.expand a.fam b.fam r)
+Iter52.partition {I J : Type} (F : Iter52.Family (I ⊕ J)) (E : Iter52.Family I) (h : List.Pairwise Iter52.apart F)
+  (p : Iter52.Pattern (I ⊕ J) → Bool) (hp : ∀ x ∈ F, p x = false → ∀ y ∈ E, Iter52.apart (Iter52.restrict x) y) :
+  List.Pairwise Iter52.apart (List.filter p F ++ List.filter (fun x => !p x) F) ∧
+    Iter52.cross (List.map Iter52.restrict (List.filter (fun x => !p x) F)) E
+'Iter52.unconditional_c7_capacity_gt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Iter52.calculation._native.native_decide.ax_1_1,
+ Iter52.local_laws._native.native_decide.ax_1_1,
+ Iter52.pubRun_matches._native.native_decide.ax_1_1,
+ Iter52.row_check._native.native_decide.ax_1_1,
+ Iter52.terminal_check._native.native_decide.ax_1_1,
+ Iter52.total_eq._native.native_decide.ax_1_1,
+ Iter52.schedGeom_true._native.native_decide.ax_1_1✝,
+ Iter52.seed_even_len._native.native_decide.ax_1_1✝,
+ Iter52.seed_even_odd_sep._native.native_decide.ax_1_1✝,
+ Iter52.seed_even_valid._native.native_decide.ax_1_1✝,
+ Iter52.seed_odd_len._native.native_decide.ax_1_1✝,
+ Iter52.seed_odd_valid._native.native_decide.ax_1_1✝,
+ Iter52.staticCheck_true._native.native_decide.ax_1_1✝]
+'Iter52.calculation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Iter52.calculation._native.native_decide.ax_1_1]
+'Iter52.seed_check' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Iter52.seed_check._native.native_decide.ax_1_1]
+'Iter52.local_laws' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Iter52.local_laws._native.native_decide.ax_1_1]
+'Iter52.row_check' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Iter52.row_check._native.native_decide.ax_1_1]
+'Iter52.schedule_check' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Iter52.schedule_check._native.native_decide.ax_1_1]
+'Iter52.assemble' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Iter52.calculation._native.native_decide.ax_1_1,
+ Iter52.terminal_check._native.native_decide.ax_1_1,
+ Iter52.total_eq._native.native_decide.ax_1_1]
+'Shannon.Partial.capacity_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+(51, 1000000000001485782052353431863672614940421779068338755144521)
+Checking Words
+'seven_cycle_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Iter52.calculation._native.native_decide.ax_1_1,
+ Iter52.local_laws._native.native_decide.ax_1_1,
+ Iter52.pubRun_matches._native.native_decide.ax_1_1,
+ Iter52.row_check._native.native_decide.ax_1_1,
+ Iter52.terminal_check._native.native_decide.ax_1_1,
+ Iter52.total_eq._native.native_decide.ax_1_1,
+ Iter52.schedGeom_true._native.native_decide.ax_1_1✝,
+ Iter52.seed_even_len._native.native_decide.ax_1_1✝,
+ Iter52.seed_even_odd_sep._native.native_decide.ax_1_1✝,
+ Iter52.seed_even_valid._native.native_decide.ax_1_1✝,
+ Iter52.seed_odd_len._native.native_decide.ax_1_1✝,
+ Iter52.seed_odd_valid._native.native_decide.ax_1_1✝,
+ Iter52.staticCheck_true._native.native_decide.ax_1_1✝]

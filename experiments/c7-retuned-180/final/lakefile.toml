@@ -1,0 +1,12 @@
+name = "c7lean"
+version = "0.1.0"
+defaultTargets = ["Check52"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Check52"
+roots = ["Seven.Capacity","Seven.Conversion","Iter52","Geometry52","Proof52","Families52","Terminal52","Placement52","Rules52","Seed52","Soundness52","Check52"]

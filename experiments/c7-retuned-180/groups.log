@@ -1,0 +1,5 @@
+PASS leaf, parity and tail
+PASS all width classes, joins, calls and renewal choices
+PASS all public rows, largest P+Q cap 0.967006195539
+PASS fractional covers, largest cover 0.998699878165
+PASS template ceiling 3.2798

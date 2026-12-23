@@ -3,10 +3,10 @@
 **Our best provisional lower bound and the Lovász upper bound**
 
 $$
-\small\boxed{3.25885749276528 < \Theta(C_7) < 3.3176672074}
+\small\boxed{3.25885758539609 < \Theta(C_7) < 3.3176672074}
 $$
 
-**Lower bound.** The [two-tree refinement](experiments/c7-two-tree/) raises the [previous 51-round threshold](experiments/c7-iter51/) from **3.25885710741** to **3.25885749276528**. Both arithmetic verifiers and the [end-to-end Lean proof](experiments/c7-two-tree/#lean-proof) passed. Finite checks use Lean's native evaluator. Independent review is pending.
+**Lower bound.** The [180-row retuned 51-round certificate](experiments/c7-retuned-180/) raises the [two-tree threshold](experiments/c7-two-tree/) from **3.25885749276528** to **3.25885758539609** (`+9.263081 × 10⁻⁸`). Both unchanged arithmetic verifiers, all offline geometry/checksum/negative checks, and the [14-module end-to-end Lean 4.36.0 proof and `leanchecker` replay](experiments/c7-retuned-180/#formal-verification) (including `seven_cycle_witness`, eliminating any custom capacity definition) passed with zero `sorry`. Finite checks use Lean's native evaluator. Independent review is pending.
 
 An earlier threshold in this repository, **3.25885319782917**, is the [joint dual-arm optimization](experiments/dual-joint/) by Rethna Pulikkoonattu and Pavan Shivaram, conditional on the [remaining steps of the matching argument](experiments/dual-joint/#proof-scope).
 
@@ -22,7 +22,7 @@ The best long-run growth factor per use is the **Shannon capacity of the seven-c
 
 **Tutorial** · [One use](#from-a-channel-to-a-graph) · [Two uses](#why-two-uses-beat-repetition) · [Capacity](#from-finite-codes-to-capacity) · [Information theory](#ordinary-channel-capacity-and-zero-error-capacity) · [Geometry](#packing-cubes-on-a-torus) · [Lovász’s bound](#how-the-lovász-bound-works) · [History](#from-claude-shannon-to-lászló-lovász)
 
-**Research** · [Seven-cycle milestones](#seven-cycle-milestones) · [Our result](#the-result-in-this-repository) · [Certificate and method](experiments/c7-two-tree/) · [Run the verification](experiments/c7-two-tree/#replay) · [What Lean proves](#what-lean-proves) · [Research documents](docs/2026-12-20/)
+**Research** · [Seven-cycle milestones](#seven-cycle-milestones) · [Our result](#the-result-in-this-repository) · [Certificate and method](experiments/c7-retuned-180/) · [Run the verification](experiments/c7-retuned-180/#replay) · [What Lean proves](#what-lean-proves) · [Research documents](docs/2026-12-20/)
 
 ## From a channel to a graph
 
@@ -411,6 +411,10 @@ This is why the repository includes both [finite packing checks](experiments/dua
 
 ## The result in this repository
 
+The [180-row retuned 51-round certificate](experiments/c7-retuned-180/) raises the provisional lower bound to **3.25885758539609** (`+9.263081 × 10⁻⁸` over [c7-two-tree](experiments/c7-two-tree/)). Using 180 intermediate rows (vs. 174) on the 4,057-node public graph and refitting 47 private tree positions across rounds 7–51 into 19 schedule blocks with 160 distinct tree nodes, both unchanged upstream verifiers pass with terminal weight above $1 + 1.48578 \times 10^{-12}$ while `3.25885758539610` fails. An accompanying exact rational certificate ([check_groups.py](experiments/c7-retuned-180/check_groups.py)) proves a `3.2798` ceiling for this restricted template family.
+
+### Previous two-tree refinement
+
 The [two-tree construction](experiments/c7-two-tree/) adapts the width-four table to widths two and three. Each of these widths now uses 14 rows with two private trees. The previous version used 34 rows with three private trees. Across all widths there are 174 rows. The [replay](experiments/c7-two-tree/#replay) checks the public products, the 51-round schedule and the final weight. A smaller control retains 98.43% of the gain with 274 public nodes.
 
 ![The change in the threshold and the contribution of each step.](experiments/c7-two-tree/before-after.svg)
@@ -508,6 +512,8 @@ Run the following from the repository root with Python 3.11+, a C11 compiler, cu
 The script checks the pinned source archive’s SHA-256 digest, runs the original verifier on the [product-split plan](matching-split-9a/plan.json), compares the regenerated [certificate](matching-split-9a/proof.json) byte for byte and runs two more audits. See the [verification log](matching-split-9a/replay.log).
 
 ## What Lean proves
+
+For **3.25885758539609**, the [14-module Lean 4.36.0 package](experiments/c7-retuned-180/final/) proves both `Iter52.unconditional_c7_capacity_gt` and `seven_cycle_witness` ([Words.lean](experiments/c7-retuned-180/final/Words.lean), via [Bridge.lean](experiments/c7-retuned-180/final/Bridge.lean), expressing the bound directly as a finite independent set in `SimpleGraph.cycleGraph 7` with no custom capacity definition). Both theorems use the 3 standard axioms plus 13 `native_decide` finite checks (zero `sorry`), and all 14 modules replay through `leanchecker -v` ([final.log](experiments/c7-retuned-180/final.log), [checker.log](experiments/c7-retuned-180/checker.log)).
 
 For **3.25885749276528**, we [specialized the previous proof](experiments/c7-two-tree/prepare_lean.py) to the 4,057 public nodes, 174 rows and 134 private tree nodes of the new certificate. The [Lean log](experiments/c7-two-tree/lean.log) records the closed theorem, 13 native computations in its axiom report and the replay of all 12 modules.
 
