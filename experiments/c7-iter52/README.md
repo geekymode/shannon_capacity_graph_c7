@@ -1,6 +1,6 @@
 # A 52-round partial-code certificate for the seven-cycle
 
-Provisional claim: **Θ(C₇) > 3.25885709172**. The increase over the 3.25885684 cutoff of [Jason Champagne's PR #1421](https://github.com/teorth/optimizationproblems/pull/1421) is 0.00000025172. The comparison is to the [pinned fifteen-round construction](https://github.com/champagnej/c7-matching-9a/tree/c59c1cd47f37592ab201237984a53ed03434d751/iterated). No priority, independent mathematical review or Lean verification is claimed.
+Provisional claim: **Θ(C₇) > 3.25885710244**. The increase over the 3.25885684 cutoff of [Jason Champagne's PR #1421](https://github.com/teorth/optimizationproblems/pull/1421) is 0.00000025172. The comparison is to the [pinned fifteen-round construction](https://github.com/champagnej/c7-matching-9a/tree/c59c1cd47f37592ab201237984a53ed03434d751/iterated). No priority, independent mathematical review or Lean verification is claimed.
 
 ## Replay
 
@@ -12,7 +12,7 @@ The script fetches the three pinned inputs, verifies their SHA-256 digests and r
 
     python3 replay.py /path/to/c7-matching-9a/iterated
 
-The script executes upstream Python after verifying the hashes. The integer and decimal evaluations both give a terminal weight above 1.000000001074654522. See verification.log. The two programs share mathematical assumptions about separation and placement.
+The script executes upstream Python after verifying the hashes. The integer and decimal evaluations both give a terminal weight above 1.000000001472734047. See verification.log. The two programs share mathematical assumptions about separation and placement.
 
 ## What changed
 
