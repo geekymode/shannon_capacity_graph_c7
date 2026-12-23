@@ -10,3 +10,5 @@ retune-9a/data/
 
 # Local Lean builds and fetched dependencies
 C7Lean/.lake/
+experiments/c7-iter52/lean/.lake/
+experiments/c7-iter52/lean/**/*.olean
