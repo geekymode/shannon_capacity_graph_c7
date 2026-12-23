@@ -1,0 +1,34 @@
+graph cut {
+    graph [layout=neato, bgcolor="#f7fafb", pad="0.25", splines=line, outputorder=edgesfirst]
+    node [fontname="DejaVu Sans", shape=plain, fontcolor="#102d42", fontsize=12]
+    edge [penwidth=1.65, color="#668397"]
+    title [pos="320,380!", fontsize=18, label=<<B>Eight suffixes change in one width-six component</B>>]
+    subtitle [pos="320,354!", fontcolor="#4b6980", label="A line joins two products that cannot coexist. Numbers count suffixes."]
+    old [pos="127,316!", fontcolor="#4b6980", label=<<B>BEFORE   /   2,025 suffixes</B>>]
+    next [pos="513,316!", fontcolor="#146b60", label=<<B>AFTER   /   2,025 suffixes</B>>]
+    node [shape=box, width=3.06, height=0.44, style="rounded,filled",
+          penwidth=1.2, fontsize=13, fillcolor="#e9f0f7", color="#a4bace"]
+    A1 [pos="127,273!", label="A1      26 × 26   =   676"]
+    A2 [pos="127,211!", label="A2      19 × 26   =   494"]
+    A3 [pos="127,149!", label="A3      19 × 19   =   361"]
+    A4 [pos="127,87!", label="A4      26 × 19   =   494"]
+    node [fillcolor="#d9f4ed", color="#3d9583"]
+    B1 [pos="513,273!", label="B1      44 × 26   =   1,144"]
+    B2 [pos="513,224!", label="B2        1 × 45   =   45"]
+    B3 [pos="513,175!", label="B3      16 × 19   =   304"]
+    B4 [pos="513,126!", label="B4      28 × 18   =   504"]
+    B5 [pos="513,77!", label="B5        28 × 1   =   28"]
+    A1 -- B1
+    A2 -- B1
+    A2 -- B2
+    A3 -- B2
+    A3 -- B3
+    A3 -- B4
+    A3 -- B5
+    A4 -- B4
+    A4 -- B5
+    node [shape=plain, style="", width=0, height=0, fontsize=12]
+    e1 [pos="127,32!", label="65 even-only   ·   16 odd-only"]
+    e2 [pos="513,32!", label="69 even-only   ·   12 odd-only"]
+    foot [pos="320,-4!", fontcolor="#146b60", label=<<B>After the shared prefix, 275,677,440 more products allow only odd parity.</B>>]
+}

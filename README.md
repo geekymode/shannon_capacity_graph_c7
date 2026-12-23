@@ -3,12 +3,12 @@
 **Our best provisional lower bound and the Lovász upper bound**
 
 $$
-\small\boxed{3.25885710741 < \Theta(C_7) < 3.3176672074}
+\small\boxed{3.25885749276528 < \Theta(C_7) < 3.3176672074}
 $$
 
-**Lower bound.** A [51-round refinement](experiments/c7-iter51/) of Jason Champagne's iterated partial code gives the provisional threshold **3.25885710741** (`+4.97 × 10⁻¹⁰` over our previous [52-round certificate](experiments/c7-iter52/) at **3.25885710244**, and `+2.6741 × 10⁻⁷` over Champagne's PR #1421 cutoff **3.25885684**). Both of Champagne's unchanged verifiers pass, and the [Lean 4.36.0 package](experiments/c7-iter51/lean/) now proves the closed end-to-end theorem `Iter52.unconditional_c7_capacity_gt : 325885710741 / 100000000000 < Shannon.capacity (SimpleGraph.cycleGraph 7)` with zero `sorry` (using `native_decide` for finite ground checks; independent third-party review remains pending).
+**Lower bound.** The [two-tree refinement](experiments/c7-two-tree/) raises the [previous 51-round threshold](experiments/c7-iter51/) from **3.25885710741** to **3.25885749276528**. Both arithmetic verifiers and the [end-to-end Lean proof](experiments/c7-two-tree/#lean-proof) passed. Finite checks use Lean's native evaluator. Independent review is pending.
 
-The previous threshold in this repository, **3.25885319782917**, is the [joint dual-arm optimization](experiments/dual-joint/) by Rethna Pulikkoonattu and Pavan Shivaram, conditional on the [remaining steps of the matching argument](experiments/dual-joint/#proof-scope).
+An earlier threshold in this repository, **3.25885319782917**, is the [joint dual-arm optimization](experiments/dual-joint/) by Rethna Pulikkoonattu and Pavan Shivaram, conditional on the [remaining steps of the matching argument](experiments/dual-joint/#proof-scope).
 
 **Upper bound.** [László Lovász](https://people.orie.cornell.edu/miketodd/cornellonly/or637/lovshannon.pdf#page=5) proved $\Theta(C_7)\leq\vartheta(C_7)=\frac{7\cos(\pi/7)}{1+\cos(\pi/7)}$. The decimal above is rounded up.
 
@@ -22,7 +22,7 @@ The best long-run growth factor per use is the **Shannon capacity of the seven-c
 
 **Tutorial** · [One use](#from-a-channel-to-a-graph) · [Two uses](#why-two-uses-beat-repetition) · [Capacity](#from-finite-codes-to-capacity) · [Information theory](#ordinary-channel-capacity-and-zero-error-capacity) · [Geometry](#packing-cubes-on-a-torus) · [Lovász’s bound](#how-the-lovász-bound-works) · [History](#from-claude-shannon-to-lászló-lovász)
 
-**Research** · [Seven-cycle milestones](#seven-cycle-milestones) · [Our result](#the-result-in-this-repository) · [Certificate and method](experiments/c7-iter51/) · [Run the verification](experiments/c7-iter51/#replay) · [What Lean proves](#what-lean-proves) · [Research documents](docs/2026-12-20/)
+**Research** · [Seven-cycle milestones](#seven-cycle-milestones) · [Our result](#the-result-in-this-repository) · [Certificate and method](experiments/c7-two-tree/) · [Run the verification](experiments/c7-two-tree/#replay) · [What Lean proves](#what-lean-proves) · [Research documents](docs/2026-12-20/)
 
 ## From a channel to a graph
 
@@ -411,6 +411,14 @@ This is why the repository includes both [finite packing checks](experiments/dua
 
 ## The result in this repository
 
+The [two-tree construction](experiments/c7-two-tree/) adapts the width-four table to widths two and three. Each of these widths now uses 14 rows with two private trees. The previous version used 34 rows with three private trees. Across all widths there are 174 rows. The [replay](experiments/c7-two-tree/#replay) checks the public products, the 51-round schedule and the final weight. A smaller control retains 98.43% of the gain with 274 public nodes.
+
+![The change in the threshold and the contribution of each step.](experiments/c7-two-tree/before-after.svg)
+
+The [Fourier study](experiments/fourier/) compares equal-size seed codes. The [interactive chart](experiments/fourier/atlas.html) shows which modes predict useful extensions and partners. The [cosine calculation](experiments/c7-two-tree/cosine.md) rules out rational functions of $\cos(\pi/7)$ for this finite construction's exact rate. Whether the true capacity equals the Lovász bound [remains open](experiments/fourier/upper.md).
+
+### Previous 51-round partial-code certificate
+
 The [51-round partial-code certificate](experiments/c7-iter51/) gives the provisional threshold **3.25885710741**. It starts from [Jason Champagne's pinned fifteen-round iterated construction](https://github.com/champagnej/c7-matching-9a/tree/c59c1cd47f37592ab201237984a53ed03434d751/iterated), improving the `3.25885684` cutoff of [his PR #1421](https://github.com/teorth/optimizationproblems/pull/1421) by $2.6741\times10^{-7}$ and our previous [52-round certificate](experiments/c7-iter52/) (**3.25885710244**) by $4.97\times10^{-10}$ ($+1.569\times10^{-8}$ over the initial `3.25885709172` 52-round revision). The seed sets, 294 public nodes, 214 rows, first table, threshold `yz = 5` and 18 terminal product labels are unchanged. The new schedule uses 5 table blocks of counts `40, 1, 6, 2, 1` after the initial round (51 rounds total, 153 unique tree nodes, 21,210 bytes — 4.5× smaller than `c7-iter52`'s 95,644 bytes). At $t=3.25885710741$ the terminal weight exceeds $1.000000000006684130$ in both the integer and the directed decimal evaluation. The next 11-digit numerator, `325885710742`, fails. The [replay](experiments/c7-iter51/#replay) fetches Champagne's inputs and verifiers by SHA-256 and runs them unchanged.
 
 ### Previous 52-round partial-code certificate
@@ -500,6 +508,8 @@ Run the following from the repository root with Python 3.11+, a C11 compiler, cu
 The script checks the pinned source archive’s SHA-256 digest, runs the original verifier on the [product-split plan](matching-split-9a/plan.json), compares the regenerated [certificate](matching-split-9a/proof.json) byte for byte and runs two more audits. See the [verification log](matching-split-9a/replay.log).
 
 ## What Lean proves
+
+For **3.25885749276528**, we [specialized the previous proof](experiments/c7-two-tree/prepare_lean.py) to the 4,057 public nodes, 174 rows and 134 private tree nodes of the new certificate. The [Lean log](experiments/c7-two-tree/lean.log) records the closed theorem, 13 native computations in its axiom report and the replay of all 12 modules.
 
 For **3.25885710741**, the [Lean 4.36.0 package](experiments/c7-iter51/lean/) proves the closed theorem `Iter52.unconditional_c7_capacity_gt : (325885710741 : ℝ) / 100000000000 < Shannon.capacity (SimpleGraph.cycleGraph 7)` with **zero `sorry`**. Specifically, `Shannon.Partial.capacity_gt` proves (with standard axioms only) that a separated partial code of weight above one gives a strict capacity bound; `Iter52.assemble` derives the bound from three terminal-tree realizations; and [Soundness52.lean](experiments/c7-iter51/lean/Soundness52.lean) discharges all three realization hypotheses end-to-end by formalizing the 294-node public DAG, base/join/call-bit placement, the 153-node private tree library, the 214 intermediate rows, and the 51-round iteration induction (terminal weight $1.000000000006684130917\ldots > 1$ in units of $10^{-60}$). Concrete finite ground checks use `native_decide` (13 finite-computation axioms alongside the 3 standard axioms; see [lake.log](experiments/c7-iter51/lean/lake.log) and [fresh.log](experiments/c7-iter51/lean/fresh.log)), and independent third-party review remains pending.
 

@@ -1,0 +1,37 @@
+digraph transfer {
+    graph [layout=neato, bgcolor="#f7fafb", pad="0.26", splines=line, outputorder=edgesfirst]
+    node [fontname="DejaVu Sans", fontsize=13, fontcolor="#102d42", shape=plain]
+    edge [color="#427d80", penwidth=1.7, arrowsize=0.8]
+    title [pos="338,435!", fontsize=19, label=<<B>Two private trees at widths 2 and 3</B>>]
+    sub [pos="338,407!", fontcolor="#456478",label="Seven-cycle lower bounds   ·   51 rounds   ·   18 terminal products"]
+    left [pos="148,370!", fontcolor="#4b6980",label=<<B>BEFORE</B>>]
+    right [pos="528,370!", fontcolor="#126956",label=<<B>AFTER</B>>]
+    node [shape=box,style="rounded,filled",width=4.04,height=1.18,margin=0.10,penwidth=1.2]
+    old [pos="148,304!",fillcolor="#e8f0f7",color="#a4bace",label=<
+       <TABLE BORDER="0" CELLBORDER="0" CELLPADDING="2">
+       <TR><TD><FONT POINT-SIZE="19"><B>3.25885710741</B></FONT></TD></TR>
+       <TR><TD>34 rows per width  ·  3 private trees</TD></TR>
+       <TR><TD>214 rows across all widths</TD></TR></TABLE>>]
+    now [pos="528,304!",fillcolor="#d9f4ed",color="#33907d",label=<
+       <TABLE BORDER="0" CELLBORDER="0" CELLPADDING="2">
+       <TR><TD><FONT POINT-SIZE="19"><B>3.25885749276528</B></FONT></TD></TR>
+       <TR><TD>14 rows per width  ·  2 private trees</TD></TR>
+       <TR><TD>174 rows across all widths</TD></TR></TABLE>>]
+    old -> now
+    node [shape=plain,style="",width=0,height=0,margin=0,fontsize=12]
+    gain [pos="338,232!",fontcolor="#126956",fontsize=15,label=<<B>Increase  +0.00000038535528</B>>]
+    caption [pos="338,195!",fontsize=11,fontcolor="#456478",label="HOW MUCH EACH STEP ADDED    /    BILLIONTHS OF THE GROWTH FACTOR"]
+    node [shape=box,style=filled,fixedsize=true,penwidth=0,height=0.31,label=""]
+    a [pos="25.58,164!",width=0.1273,fillcolor="#487497"]
+    b [pos="343.46,164!",width=8.7030,fillcolor="#1a826e"]
+    c [pos="663.92,164!",width=0.2000,fillcolor="#bc742f"]
+    node [shape=plain,style="",width=0,height=0,fixedsize=false]
+    la [pos="97,129!",fontcolor="#315f82",label=<<B>+5.43</B>>]
+    lb [pos="338,129!",fontcolor="#126956",label=<<B>+371.39</B>>]
+    lc [pos="576,129!",fontcolor="#9a551a",label=<<B>+8.53</B>>]
+    ta [pos="97,107!",label="Transfer public products"]
+    tb [pos="338,107!",label="Adapt the two-tree construction"]
+    tc [pos="576,107!",label="Refit private trees"]
+    small [pos="338,62!",fontsize=13,label=<<B>Compact version</B>    3.25885748670408    ·    274 public nodes instead of 4,057>]
+    foot [pos="338,25!",fontsize=11,fontcolor="#456478",label="Two arithmetic checks and the full Lean proof passed. Lean uses native evaluation for finite checks."]
+}

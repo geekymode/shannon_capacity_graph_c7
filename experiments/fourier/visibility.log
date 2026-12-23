@@ -1,0 +1,8 @@
+New sample 704372, 4096 codes, 133999 eligible pairs
+Powers                 correct   ranking   after conflicts   after conflicts and triples
+No 3                  104570.0   78.038%           98.837%                       99.647%
+Has 3                 108905.0   81.273%           99.145%                       99.672%
+Has 1, 2 and 3         94456.0   70.490%           98.306%                       99.590%
+All                   111194.0   82.981%           99.206%                       99.684%
+Conflicts alone 98.062%
+Conflicts then triples 99.628%

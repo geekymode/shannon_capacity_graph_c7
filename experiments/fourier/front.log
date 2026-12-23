@@ -1,0 +1,33 @@
+PASS 3 transferred covers, 9 lists, 26 ordinary choices and 1 paired request
+PASS FrontData.lean matches the pinned schedule export
+PASS 6259 nodes, unchanged atoms and mode masses, matching graph and schedule digests
+Checking the refitted 107 menus and numerator 3258852560175694000000000000000
+Build completed successfully (4661 jobs).
+replaying FourierFrontData
+'Seven.Front.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Front.masked_draw' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying FourierFront
+'Seven.Front.capacity_of_front' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Front.rate_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying FourierFrontLayer
+'Seven.Reservations.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Reservations.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying FourierReservations
+'Seven.Reservations.step_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying FourierStepLaw
+'Seven.Reservations.probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Reservations.adaptive' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying FourierAdaptive
+replaying FourierCoupledData
+'Seven.Coupled.mode_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying FourierCoupled
+'Seven.Coupled.exact_load' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Coupled.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying FourierCompile
+'Seven.Coupled.marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Coupled.normalized_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Coupled.disjoint_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying FourierModeLaw
+'Seven.Coupled.realizable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Coupled.extension_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying FourierRoleTrace

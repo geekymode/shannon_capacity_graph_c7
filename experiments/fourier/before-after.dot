@@ -1,0 +1,38 @@
+digraph c7 {
+    graph [layout=neato, bgcolor="#f7fafb", pad="0.30", splines=line, outputorder=edgesfirst]
+    node [fontname="DejaVu Sans", fontsize=13, fontcolor="#102d42",
+          shape=box, style="rounded,filled", penwidth=1.15, margin="0.16,0.13",
+          color="#bfd0da", fillcolor="white", width=3.9]
+    edge [arrowsize=0.76, penwidth=1.7, color="#839aac"]
+    title [pos="323,322!", shape=plain, style="", width=0, fontsize=18,
+           label=<<B>Seven-cycle matching construction</B>>]
+    old [pos="139,247!", fillcolor="#e9f0f7", color="#a4bace", label=<
+        <TABLE BORDER="0" CELLBORDER="0" CELLPADDING="2">
+        <TR><TD><FONT COLOR="#4b6980" POINT-SIZE="11">BEFORE  /  KAMIETH V2 + PRIVATE TREES</FONT></TD></TR>
+        <TR><TD><FONT POINT-SIZE="19"><B>3.25885255925</B></FONT></TD></TR>
+        <TR><TD>1,270 refinement nodes</TD></TR>
+        </TABLE>>]
+    next [pos="507,247!", fillcolor="#d9f4ed", color="#3d9583", label=<
+        <TABLE BORDER="0" CELLBORDER="0" CELLPADDING="2">
+        <TR><TD><FONT COLOR="#156757" POINT-SIZE="11">AFTER  /  COMBINED PRODUCTS</FONT></TD></TR>
+        <TR><TD><FONT POINT-SIZE="19"><B>3.258852560175694</B></FONT></TD></TR>
+        <TR><TD>6,259 refinement nodes</TD></TR>
+        </TABLE>>]
+    old -> next [color="#16796a"]
+    gain [pos="323,175!", shape=plain, style="", width=0,
+        label=<<FONT COLOR="#146b60"><B>Threshold gain  +0.000000000925694</B></FONT>>]
+    example [pos="323,143!", shape=plain, style="", width=0, fontsize=11,
+        label="WIDTH TWO    /    ODD-ONLY COUNTS PER ROOT    /    TOTAL COUNTS HELD FIXED"]
+    node [height=0.41, fontsize=12]
+    b1 [pos="139,108!",label="F and Z     868 each       ·       Y     866"]
+    b2 [pos="139,68!",label="N and W     44 each       ·       X     26"]
+    b3 [pos="139,28!",label="D     24"]
+    a1 [pos="507,108!",label="F and Z     884 each       ·       Y     878", color="#5aab9b"]
+    a2 [pos="507,68!",label="N and W     56 each       ·       X     30", color="#5aab9b"]
+    a3 [pos="507,28!",label="D     12", color="#c28a5e"]
+    b1 -> a1 [color="#16796a"]
+    b2 -> a2 [color="#16796a"]
+    b3 -> a3 [color="#bd7642"]
+    foot [pos="323,-14!", shape=plain, style="", width=0, fontcolor="#4a6477", fontsize=11,
+        label="Both thresholds depend on the asymptotic matching argument. The gain includes widths 2–9 and a refit."]
+}
