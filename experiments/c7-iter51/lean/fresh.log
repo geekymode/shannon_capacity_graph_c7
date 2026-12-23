@@ -23,7 +23,9 @@ Checking Rules52
 Checking Seed52
 'Iter52.sep5_apart' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Iter52.atom_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Soundness52
 Checking Check52
+Iter52.unconditional_c7_capacity_gt : 325885710741 / 100000000000 < Shannon.capacity (SimpleGraph.cycleGraph 7)
 Iter52.assemble {I J K : Type} [Fintype I] [Fintype J] [Fintype K] [Nonempty I] [Nonempty J] [Nonempty K]
   (A : Iter52.Realizes I 0) (B : Iter52.Realizes J 1) (C : Iter52.Realizes K 2) :
   Iter52.rate < Shannon.capacity Iter52.graph
@@ -44,6 +46,22 @@ Iter52.partition {I J : Type} (F : Iter52.Family (I ⊕ J)) (E : Iter52.Family I
   (p : Iter52.Pattern (I ⊕ J) → Bool) (hp : ∀ x ∈ F, p x = false → ∀ y ∈ E, Iter52.apart (Iter52.restrict x) y) :
   List.Pairwise Iter52.apart (List.filter p F ++ List.filter (fun x => !p x) F) ∧
     Iter52.cross (List.map Iter52.restrict (List.filter (fun x => !p x) F)) E
+'Iter52.unconditional_c7_capacity_gt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Iter52.calculation._native.native_decide.ax_1_1,
+ Iter52.local_laws._native.native_decide.ax_1_1,
+ Iter52.pubRun_matches._native.native_decide.ax_1_1,
+ Iter52.row_check._native.native_decide.ax_1_1,
+ Iter52.terminal_check._native.native_decide.ax_1_1,
+ Iter52.total_eq._native.native_decide.ax_1_1,
+ Iter52.schedGeom_true._native.native_decide.ax_1_1✝,
+ Iter52.seed_even_len._native.native_decide.ax_1_1✝,
+ Iter52.seed_even_odd_sep._native.native_decide.ax_1_1✝,
+ Iter52.seed_even_valid._native.native_decide.ax_1_1✝,
+ Iter52.seed_odd_len._native.native_decide.ax_1_1✝,
+ Iter52.seed_odd_valid._native.native_decide.ax_1_1✝,
+ Iter52.staticCheck_true._native.native_decide.ax_1_1✝]
 'Iter52.calculation' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
