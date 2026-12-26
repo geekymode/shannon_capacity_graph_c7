@@ -1,0 +1,12 @@
+test_direct (__main__.TestProfiles.test_direct) ... ok
+test_later_alignment (__main__.TestProfiles.test_later_alignment) ... ok
+test_order_four (__main__.TestProfiles.test_order_four) ... ok
+test_projected (__main__.TestProfiles.test_projected) ... ok
+test_seed (__main__.TestProfiles.test_seed) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 3.027s
+
+OK
+Checked projections, alternate seed, isometry, row pairs, joins and calls
+Depth 85 table counts {'base': 13, 'small': 3, 'p': 8, '0': 35, '1': 70} terminal widths [15, 18, 22]

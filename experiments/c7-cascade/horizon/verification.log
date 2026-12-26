@@ -1,0 +1,17 @@
+Checked projections, alternate seed, isometry, row pairs, joins and calls
+Depth 85 table counts {'base': 11, 'small': 3, 'p': 3, '0': 19, '1': 43} terminal widths [15, 18, 22]
+Excess at 325885802096476 / 100000000000000 at least 210297406083157940632776555465222274690 / 100000000000000000000000000000000000000000000000000
+Excess at 325885802096477 / 100000000000000 at most -45789866700664486393464945236026446449 / 100000000000000000000000000000000000000000000000000
+PASS lower endpoint 3.25885802096476 and Lovasz rounding
+Directed decimal weight at 3.25885802096476 at least 1.0000000000021029740608315794063277655546629096326059837942748411139179576891871
+PASS cell-box projections and decimal arithmetic
+test_odd_counts (__main__.Horizon.test_odd_counts) ... ok
+test_prefix (__main__.Horizon.test_prefix) ... ok
+test_preserve_reference (__main__.Horizon.test_preserve_reference) ... ok
+test_reject_bad_shape (__main__.Horizon.test_reject_bad_shape) ... ok
+test_unsafe_replacement (__main__.Horizon.test_unsafe_replacement) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.799s
+
+OK

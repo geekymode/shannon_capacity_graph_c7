@@ -1,0 +1,7 @@
+Checked projections, alternate seed, isometry, row pairs, joins and calls
+Depth 85 table counts {'base': 11, 'small': 3, 'p': 3, '0': 19, '1': 43} terminal widths [15, 18, 22]
+Surplus at the earlier endpoint at least 2158506936915929366444986564712770614112896047 / 100000000000000000000000000000000000000000000000000
+Surplus at 3.258858 at least 536887249318614300055411801653707593515011540 / 100000000000000000000000000000000000000000000000000
+Checked projections, alternate seed, isometry, row pairs, joins and calls
+Depth 85 table counts {'base': 11, 'small': 3, 'p': 3, '0': 19, '1': 43} terminal widths [15, 18, 22]
+Without leaf changes at 3.258858 at most -644716264078953110881414625074219658849483453 / 100000000000000000000000000000000000000000000000000

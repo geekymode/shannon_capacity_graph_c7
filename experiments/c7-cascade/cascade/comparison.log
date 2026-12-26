@@ -1,0 +1,8 @@
+Checked projections, alternate seed, isometry, row pairs, joins and calls
+Depth 85 table counts {'base': 13, 'small': 3, 'p': 8, '0': 35, '1': 70} terminal widths [15, 18, 22]
+Checked projections, alternate seed, isometry, row pairs, joins and calls
+Depth 85 table counts {'base': 13, 'small': 3, 'p': 8, '0': 35, '1': 70} terminal widths [15, 18, 22]
+Changed public first trees 96
+Recovered earlier endpoint 325885804167644 / 100000000000000
+Before refitting at 3.25885812 lower excess 28553254738230201167008293772989928195299745 / 100000000000000000000000000000000000000000000000000
+Before refitting at new endpoint upper excess -8409617137451980574832657866118329050047010 / 100000000000000000000000000000000000000000000000000

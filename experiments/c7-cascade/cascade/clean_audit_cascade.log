@@ -1,0 +1,10 @@
+PASS input SHA-256 pins verified
+PASS align_map verified as exact order-4 C7^5 automorphism on all 16,807 vertices
+PASS all 9 join-rule modes and ordinary parity laws verified
+PASS seeds, alternate seeds, 4210 public nodes, 208 base rows, 14 short rows
+PASS clean-room Cascade compiler (1682 DAG nodes), kinds={'base': 13, 'small': 3, 'p': 7, '0': 34, '1': 65}, terminal=[15, 18, 22]
+Clean-room scale 10^60 excess at 325885812132297/100000000000000 >= 266207587457014012358085837690864186923477797108 / 10^60
+Clean-room scale 10^60 excess at 325885812132298/100000000000000 <= -2569171157372117232833625724126550093064752288717 / 10^60
+PASS Lovasz upper-bound outward rounding
+PASS negative tamper controls: 8/8 rejected as expected
+CLEAN-ROOM CASCADE AUDIT PASS: Theta(C7) > 325885812132297/100000000000000 = 3.25885812132297

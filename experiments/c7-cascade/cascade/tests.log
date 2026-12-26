@@ -1,0 +1,12 @@
+test_all_expansions (__main__.TestCascade.test_all_expansions) ... ok
+test_ordered_product (__main__.TestCascade.test_ordered_product) ... ok
+test_orientation (__main__.TestCascade.test_orientation) ... ok
+test_widths (__main__.TestCascade.test_widths) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.812s
+
+OK
+Checked projections, alternate seed, isometry, row pairs, joins and calls
+Depth 85 table counts {'base': 13, 'small': 3, 'p': 7, '0': 34, '1': 65} terminal widths [15, 18, 22]
+Largest number of public calls in one term 3

@@ -1,0 +1,9 @@
+Checked projections, alternate seed, isometry, row pairs, joins and calls
+Depth 85 table counts {'base': 13, 'small': 3, 'p': 8, '0': 35, '1': 70} terminal widths [15, 18, 22]
+New schedule with old split at 3.25885802096476 upper excess -372939021167124620223039821274205572079007389 / 100000000000000000000000000000000000000000000000000
+Checked projections, alternate seed, isometry, row pairs, joins and calls
+Depth 85 table counts {'base': 11, 'small': 3, 'p': 3, '0': 19, '1': 43} terminal widths [15, 18, 22]
+Old schedule with new split at 3.25885802096476 lower excess 405300832095617543263059259164862445137463270 / 100000000000000000000000000000000000000000000000000
+Checked projections, alternate seed, isometry, row pairs, joins and calls
+Depth 85 table counts {'base': 13, 'small': 3, 'p': 8, '0': 35, '1': 70} terminal widths [15, 18, 22]
+New schedule with new split at 3.25885804 lower excess 44460585951772228893446389061401018449055743 / 100000000000000000000000000000000000000000000000000
