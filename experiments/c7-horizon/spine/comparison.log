@@ -1,0 +1,9 @@
+Checked seed, public projections, row pairs, all join rules and trees
+Depth 65 options [14, 5, 5, 11, 11, 10, 11, 14, 4, 4, 0] terminal widths [15, 18, 22]
+Previous schedule extended to 85 rounds still brackets at 3.25885767862812
+Checked projections, alternate seed, isometry, row pairs, joins and calls
+Depth 85 table counts {'base': 11, 'small': 3, '0': 19, '1': 44} terminal widths [15, 18, 22]
+New surplus at the previous cutoff at least 6319437831698689951374669437869764352098795158 / 100000000000000000000000000000000000000000000000000
+Checked projections, alternate seed, isometry, row pairs, joins and calls
+Depth 85 table counts {'base': 11, 'small': 3, '0': 19, '1': 44} terminal widths [15, 18, 22]
+Without width-one exchange at the new cutoff, surplus at most -112270796784206718076336536714954167710329279 / 100000000000000000000000000000000000000000000000000

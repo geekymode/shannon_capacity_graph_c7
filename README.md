@@ -3,10 +3,10 @@
 **Our best provisional lower bound and the Lovász upper bound**
 
 $$
-\small\boxed{3.25885758539609 < \Theta(C_7) < 3.3176672074}
+\small\boxed{3.25885802096476 < \Theta(C_7) < 3.3176672074}
 $$
 
-**Lower bound.** The [180-row retuned 51-round certificate](experiments/c7-retuned-180/) raises the [two-tree threshold](experiments/c7-two-tree/) from **3.25885749276528** to **3.25885758539609** (`+9.263081 × 10⁻⁸`). Both unchanged arithmetic verifiers, all offline geometry/checksum/negative checks, and the [14-module end-to-end Lean 4.36.0 proof and `leanchecker` replay](experiments/c7-retuned-180/#formal-verification) (including `seven_cycle_witness`, eliminating any custom capacity definition) passed with zero `sorry`. Finite checks use Lean's native evaluator. Independent review is pending.
+**Lower bound.** The [horizon extension](experiments/c7-horizon/horizon/) (85 rounds, 79 multi-list options combining public spines, public prefixes, and row-dependent leaf replacements) raises the provisional lower bound past **3.258858** to **3.25885802096476** (`+4.3556867 × 10⁻⁷` over our [180-row Lean-formalized certificate](experiments/c7-retuned-180/) at **3.25885758539609**, and `+3.4986796 × 10⁻⁷` over [Champagne2026-9a-sixty](https://github.com/champagnej/c7-matching-9a/tree/57c1bb18934af4b8b1a687f8e63d58e58edd6140/sixty)). Both exact integer (`scale = 10^50`) and 80-digit directed-decimal checks plus five unit tests pass; independent review of the shared geometry code and a Lean formalization of the new extension remain open.
 
 An earlier threshold in this repository, **3.25885319782917**, is the [joint dual-arm optimization](experiments/dual-joint/) by Rethna Pulikkoonattu and Pavan Shivaram, conditional on the [remaining steps of the matching argument](experiments/dual-joint/#proof-scope).
 
@@ -22,7 +22,7 @@ The best long-run growth factor per use is the **Shannon capacity of the seven-c
 
 **Tutorial** · [One use](#from-a-channel-to-a-graph) · [Two uses](#why-two-uses-beat-repetition) · [Capacity](#from-finite-codes-to-capacity) · [Information theory](#ordinary-channel-capacity-and-zero-error-capacity) · [Geometry](#packing-cubes-on-a-torus) · [Lovász’s bound](#how-the-lovász-bound-works) · [History](#from-claude-shannon-to-lászló-lovász)
 
-**Research** · [Seven-cycle milestones](#seven-cycle-milestones) · [Our result](#the-result-in-this-repository) · [Certificate and method](experiments/c7-retuned-180/) · [Run the verification](experiments/c7-retuned-180/#replay) · [What Lean proves](#what-lean-proves) · [Research documents](docs/2026-12-20/)
+**Research** · [Seven-cycle milestones](#seven-cycle-milestones) · [Our result](#the-result-in-this-repository) · [Certificate and method](experiments/c7-horizon/horizon/) · [Run the verification](experiments/c7-horizon/horizon/#verification) · [What Lean proves](#what-lean-proves) · [Research documents](docs/2026-12-20/)
 
 ## From a channel to a graph
 
@@ -410,6 +410,10 @@ In the experiments below, a **pool** is a collection of positions available for 
 This is why the repository includes both [finite packing checks](experiments/dual-right-arms/) and [proofs about assigning positions](C7Lean/Reservations.md). The checks address local conflicts and the arithmetic of the proposed schedule. The [remaining proof obligations](C7Lean/EndToEnd.md) concern how legal choices across the whole construction produce a zero-error code of the claimed size.
 
 ## The result in this repository
+
+The [horizon certificate](experiments/c7-horizon/horizon/) reaches the provisional threshold **3.25885802096476** through a four-stage extension ([START_HERE.md](experiments/c7-horizon/START_HERE.md)): a 208-row 51-round base (`pairpass3`, `3.25885763677835`), multiple list pairs per width (`multilist`, 65 rounds, `3.25885767862812`), projected public spines via a $C_7^{\boxtimes 5}$ isometry (`spine`, 85 rounds, `3.25885793668075`), and public prefixes with row-dependent leaf replacements (`horizon`, 85 rounds, 79 options `{'base': 11, 'small': 3, 'p': 3, '0': 19, '1': 43}`, terminal widths `[15, 18, 22]`). Both exact integer (`check.py`, surplus $> 2.1029 \times 10^{-12}$ at `325885802096476 / 10^14`, deficit $< -4.5789 \times 10^{-13}$ at `325885802096477 / 10^14`) and 80-digit directed-decimal cell-box (`decimal_audit.py`) checks plus five unit tests (`test_horizon.py`) pass. The new geometry extension awaits independent review and Lean formalization.
+
+### Previous 180-row retuned 51-round certificate
 
 The [180-row retuned 51-round certificate](experiments/c7-retuned-180/) raises the provisional lower bound to **3.25885758539609** (`+9.263081 × 10⁻⁸` over [c7-two-tree](experiments/c7-two-tree/)). Using 180 intermediate rows (vs. 174) on the 4,057-node public graph and refitting 47 private tree positions across rounds 7–51 into 19 schedule blocks with 160 distinct tree nodes, both unchanged upstream verifiers pass with terminal weight above $1 + 1.48578 \times 10^{-12}$ while `3.25885758539610` fails. An accompanying exact rational certificate ([check_groups.py](experiments/c7-retuned-180/check_groups.py)) proves a `3.2798` ceiling for this restricted template family.
 

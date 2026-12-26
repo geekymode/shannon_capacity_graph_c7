@@ -1,0 +1,7 @@
+# Pair exchanges for the seven-cycle
+
+The 208 rows and 51 rounds in strongest.json give Θ(C₇) > 3.25885763677835 by the iterated partial-word construction. This is an arithmetic certificate. Run `python3 -I replay.py` with Python 3.10 or newer. The two unmodified verifiers use integer and directed decimal arithmetic. The final two lines bound the excess at consecutive rational arguments with denominator 10¹⁴. The larger argument bounds only this witness's root.
+
+We start at the 197-row construction at 3.25885763663426. For each width we expand public nodes into product terms and record the current terms that conflict with each proposed labeled product. For a pair of removed terms we greedily pack up to eight replacements using only terms whose conflicts are contained in that pair. Compatible trades are combined and the private trees are retuned. Floating-point scores guide the search. The checks use the final data directly.
+
+The positive surplus implies the claimed strict bound by the recursive filling argument in the [two-tree proof](https://github.com/geekymode/shannon_capacity_graph_c7/tree/810a446ba28295fc199670fbba3cbd314dad6dcd/experiments/c7-two-tree). The witness builds on Rethna Pulikkoonattu and Pavan Shivaram's construction and Jason Champagne's [iterated verifier](https://github.com/champagnej/c7-matching-9a/tree/c59c1cd47f37592ab201237984a53ed03434d751/iterated). The pair search and checks were conducted with OpenAI Codex.
