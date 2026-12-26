@@ -1,0 +1,6 @@
+Checked projections, alternate seed, isometry, row pairs, joins and calls
+Depth 85 table counts {'base': 13, 'small': 3, 'p': 7, '0': 34, '1': 65} terminal widths [15, 18, 22]
+Old schedule with leaf exchanges at Cascade endpoint, excess at least 79066283081694075578041049257637131015412753 / 100000000000000000000000000000000000000000000000000
+Checked projections, alternate seed, isometry, row pairs, joins and calls
+Depth 85 table counts {'base': 13, 'small': 3, 'p': 7, '0': 34, '1': 65} terminal widths [15, 18, 22]
+New schedule reverting the 21 call choices at new endpoint, excess at most -423350688726680173682492802423403894845762704 / 100000000000000000000000000000000000000000000000000

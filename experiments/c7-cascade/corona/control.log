@@ -1,0 +1,7 @@
+Checked projections, alternate seed, isometry, row pairs, joins and calls
+Depth 483 table counts {'base': 36, 'small': 11, 'p': 129, '0': 265, 'd': 71, '1': 174} terminal widths [15, 18, 21]
+Control without extra exchanges at 3.25885880345140 at most -1117094732886026183382968180328309237120581044765 / 100000000000000000000000000000000000000000000000000
+Checked projections, alternate seed, isometry, row pairs, joins and calls
+Depth 483 table counts {'base': 36, 'small': 11, 'p': 129, '0': 265, 'd': 71, '1': 174} terminal widths [15, 18, 21]
+Control without fill_neg at 3.25885880345140 at most -55250098820354620888819410297744217923306707493 / 100000000000000000000000000000000000000000000000000
+PASS both ablation controls fall below one at 3.25885880345140

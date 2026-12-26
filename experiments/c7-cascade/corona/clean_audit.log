@@ -1,0 +1,6 @@
+Clean-room structural checks PASS: 16,807-vertex C7^5 automorphism, base witness, EXITS=[700, 11554], 30 escapes, 30 iso_pub, 6 exchanges, 15129 DAG nodes, depth=483
+Scale 10^60 lower excess at 325885880345140/100000000000000 >= 195901823554856306938357514382666350233219774859505337 / 10^60 (+1.9590182355485631e-07)
+Scale 10^60 upper excess at 325885880345141/100000000000000 <= -81841163132287306798265740380417768809190792472462597 / 10^60 (-8.1841163132287310e-08)
+Cross-check |clean_1e60 - decimal_80d| = 5.486e-40 (clean >= int_1e50: True)
+Negative tamper controls: 8/8 rejected as expected
+CLEAN-ROOM AUDIT PASS for Corona endpoint 3.25885880345140

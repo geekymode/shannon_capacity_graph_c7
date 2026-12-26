@@ -1,0 +1,5 @@
+Checked projections, alternate seed, isometry, row pairs, joins and calls
+Depth 483 table counts {'base': 36, 'small': 11, 'p': 129, '0': 265, 'd': 71, '1': 174} terminal widths [15, 18, 21]
+Same-argument upper excess 195901823554856306938359802873724505561617/1000000000000000000000000000000000000000000000000
+Decimal minus lower 4.4733166338588235e-30
+Upper minus decimal 2.288491057606757e-30

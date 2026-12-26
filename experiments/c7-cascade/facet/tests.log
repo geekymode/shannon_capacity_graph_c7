@@ -1,0 +1,18 @@
+test_all_expansions (__main__.TestFacet.test_all_expansions) ... ok
+test_column_obligations (__main__.TestFacet.test_column_obligations) ... ok
+test_ordered_product (__main__.TestFacet.test_ordered_product) ... ok
+test_orientation (__main__.TestFacet.test_orientation) ... ok
+test_private_escape (__main__.TestFacet.test_private_escape) ... ok
+test_replacements (__main__.TestFacet.test_replacements) ... ok
+test_trade_and_schedule (__main__.TestFacet.test_trade_and_schedule) ... ok
+test_unturned_sign (__main__.TestFacet.test_unturned_sign) ... ok
+test_widths (__main__.TestFacet.test_widths) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 2.493s
+
+OK
+Checked projections, alternate seed, isometry, row pairs, joins and calls
+Depth 85 table counts {'base': 13, 'small': 3, 'p': 7, '0': 70, '1': 59, 'd': 10} terminal widths [15, 18, 22]
+Largest number of public calls in one term 3
+Largest number of public calls in one term 3

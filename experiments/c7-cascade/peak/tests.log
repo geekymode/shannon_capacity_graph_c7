@@ -1,0 +1,13 @@
+.............
+----------------------------------------------------------------------
+Ran 13 tests in 5.758s
+
+OK
+Checked projections, alternate seed, isometry, row pairs, joins and calls
+Depth 225 table counts {'base': 27, 'small': 11, 'p': 55, '0': 144, '1': 131, 'd': 49} terminal widths [15, 18, 21]
+Numbers of free public blocks [0, 1, 2, 3, 4, 5]
+Largest number of public calls in one term 3
+Numbers of free public blocks [0, 1, 2, 3, 4, 5]
+Largest number of public calls in one term 3
+Checked projections, alternate seed, isometry, row pairs, joins and calls
+Depth 256 table counts {'base': 13, 'small': 3, 'p': 12, '0': 73, '1': 60, 'd': 9} terminal widths [15, 17, 21]

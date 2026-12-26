@@ -1,0 +1,4 @@
+Checked projections, alternate seed, isometry, row pairs, joins and calls
+Depth 225 table counts {'base': 27, 'small': 11, 'p': 55, '0': 144, '1': 131, 'd': 49} terminal widths [15, 18, 21]
+Final choices held fixed for 225 rounds
+Excess at 3.25885875361915 at most -5939196848370602067227225943479193137799539951631 / 100000000000000000000000000000000000000000000000000

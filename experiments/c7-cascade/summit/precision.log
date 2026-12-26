@@ -1,0 +1,5 @@
+Checked projections, alternate seed, isometry, row pairs, joins and calls
+Depth 360 table counts {'p': 64, 'base': 40, 'small': 8, '0': 251, '1': 187, 'd': 42} terminal widths [15, 18, 21]
+Same-argument upper excess 237421953190948041553147217675815354460857/100000000000000000000000000000000000000000000000000
+Decimal minus lower 1.537348490744367e-30
+Upper minus decimal 5.00988336424681e-31

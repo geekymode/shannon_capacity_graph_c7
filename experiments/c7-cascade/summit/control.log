@@ -1,0 +1,4 @@
+Checked projections, alternate seed, isometry, row pairs, joins and calls
+Depth 360 table counts {'p': 64, 'base': 40, 'small': 8, '0': 251, '1': 187, 'd': 42} terminal widths [15, 18, 21]
+Rounds 290
+Excess at 3.25885878888542 at most -1957303137890792234028568726264959633748202733 / 100000000000000000000000000000000000000000000000000

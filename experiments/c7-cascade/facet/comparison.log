@@ -1,0 +1,3 @@
+Checked projections, alternate seed, isometry, row pairs, joins and calls
+Depth 85 table counts {'base': 13, 'small': 3, 'p': 7, '0': 70, '1': 59, 'd': 10} terminal widths [15, 18, 22]
+Without private escape sequences at 3.25885820364636 excess at most -760133984436777126118270361582201063560077922 / 100000000000000000000000000000000000000000000000000

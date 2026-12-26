@@ -1,0 +1,15 @@
+test_all_expansions (__main__.TestPrism.test_all_expansions) ... ok
+test_ordered_product (__main__.TestPrism.test_ordered_product) ... ok
+test_orientation (__main__.TestPrism.test_orientation) ... ok
+test_trade_and_schedule (__main__.TestPrism.test_trade_and_schedule) ... ok
+test_unturned_sign (__main__.TestPrism.test_unturned_sign) ... ok
+test_widths (__main__.TestPrism.test_widths) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.492s
+
+OK
+Checked projections, alternate seed, isometry, row pairs, joins and calls
+Depth 85 table counts {'base': 13, 'small': 3, 'p': 7, '0': 34, '1': 65} terminal widths [15, 18, 22]
+Largest number of public calls in one term 3
+Largest number of public calls in one term 3
