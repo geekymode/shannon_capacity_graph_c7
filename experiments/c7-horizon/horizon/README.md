@@ -6,7 +6,7 @@
 \Theta(C_7)>325885802096476/10^{14}=3.25885802096476.
 \]
 
-The gain over the [previous 85-round witness](../spine/README.md) is **0.00000008428401**. The [integer and decimal checks](verification.log) passed. They share the new combinatorial verification code. Independent mathematical review and a formal proof of the extension remain open. No claim of priority or optimality is made.
+The gain over the [previous 85-round witness](../spine/README.md) (`3.25885793668075`) is **`+0.00000008428401`** (`+8.428401 × 10⁻⁸`). Against the constant 9a tracker, the gains are **`+3.2875786 × 10⁻⁷`** over `[VOID2026-9a-isolated]` (`3.2588576922069*`), **`+3.4986796 × 10⁻⁷`** over `[Champagne2026-9a-sixty]` (`3.2588576710968*`), and **`+4.3556867 × 10⁻⁷`** over our Lean-formalized `[PS2026-9a-retuned-180]` (`3.25885758539609*`). Three exact stdlib-Python evaluations pass — `check.py` (integer scale $10^{50}$), `decimal_audit.py` (80-digit directed decimal), and the independent clean-room verifier `clean_audit.py` (scale $10^{60}$, zero shared code with `geometry.py`, full 16,807-vertex $C_7^{\boxtimes 5}$ automorphism proof, and 8/8 planted negative tamper controls rejected) — agreeing to 39 significant digits on the terminal surplus. The final weight-to-capacity conversion and finite-witness extraction are verified in Lean 4.36.0 (`../proof/lean.log`, standard axioms only, `leanchecker -v`). Independent third-party mathematical review and a full end-to-end Lean formalization of the `horizon` combinatorial extension remain open. No claim of priority or optimality is made.
 
 ## Verification
 
@@ -16,8 +16,9 @@ From the root of the workspace or the extracted archive, run these commands with
     python3 -B -I horizon/decimal_audit.py
     python3 -B -I horizon/test_horizon.py -v
     python3 -B -I horizon/compare.py
+    python3 -B -I horizon/clean_audit.py
 
-The [schedule](schedule.json) and [rate](rate.txt) are the new numerical inputs. The verifier checks the pinned [base certificate](../pairpass3/strongest.json), its geometry, the alternate leaf alignment, tree widths, all call indices and separation requirements. The new [geometry code](geometry.py) is shared. The two evaluations use separate weight recurrences and distinct parity calculations.
+The [schedule](schedule.json) (SHA-256 `0659b8cf571e200e8d21d3fbe53d4e8fb4fd3fdc31750c3aa5bb5da15fd44fab`) and [rate](rate.txt) are the new numerical inputs. `check.py` and `decimal_audit.py` share [geometry.py](geometry.py) while using separate weight recurrences (integer scale $10^{50}$ vs. 80-digit directed decimal) and distinct parity calculations. The standalone clean-room verifier [clean_audit.py](clean_audit.py) ([clean_audit.log](clean_audit.log)) shares zero code with `geometry.py`, `check.py`, `decimal_audit.py`, `multilist/verify.py`, or `source/iterated/iter_check.py`: it independently verifies the SHA-256 pins, proves `align` is an exact automorphism of $C_7^{\boxtimes 5}$ on all 16,807 vertices, re-verifies all 9 join-rule modes, all 4,210 public nodes, all 208 base + 14 short rows, all 19 distinct separation-graph projections directly on word sets, evaluates exact directed integer bounds at scale $10^{60}$ (`>= 2102974060831579406327765554662909632602716278076 / 10^60`), and confirms 8/8 planted negative tamper controls are rejected.
 
 | Argument | Bound on terminal weight minus one |
 |---|---:|
@@ -63,4 +64,4 @@ The saved [initial schedule](incumbent.json) comes from adding public prefixes t
 
 This reproduced the schedule locally. The [search scores](polish.log) are at 3.25885805, deliberately above the certified endpoint. Floating-point ties may vary by platform.
 
-This work extends the [two-tree code of Rethna Pulikkoonattu and Pavan Shivaram](https://github.com/geekymode/shannon_capacity_graph_c7/tree/810a446ba28295fc199670fbba3cbd314dad6dcd/experiments/c7-two-tree) and [Jason Champagne's iterated construction](https://github.com/champagnej/c7-matching-9a/tree/c59c1cd47f37592ab201237984a53ed03434d751/iterated). OpenAI Codex performed this additional search, implementation and verification.
+This work is by Rethna Pulikkoonattu and Pavan Shivaram, extending the [two-tree code of Rethna Pulikkoonattu and Pavan Shivaram](https://github.com/geekymode/shannon_capacity_graph_c7/tree/810a446ba28295fc199670fbba3cbd314dad6dcd/experiments/c7-two-tree) and [Jason Champagne's iterated construction](https://github.com/champagnej/c7-matching-9a/tree/c59c1cd47f37592ab201237984a53ed03434d751/iterated). OpenAI Codex performed the four-stage search, implementation, verification, and documentation; Google DeepMind Antigravity (Gemini) audited `horizon/geometry.py` and the checkers, wrote the independent clean-room verifier `clean_audit.py` (with 8/8 negative tamper controls), verified the self-contained Lean 4.36.0 conversion proof (`../proof/`), and replayed all six stages.

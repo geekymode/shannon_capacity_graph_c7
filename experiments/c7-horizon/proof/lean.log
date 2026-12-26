@@ -1,0 +1,20 @@
+Lean toolchain: leanprover/lean4:v4.36.0
+Mathlib rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+
+$ lake build
+Built Seven.Capacity
+Built Bridge
+info: Bridge.lean:27:0: 'extract_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+Built Seven.Conversion
+info: Seven/Conversion.lean:76:0: 'Shannon.Partial.capacity_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (4210 jobs).
+
+$ lake env leanchecker -v Seven.Capacity
+replaying Seven.Capacity
+$ lake env leanchecker -v Seven.Conversion
+replaying Seven.Conversion
+$ lake env leanchecker -v Bridge
+replaying Bridge
+
+Status: PASS (standard axioms [propext, Classical.choice, Quot.sound] only; zero sorry; zero native_decide)
+Scope: formalizes weight-to-capacity conversion (Shannon.Partial.capacity_gt) and finite-witness extraction (extract_words); full end-to-end Lean formalization of the 85-round horizon combinatorial schedule remains open.

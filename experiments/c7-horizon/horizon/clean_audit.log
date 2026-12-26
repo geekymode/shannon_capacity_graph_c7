@@ -1,0 +1,10 @@
+PASS input SHA-256 pins verified
+PASS align_map verified as exact C7^5 automorphism on all 16,807 vertices
+PASS all 9 join-rule modes and ordinary parity laws verified
+PASS seeds, alternate seeds, 4210 public nodes, 208 base rows, 14 short rows
+PASS clean-room separation graphs (19 distinct projections), kinds={'base': 11, 'small': 3, 'p': 3, '0': 19, '1': 43}, terminal=[15, 18, 22]
+Clean-room scale 10^60 excess at 325885802096476/100000000000000 >= 2102974060831579406327765554662909632602716278076 / 10^60
+Clean-room scale 10^60 excess at 325885802096477/100000000000000 <= -457898667006644863934649452401834559557722202764 / 10^60
+PASS Lovasz upper-bound outward rounding
+PASS negative tamper controls: 8/8 rejected as expected
+CLEAN-ROOM AUDIT PASS: Theta(C7) > 325885802096476/100000000000000 = 3.25885802096476

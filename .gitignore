@@ -14,3 +14,5 @@ experiments/c7-iter52/lean/.lake/
 experiments/c7-iter52/lean/**/*.olean
 experiments/c7-iter51/lean/.lake/
 experiments/c7-iter51/lean/**/*.olean
+experiments/c7-horizon/proof/.lake/
+experiments/c7-horizon/proof/**/*.olean
