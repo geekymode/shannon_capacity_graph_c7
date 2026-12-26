@@ -1,0 +1,4 @@
+Checked projections, alternate seed, isometry, row pairs, joins and calls
+Depth 831 table counts {'base': 137, 'small': 39, 'p': 477, '0': 1027, '1': 681, 'd': 151} terminal widths [15, 18, 21]
+Excess at 3.25885887854682 at least 2922695381617344203712623795900309573372550515 / 100000000000000000000000000000000000000000000000000
+PASS strict lower endpoint 3.25885887854682
