@@ -3,6 +3,14 @@
 **Our best provisional lower bound and the Lovász upper bound**
 
 $$
+\small\boxed{3.25885887603884 < \Theta(C_7) < 3.3176672074}
+$$
+
+The [2,287-round certificate](experiments/c7-cascade/initial_325885887603884/) improves the provisional lower bound by 0.00000007258744 over Corona. It uses a separate assignment of private labels at the first public position. The integer and directed decimal checks share a separation construction. All 42 structural tests passed. Independent review and end-to-end formalization remain open.
+
+**Previous certificate (Corona)**
+
+$$
 \small\boxed{3.25885880345140 < \Theta(C_7) < 3.3176672074}
 $$
 
@@ -22,7 +30,7 @@ The best long-run growth factor per use is the **Shannon capacity of the seven-c
 
 **Tutorial** · [One use](#from-a-channel-to-a-graph) · [Two uses](#why-two-uses-beat-repetition) · [Capacity](#from-finite-codes-to-capacity) · [Information theory](#ordinary-channel-capacity-and-zero-error-capacity) · [Geometry](#packing-cubes-on-a-torus) · [Lovász’s bound](#how-the-lovász-bound-works) · [History](#from-claude-shannon-to-lászló-lovász)
 
-**Research** · [Seven-cycle milestones](#seven-cycle-milestones) · [Our result](#the-result-in-this-repository) · [Certificate and method](experiments/c7-cascade/corona/) · [Run the verification](experiments/c7-cascade/corona/#replay-and-independent-clean-room-audit) · [What Lean proves](#what-lean-proves) · [Research documents](docs/2026-12-20/)
+**Research** · [Seven-cycle milestones](#seven-cycle-milestones) · [Our result](#the-result-in-this-repository) · [Certificate and method](experiments/c7-cascade/initial_325885887603884/) · [Run the verification](experiments/c7-cascade/initial_325885887603884/#replay) · [What Lean proves](#what-lean-proves) · [Research documents](docs/2026-12-20/)
 
 ## From a channel to a graph
 
@@ -401,6 +409,7 @@ The numbers below compare different block lengths on the same scale. A code of s
 | 2026 | [Rethna Pulikkoonattu and Pavan Shivaram](experiments/c7-cascade/surge/) extended `cascade` via unrotated/suffix-switched calls and local leaf exchanges (`prism`, `3.25885813396862*`), two-column public blocks and isolated-word continuations (`facet`, `3.25885820364636*`), and `{700, 11554}` common prefixes (crediting VOID's isolation observation) with free-block completions (`surge`, `3.25885856696143*`; `crest`, `3.25885875361915*`; provisional). | $\gt 3.25885875361915$* |
 | 2026 | [Rethna Pulikkoonattu and Pavan Shivaram](experiments/c7-cascade/ascend_325885880293768/) introduced round-dependent option routing and 81-moment reverse-mode Pontryagin trajectory optimization (`peak`, `3.25885878532148*`; `summit`, `3.25885878888542*`; `apex`, `3.25885879042356*`; `zenith`, `3.25885879248105*`; `ascend`, `3.25885879526581*` and `3.25885880293768*`; provisional). | $\gt 3.25885880293768$* |
 | 2026 | [Rethna Pulikkoonattu and Pavan Shivaram](experiments/c7-cascade/corona/) added two further valid `public[0]` local leaf exchanges (`8601 -> 6494`, `1321 -> 15685`) and two-sided negative free-block completions (`fill_neg`) with 5 reverse-mode Pontryagin passes (`corona`, 483 rounds, 686 options, independently verified at scale $10^{60}$ with zero shared code; provisional). | $\gt 3.25885880345140$* |
+| 2026 | [Rethna Pulikkoonattu and Pavan Shivaram](experiments/c7-cascade/initial_325885887603884/) introduced separate first-position private-label assignments at widths 5 through 8 across a 2,287-round schedule (641 slots/round, 1,463 table entries, 279,539 first-position option selections, 42/42 structural tests, integer scale $10^{50}$ and 80-digit downward decimal checks; provisional). | $\gt 3.25885887603884$* |
 
 [Polak and Schrijver’s historical summary and bibliography](https://arxiv.org/pdf/1808.07438#page=2) document the earlier packings. The [constant 9a tracker maintained by Terence Tao and contributors](https://teorth.github.io/optimizationproblems/constants/9a.html) records the longer sequence of improvements and flags provisional claims.
 
@@ -419,6 +428,10 @@ In the experiments below, a **pool** is a collection of positions available for 
 This is why the repository includes both [finite packing checks](experiments/dual-right-arms/) and [proofs about assigning positions](C7Lean/Reservations.md). The checks address local conflicts and the arithmetic of the proposed schedule. The [remaining proof obligations](C7Lean/EndToEnd.md) concern how legal choices across the whole construction produce a zero-error code of the claimed size.
 
 ## The result in this repository
+
+The [first-position exchange certificate](experiments/c7-cascade/initial_325885887603884/) reaches the provisional threshold **3.25885887603884** (`+7.258744 × 10⁻⁸` over [corona](experiments/c7-cascade/corona/) and `+7.5471587 × 10⁻⁷` over [cascade](experiments/c7-cascade/cascade/)). It uses a 2,287-round fixed partial-code schedule (641 slots per round, 1,463 table entries, terminal widths `[15, 18, 21]`) where the first public position at widths 5 through 8 admits a separate assignment of private labels from later positions (`279,539` selections of options 120–129). Run `python3 -B -I experiments/c7-cascade/initial_325885887603884/replay.py` (offline, Python 3.10+ stdlib only) to check all 36 `SHA256SUMS` digests, all 42 structural tests, exact integer arithmetic at scale `10^50`, and 80-digit downward decimal arithmetic (both giving terminal weight $\ge 1.00002838087254887$ at `325885887603884/10^14`). Both arithmetic checks share the separation construction; independent clean-room review and full end-to-end Lean formalization remain open (Corona's separate audit and earlier Lean proofs do not cover this schedule).
+
+### Previous corona certificate
 
 The [corona certificate](experiments/c7-cascade/corona/) reaches the provisional threshold **3.25885880345140** at the end of a fully replayed progression inside [experiments/c7-cascade/](experiments/c7-cascade/):
 - [cascade](experiments/c7-cascade/cascade/): `3.25885812132297` (85 rounds, 122 options, calls in both public branches)
@@ -641,6 +654,7 @@ pinned public sources by `fetch_upstream.sh` and are not redistributed here.
 
 ## AI assistance
 
+- For **`initial_325885887603884` (`3.25885887603884`)**, **OpenAI Codex** assisted with the construction search (joint four-word-path and separate first-position private-label assignments across widths 5 through 8, 2,287-round schedule), verification code (`verify_compass.py`), local checks, and documentation; **Google DeepMind Antigravity (Gemini)** verified the 36 `SHA256SUMS` digests, integrated the bundle into the repository, and prepared the pinned tracker PR.
 - For **`corona` (`3.25885880345140`) and the preceding `prism -> facet -> surge -> crest -> peak -> summit -> apex -> zenith -> ascend` chain (`3.25885813396862` through `3.25885880293768`)**, **OpenAI Codex** developed and verified `prism` through `ascend_325885880293768` (unrotated/suffix-switched calls, 4 leaf exchanges, two-column `d` blocks, isolated-word continuations, `{700, 11554}` common prefixes building on VOID's isolated-group observation, free-block completions, 81-moment sensitivity ranking, and the C++17 reverse-mode Pontryagin kernel `tape.cpp`); **Google DeepMind Antigravity (Gemini)** independently verified every stage (`prism` through `ascend_325885880293768`), discovered and verified the two additional `public[0]` local leaf exchanges (`8601 -> 6494`, `1321 -> 15685`) and two-sided negative completions (`fill_neg`), ran the Pontryagin polish producing `corona` (`3.25885880345140`), built its verification suite (`corona_graph.py`, `corona_eval.py`, `verify_corona.py`, `compare_corona.py`) and zero-shared-code `10^60` clean-room audit (`clean_audit_corona.py`, 40-digit agreement, 8/8 tamper controls rejected), integrated everything into the repository, and updated the consolidated tracker PR.
 - For **`c7-cascade` (`3.25885812132297`, including intermediate `orbit` at `3.25885804167644`)**, **OpenAI Codex** performed the 4-sign parity projection (`orbit`) and dual-branch public-call (`cascade`) construction search, expression-DAG compiler, verification, regression tests, and documentation extending `c7-horizon`, `c7-two-tree`, and Jason Champagne's `iterated` construction; **Google DeepMind Antigravity (Gemini)** audited `orbit/profiles.py`, `cascade/graph.py`, and the numerical verifiers, wrote the independent clean-room verifier `cascade/clean_audit_cascade.py` (scale $10^{60}$, zero shared code, 16,807-vertex order-4 automorphism check, 8/8 planted negative tamper controls), verified all `orbit` and `cascade` replays and `SHA256SUMS` digests, integrated the patch into the repository, and updated the consolidated tracker PR.
 - For **`c7-horizon` (`3.25885802096476`)**, **OpenAI Codex** performed the four-stage construction search (`pairpass3`, `multilist`, `spine`, `horizon`), implementation, verification, and documentation extending `c7-two-tree` and Jason Champagne's `iterated` construction; **Google DeepMind Antigravity (Gemini)** audited `horizon/geometry.py` and the checkers, wrote the independent clean-room verifier `horizon/clean_audit.py` (with 8/8 planted negative tamper controls), verified the self-contained Lean 4.36.0 conversion proof (`experiments/c7-horizon/proof/`, `leanchecker -v`), independently re-ran all six stages, and prepared the repository integration and tracker consolidation.
